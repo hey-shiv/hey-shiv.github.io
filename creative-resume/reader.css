@@ -25,3 +25,10 @@
 
 /* A white one-page résumé: no dark backing while the image loads. */
 .sheet-paper img { background: #fff; aspect-ratio: 1200 / 1697; }
+
+/* Phones: readable captions and full-size targets. */
+@media (max-width: 760px) {
+  .sheet figcaption { font-size: 0.75rem; }
+  .reader-btn span { font-size: 0.78rem; }
+  .reader-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.8rem; }
+}
