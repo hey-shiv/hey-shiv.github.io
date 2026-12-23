@@ -1002,3 +1002,162 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* A project name kept under wraps: a blurred stand-in, not the real word. */
 .redacted { filter: blur(0.32em); user-select: none; -webkit-user-select: none; display: inline-block; }
+
+/* ==========================================================================
+   Small screens
+   --------------------------------------------------------------------------
+   Kept last in the file so it can be read and changed on its own. Nothing in
+   here applies above 1100px. The two classes below hide phone markup there.
+   ========================================================================== */
+.only-phone, .log-axis { display: none; }
+
+/* Tablets and phones on their side, 1100px and under. One row is too long for
+   the header here, and it used to push the résumés off the right edge. Links
+   go on a first strip that scrolls away; the name and the two résumés sit on
+   a slim row that stays. Every target is 44px tall. */
+@media (max-width: 1100px) {
+  :root { --nav-h: 3.5rem; --strip-h: 2.75rem; }
+  .site-header {
+    position: sticky;
+    inset: auto;
+    top: calc(-1 * var(--strip-h));
+    display: grid;
+    grid-template: "links social" var(--strip-h) "brand resumes" var(--nav-h) / auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0 1rem;
+    height: auto;
+    padding: 0 var(--pad);
+  }
+  .header-inner { display: contents; }
+  .site-nav { grid-area: links; display: flex; margin: 0; }
+  .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.95rem; opacity: 0.85; }
+  .nav-social { grid-area: social; justify-self: end; margin-right: -0.8rem; }
+  .nav-social a { width: 2.75rem; height: 2.75rem; }
+  .nav-social svg { width: 1.1rem; height: 1.1rem; }
+  .brand { grid-area: brand; line-height: 2.75rem; }
+
+  /* The capsule looks 36px tall and taps at 44. */
+  .resume-pair { grid-area: resumes; justify-self: end; position: relative; padding: 0 3px; border: 0; background: none; }
+  .resume-pair::before { content: ""; position: absolute; inset: 4px 0; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-2); }
+  .resume-pair a, .resume-pair a:hover { position: relative; isolation: isolate; overflow: visible; gap: 0; min-height: 2.75rem; padding: 0 1rem; background: none; box-shadow: none; font-size: 0.92rem; transform: none; }
+  .resume-pair a::before { content: ""; position: absolute; inset: 7px 0; z-index: -1; border-radius: 999px; }
+  .resume-pair .rp-creative::before { background: var(--accent); }
+  .resume-pair .rp-pro:active::before { background: var(--stone-2); }
+  .rp-creative::after { display: none; }
+  .rp-spark { margin-right: 0.35rem; }
+
+  .hero { padding-top: 3rem; }
+}
+
+/* Phones, 760px and under. */
+@media (max-width: 760px) {
+  .only-phone { display: inline; }
+  .only-wide { display: none; }
+
+  /* Loader: the notes stand clear of the figure, and they leave before the
+     sheet fades, so none of them ghosts over the name underneath. */
+  .loader-note { padding: 0 0.4em; }
+  .loader-note:nth-of-type(1) { --x: -24vw !important; --y: -19vh !important; }
+  .loader-note:nth-of-type(2) { --x: 16vw !important; --y: -24vh !important; }
+  .loader-note:nth-of-type(3) { --x: -29vw !important; --y: 1vh !important; }
+  .loader-note:nth-of-type(4) { --x: 28vw !important; --y: -7vh !important; }
+  .loader-note:nth-of-type(5) { --x: -16vw !important; --y: 20vh !important; }
+  .loader-note:nth-of-type(6) { --x: 23vw !important; --y: 14vh !important; }
+  .loader-note, .loader-figure, .loader-pct { transition: opacity 0.16s linear; }
+  .js-motion.is-ready :is(.loader-note, .loader-figure, .loader-pct) { opacity: 0; }
+  .js-motion .loader { transition: opacity 0.7s ease 0.14s, transform 1s cubic-bezier(0.76, 0, 0.24, 1) 0.14s, visibility 0s linear 1.15s; }
+
+  /* Header on a phone: only Writings stays in the strip, since every other
+     link points further down this same page. */
+  .site-header { gap: 0 0.5rem; }
+  .site-nav a { display: none; }
+  .site-nav a[href="writings/"] { display: inline-flex; }
+  .brand { font-size: 1.15rem; }
+  .resume-pair { flex-direction: row; gap: 0; padding: 0 3px; border-radius: 999px; }
+  .resume-pair a, .resume-pair a:hover { padding: 0 0.75rem; border-radius: 999px; font-size: 0.84rem; line-height: 1.55; }
+
+  /* Hero: the deck takes the height of its cards, no more. */
+  .hero { gap: 1.2rem; padding: 1.8rem var(--pad) 2.4rem; }
+  .deck { height: calc(48vw + 3.5rem); margin-top: 0; }
+  .card-tag { left: 0.8rem; bottom: 0.8rem; padding: 0.25rem 0.6rem; font-size: 0.75rem; line-height: 1.3; }
+  .hero-intro { font-size: clamp(0.9rem, 4vw, 1rem); }
+  .ct-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Labels: nothing under 12px. */
+  .bracket, .ix-num, .ix-field, .ix-status { font-size: 0.78rem; }
+  .bracket, .credit-line { text-wrap: balance; }
+  .plate figcaption b { font-size: 0.86rem; }
+  .plate figcaption span, .cell-meta, .note-label small, .site-footer { font-size: 0.75rem; }
+
+  /* Walls: the note sits in the flow, so a second or third line pushes the
+     pictures down instead of running behind them. */
+  .case-side { padding: 1rem 0; }
+  .wall:not(.wall-solo), .wall.wall-solo { flex-wrap: wrap; row-gap: 1.8rem; padding: 1.5rem 7% 2.2rem; }
+  .wall-note { position: static; flex: 0 0 100%; margin-bottom: 0.4rem; font-size: 1.35rem; text-wrap: balance; }
+  .wall:not(.wall-solo) .plate-data { width: 94%; margin: 0 0 0 5%; }
+  .plate-data .frame { padding: 5%; }
+  .case-title a, .cell h3 a { display: inline-block; padding: 0.65rem 0; margin: -0.65rem 0; }
+
+  /* Charts: one number per row. Its name and value on a line, its bar at full
+     width underneath. */
+  .dash { gap: 1.2rem; padding: 1.2rem 1.15rem 1.1rem; }
+  .dash-head, .dash-foot { flex-wrap: wrap; gap: 0.1rem 1rem; font-size: 0.75rem; line-height: 1.5; }
+  .dash-foot span > .only-phone { color: inherit; }
+  .case-data .dash-bars, .dash-pairs { display: grid; gap: 0.9rem; height: auto; padding: 0; }
+  .bar, .hbar { display: grid; grid-template: "label value" auto "bar bar" 12px / minmax(0, 1fr) auto; align-items: baseline; gap: 0.4rem 1rem; height: auto; }
+  .bar span, .hbar span { grid-area: label; position: static; color: rgba(234, 232, 224, 0.8); font-size: 0.82rem; line-height: 1.2; text-align: left; }
+  .bar b, .hbar b { grid-area: value; margin: 0; font-size: 1rem; line-height: 1.2; text-align: right; }
+  .bar i, .hbar i { grid-area: bar; width: calc(var(--v) / var(--max) * 100%); height: 12px; border-radius: 3px 6px 6px 3px; transform-origin: left; }
+  .js-motion .dash:not(.is-on) .bar i { transform: scaleX(0); }
+  /* Out of 18: the empty track is what makes a zero visible. */
+  .dash-of .bar::before { content: ""; grid-area: bar; height: 12px; border-radius: 3px 6px 6px 3px; background: rgba(234, 232, 224, 0.09); }
+  /* Parity runs down through all four bars at exactly 1x. */
+  #cover .dash-bars { padding-bottom: 1.5rem; }
+  .parity {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: calc(var(--at) / var(--max) * 100%);
+    display: flex;
+    align-items: flex-end;
+    padding-left: 0.5rem;
+    border: 0;
+    border-left: 1px dashed rgba(234, 232, 224, 0.65);
+    color: rgba(234, 232, 224, 0.8);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    white-space: pre;
+  }
+  /* Log scale: every bar is cut at 10, 100 and 1,000, and the axis says so. */
+  .pair-label { margin: 0; font-size: 0.75rem; }
+  .dash-pairs .hbar::after {
+    content: "";
+    grid-area: bar;
+    height: 12px;
+    background: linear-gradient(90deg,
+      transparent calc(29.7% - 1px), var(--dash) 0 calc(29.7% + 1px),
+      transparent 0 calc(59.5% - 1px), var(--dash) 0 calc(59.5% + 1px),
+      transparent 0 calc(89.2% - 1px), var(--dash) 0 calc(89.2% + 1px),
+      transparent 0);
+  }
+  .log-axis { position: relative; display: block; height: 0.8rem; margin-top: -0.45rem; color: rgba(234, 232, 224, 0.6); font-family: var(--mono); font-size: 0.75rem; line-height: 1; }
+  .log-axis span { position: absolute; left: calc(var(--at) * 1%); transform: translateX(-50%); }
+  .log-axis span:first-child { transform: none; }
+
+  /* Skills: flush left, readable at rest, and tall enough to tap. */
+  .skill-list { gap: 0 0.35rem; margin-left: -0.4rem; }
+  .skill { min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.4rem; text-align: left; border: solid transparent; border-width: 5px 0; border-radius: 12px; background-clip: padding-box; opacity: calc(0.66 + var(--w, 0) * 0.055); }
+
+  /* Contact and footer. */
+  .note-big { font-size: clamp(1.1rem, 6vw, 1.4rem); }
+  .note-hit { min-height: 2.75rem; }
+  .copy, .to-top { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; font-size: 0.78rem; }
+}
+
+/* The smallest phones: the same slim row, a little tighter. */
+@media (max-width: 345px) {
+  .site-header { padding: 0 0.75rem; }
+  .nav-social { margin-right: -0.7rem; }
+  .brand { font-size: 1.05rem; }
+  .resume-pair a, .resume-pair a:hover { padding: 0 0.6rem; font-size: 0.78rem; }
+}

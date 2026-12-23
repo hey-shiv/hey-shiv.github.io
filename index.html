@@ -52,7 +52,7 @@
       rel="stylesheet"
     />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="stylesheet" href="assets/home.css?v=10" />
+    <link rel="stylesheet" href="assets/home.css?v=11" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -163,10 +163,10 @@
 
         <!-- A fanned deck: one duotone painting per chapter. -->
         <ul class="deck" aria-label="Chapters">
-          <li class="card" style="--i: 0"><a href="#brain" data-cursor="01"><span class="duo"><img src="assets/art/syndics.jpg" alt="" style="object-position: 50% 42%" /></span><span class="card-tag">01 &middot; NODUS</span></a></li>
-          <li class="card" style="--i: 1"><a href="#cover" data-cursor="02"><span class="duo"><img src="assets/art/musicians.jpg" alt="" style="object-position: 50% 30%" /></span><span class="card-tag">02 &middot; Cover Song</span></a></li>
-          <li class="card" style="--i: 2"><a href="#coil" data-cursor="03"><span class="duo"><img src="assets/art/moneylender.jpg" alt="" style="object-position: 50% 40%" /></span><span class="card-tag">03 &middot; Coil</span></a></li>
-          <li class="card" style="--i: 3"><a href="#agentalign" data-cursor="04"><span class="duo"><img src="assets/art/ambassadors.jpg" alt="" style="object-position: 50% 55%" /></span><span class="card-tag">04 &middot; AgentAlign</span></a></li>
+          <li class="card" style="--i: 0"><a href="#brain" data-cursor="01"><span class="duo"><img src="assets/art/syndics.jpg" alt="" style="object-position: 50% 42%" /></span><span class="card-tag">01<span class="ct-name"> &middot; NODUS</span></span></a></li>
+          <li class="card" style="--i: 1"><a href="#cover" data-cursor="02"><span class="duo"><img src="assets/art/musicians.jpg" alt="" style="object-position: 50% 30%" /></span><span class="card-tag">02<span class="ct-name"> &middot; Cover Song</span></span></a></li>
+          <li class="card" style="--i: 2"><a href="#coil" data-cursor="03"><span class="duo"><img src="assets/art/moneylender.jpg" alt="" style="object-position: 50% 40%" /></span><span class="card-tag">03<span class="ct-name"> &middot; Coil</span></span></a></li>
+          <li class="card" style="--i: 3"><a href="#agentalign" data-cursor="04"><span class="duo"><img src="assets/art/ambassadors.jpg" alt="" style="object-position: 50% 55%" /></span><span class="card-tag">04<span class="ct-name"> &middot; AgentAlign</span></span></a></li>
         </ul>
 
         <div class="hero-doodle" aria-hidden="true">
@@ -249,7 +249,7 @@
             <div class="case-data">
               <div class="dash" data-dash>
                 <p class="dash-head"><span>pre-declared test &middot; out of 18</span><span>synthetic</span></p>
-                <div class="dash-bars" style="--max: 18">
+                <div class="dash-bars dash-of" style="--max: 18">
                   <div class="bar bar-hi" style="--v: 18"><b>18</b><i></i><span>caught</span></div>
                   <div class="bar bar-hi" style="--v: 0"><b>0</b><i></i><span>false alarms</span></div>
                   <div class="bar" style="--v: 18"><b>18</b><i></i><span>keyword alarms</span></div>
@@ -293,7 +293,7 @@
                   <div class="bar" style="--v: 2.2"><b>2.2&times;</b><i></i><span>run 2</span></div>
                   <div class="bar" style="--v: 2.0"><b>2.0&times;</b><i></i><span>run 3</span></div>
                   <div class="bar bar-hi" style="--v: 1.11"><b>1.11&times;</b><i></i><span>run 4</span></div>
-                  <em class="parity" style="--at: 1">parity</em>
+                  <em class="parity" style="--at: 1">parity<span class="only-phone"> = 1&times;</span></em>
                 </div>
                 <p class="dash-foot"><span>13,000 queries &middot; 142 tests</span><span>38 ms / query</span></p>
               </div>
@@ -332,10 +332,11 @@
                   <p class="pair-label">listed NSE &rarr; shortlist</p>
                   <div class="hbar" style="--v: 100; --max: 100"><span>listed</span><i></i><b>2,301</b></div>
                   <div class="hbar" style="--v: 44; --max: 100"><span>technical</span><i></i><b>30</b></div>
-                  <div class="hbar" style="--v: 39; --max: 100"><span>fundam.</span><i></i><b>20</b></div>
+                  <div class="hbar" style="--v: 39; --max: 100"><span>fundam<span class="only-wide">.</span><span class="only-phone">entals</span></span><i></i><b>20</b></div>
                   <div class="hbar hbar-hi" style="--v: 25; --max: 100"><span>owners</span><i></i><b>7</b></div>
+                  <p class="log-axis" aria-hidden="true"><span style="--at: 0">1</span><span style="--at: 29.7">10</span><span style="--at: 59.5">100</span><span style="--at: 89.2">1,000</span></p>
                 </div>
-                <p class="dash-foot"><span>22 ready screens &middot; 475 tests</span><span>bars on log scale</span></p>
+                <p class="dash-foot"><span>22 ready screens &middot; 475 tests</span><span>bars on log scale<span class="only-phone">, each cut is &times;10</span></span></p>
               </div>
             </div>
             </div>
