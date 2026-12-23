@@ -1145,7 +1145,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .log-axis span:first-child { transform: none; }
 
   /* Skills: flush left, readable at rest, and tall enough to tap. */
-  .skill-list { gap: 0 0.35rem; margin-left: -0.4rem; }
+  .skill-list { align-items: baseline; gap: 0 0.35rem; margin-left: -0.4rem; }
   .skill { min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.4rem; text-align: left; border: solid transparent; border-width: 5px 0; border-radius: 12px; background-clip: padding-box; opacity: calc(0.66 + var(--w, 0) * 0.055); }
 
   /* Contact and footer. */

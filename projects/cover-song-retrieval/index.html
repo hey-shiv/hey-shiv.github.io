@@ -310,14 +310,17 @@
           </p>
 
           <figure class="project-figure">
-            <img
-              src="../../assets/cover-song/error_success_P_797406.png"
-              alt="Two cost matrices with DTW paths. Left: query P_797406 against its true cover P_797408, a clean diagonal path with cost 0.021. Right: the same query against non-cover P_31055, a striped matrix with cost 0.036."
-              loading="lazy"
-            />
+            <picture>
+              <source media="(max-width: 760px)" srcset="../../assets/cover-song/error_success_P_797406-phone.png" width="441" height="854" />
+              <img
+                src="../../assets/cover-song/error_success_P_797406.png"
+                alt="Two cost matrices with DTW paths. The first: query P_797406 against its true cover P_797408, a clean diagonal path with cost 0.021. The second: the same query against non-cover P_31055, a striped matrix with cost 0.036."
+                loading="lazy"
+              />
+            </picture>
             <figcaption>
               One real query. The embedding ranked the true cover 15th; alignment ranked it 1st.
-              Left: a clean diagonal groove (path cost 0.021). Right: a tonally static hub that
+              <span class="only-wide">Left</span><span class="only-phone">Top</span>: a clean diagonal groove (path cost 0.021). <span class="only-wide">Right</span><span class="only-phone">Bottom</span>: a tonally static hub that
               is a top-10 false positive for 10 of 20 development queries under classical
               alignment (stripes, cost 0.036).
             </figcaption>

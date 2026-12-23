@@ -3134,8 +3134,9 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
    Small screens
    --------------------------------------------------------------------------
    Kept last in the file so it can be read and changed on its own. Nothing in
-   here applies above 1000px.
+   here applies above 1000px. The class below hides phone wording there.
    ========================================================================== */
+.only-phone { display: none; }
 
 /* Tablets and phones on their side. The header used to wrap onto two or three
    rows and stay there while you read. Links to other places now sit on a
@@ -3164,7 +3165,8 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
 
 /* Phones, 760px and under. */
 @media (max-width: 760px) {
-  .nav-word { display: none; }
+  .nav-word, .only-wide { display: none; }
+  .only-phone { display: inline; }
   .site-nav { gap: var(--s4); }
 
   /* Labels: nothing under 12px. Tracking comes in as the size goes up, so
@@ -3203,7 +3205,7 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
   /* Targets. */
   .back-links { font-size: 0.8rem; }
   .back-links a { display: inline-block; min-width: 2.75rem; padding: 0.85rem 0.2rem; margin: 0 -0.2rem; }
-  h3 > a { display: inline-block; padding: 0.8rem 0; margin: -0.8rem 0; }
+  main h3 > a:only-child { display: inline-block; padding: 0.8rem 0; margin: -0.8rem 0; }
 
   /* Long code and links wrap inside their own box. */
   article pre { overflow-wrap: anywhere; }
@@ -3216,6 +3218,7 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
 @media (max-width: 345px) {
   .nav-social a, .theme-toggle { width: 2.4rem; }
   .site-header > :last-child:not(.site-nav) { margin-right: -0.6rem; }
-  .site-nav { gap: var(--s3); font-size: 0.8rem; }
-  .site-nav a.nav-creative { padding: 0 0.7rem; }
+  .site-nav { gap: 0.6rem; font-size: 0.75rem; letter-spacing: 0; }
+  .site-nav .nav-logo { margin-right: auto; font-size: 0.92rem; }
+  .site-nav a.nav-creative, .site-nav a.nav-creative:hover, .site-nav a.nav-creative:focus-visible { padding: 0 0.6rem; }
 }
