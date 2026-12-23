@@ -1080,7 +1080,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .hero { gap: 1.2rem; padding: 1.8rem var(--pad) 2.4rem; }
   .deck { height: calc(48vw + 3.5rem); margin-top: 0; }
   .card-tag { left: 0.8rem; bottom: 0.8rem; padding: 0.25rem 0.6rem; font-size: 0.75rem; line-height: 1.3; }
-  .hero-intro { font-size: clamp(0.9rem, 4vw, 1rem); }
+  .keep { white-space: nowrap; }
   .ct-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
   /* Labels: nothing under 12px. */
