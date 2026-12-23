@@ -496,7 +496,9 @@
     ctx.save();
     ctx.globalAlpha = a;
     ctx.fillStyle = color;
-    ctx.font = Math.round(clamp(S.W / 52, 9, 11.5)) + "px 'JetBrains Mono', ui-monospace, monospace";
+    /* On a phone the canvas is narrow, so the width-based size would fall to 9px. */
+    var size = window.matchMedia("(max-width: 760px)").matches ? 12 : Math.round(clamp(S.W / 52, 9, 11.5));
+    ctx.font = size + "px 'JetBrains Mono', ui-monospace, monospace";
     ctx.textAlign = align;
     ctx.fillText(text, x, y);
     ctx.restore();
@@ -547,7 +549,9 @@
       var g = funnelGeometry(t, S);
       var last = t === FUNNEL.length - 1;
       label(ctx, S, FUNNEL[t].count, g.cx, base + 26, "center", last ? C.signal : C.text, a * 0.95);
-      label(ctx, S, FUNNEL[t].label, g.cx, base + 42, "center", C.quiet, a * 0.85);
+      /* On a phone the four names would touch, so every second one drops a line. */
+      var drop = t % 2 && window.matchMedia("(max-width: 760px)").matches ? 15 : 0;
+      label(ctx, S, FUNNEL[t].label, g.cx, base + 42 + drop, "center", C.quiet, a * 0.85);
       if (last) continue;
       var next = funnelGeometry(t + 1, S);
       ctx.save();
