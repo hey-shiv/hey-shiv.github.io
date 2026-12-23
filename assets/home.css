@@ -1071,7 +1071,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
      link points further down this same page. */
   .site-header { gap: 0 0.5rem; }
   .site-nav a { display: none; }
-  .site-nav a[href="writings/"] { display: inline-flex; }
+  .site-nav .nav-writings { display: inline-flex; }
   .brand { font-size: 1.15rem; }
   .resume-pair { flex-direction: row; gap: 0; padding: 0 3px; border-radius: 999px; }
   .resume-pair a, .resume-pair a:hover { padding: 0 0.75rem; border-radius: 999px; font-size: 0.84rem; line-height: 1.55; }

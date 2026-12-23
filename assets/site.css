@@ -3150,7 +3150,7 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
   .site-nav a::after { bottom: 0.45rem; }
   .site-nav .nav-logo { margin-right: auto; font-size: 1.02rem; }
   .site-nav .nav-work { display: none; }
-  .site-nav a[href$="writings/"] { position: absolute; top: 0; left: 0; }
+  .site-nav .nav-writings { position: absolute; top: 0; left: 0; }
 
   /* The pill looks 34px tall and taps at 44. */
   .site-nav a.nav-creative, .site-nav a.nav-creative:hover, .site-nav a.nav-creative:focus-visible { position: relative; isolation: isolate; padding: 0 var(--s4); background: none; }
