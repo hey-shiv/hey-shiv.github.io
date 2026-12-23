@@ -3205,7 +3205,7 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
   /* Targets. */
   .back-links { font-size: 0.8rem; }
   .back-links a { display: inline-block; min-width: 2.75rem; padding: 0.85rem 0.2rem; margin: 0 -0.2rem; }
-  main h3 > a:only-child { display: inline-block; padding: 0.8rem 0; margin: -0.8rem 0; }
+  main h3 > a:only-child { display: inline-block; padding: 0.85rem 0; margin: -0.85rem 0; }
 
   /* Long code and links wrap inside their own box. */
   article pre { overflow-wrap: anywhere; }
