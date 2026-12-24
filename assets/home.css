@@ -1192,19 +1192,23 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .is-swipe { position: relative; display: block; isolation: isolate; touch-action: pan-y; touch-action: pan-y pinch-zoom; }
   .is-swipe::before { content: ""; position: absolute; inset: 0; border-radius: var(--radius); box-shadow: 0 30px 60px -40px rgba(42, 26, 23, 0.3); }
   .is-swipe::after { content: ""; position: absolute; inset: 0 calc(-1 * var(--pad)); z-index: -1; }
-  .is-swipe > .case { position: absolute; inset: 0 0 auto; min-height: var(--tall); box-shadow: none; visibility: hidden; }
-  .is-swipe > .is-here { position: relative; }
-  .is-swipe > :is(.is-here, .is-near, .is-in, .is-after) { visibility: visible; }
-  .is-swipe > :is(.is-here, .is-near) { will-change: transform; }
-  .is-swipe > .is-near { transform: translateX(calc(100% + 10px)); }
-  .is-swipe > .is-in { z-index: 2; }
-  .is-held { -webkit-user-select: none; user-select: none; }
+  .is-swipe .case { min-height: var(--tall); box-shadow: none; }
+  .is-swipe .case, .swipe-pane, .swipe-tab { transform-origin: 0 0; will-change: transform; }
+  /* It is cut 1px outside the card, so it never shaves the card's own corners. */
+  .swipe-view { position: relative; border-radius: var(--radius); overflow: hidden; overflow: clip; overflow-clip-margin: 1px; }
+  .swipe-pane { position: absolute; top: 0; left: 0; z-index: 2; width: 100%; clip-path: var(--cut); pointer-events: none; }
+  .swipe-pane::before { content: ""; position: absolute; top: 0; left: 0; width: calc(100% + 24rem); height: calc(200vh + 200%); background: var(--paper); }
+  .swipe-pane > .case { position: relative; }
+  .swipe-rim { position: absolute; top: 0; left: 0; fill: var(--accent); }
+  .swipe-pane.is-here { position: relative; z-index: 1; clip-path: none; pointer-events: auto; }
+  .is-here::before, .is-here > .swipe-rim, .is-calm :is(.swipe-pane::before, .swipe-rim) { display: none; }
+  .is-calm .swipe-pane { clip-path: none; }
+  .swipe-tab { position: absolute; top: 0; left: calc(100% + 10px); width: calc(var(--pad) + var(--radius)); height: var(--tall); border: 1px solid; border-right: 0; border-radius: var(--radius) 0 0 var(--radius); pointer-events: none; }
   .is-swipe .case :is(.bar, .hbar) i { transition: transform 0.5s var(--ease); }
   .is-swipe .case :is(.bar, .hbar):nth-child(2) i { transition-delay: 0.04s; }
   .is-swipe .case :is(.bar, .hbar):nth-child(3) i { transition-delay: 0.08s; }
   .is-swipe .case :is(.bar, .hbar):nth-child(n + 4) i { transition-delay: 0.12s; }
   .js-motion .is-swipe .case:not(.is-lit) :is(.bar, .hbar) i { transform: scaleX(0); }
-  .swipe-rim { position: absolute; top: 0; left: 0; z-index: 1; width: 100%; border-radius: var(--radius); overflow: hidden; fill: var(--accent); pointer-events: none; }
 
   /* Under it: back, the four projects, on. */
   .swipe-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 0.9rem; }
@@ -1213,7 +1217,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .swipe-go:active { transform: scale(0.92); }
   .swipe-go[aria-disabled="true"] { opacity: 0.35; }
   .swipe-go svg { width: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .swipe-dot i { width: 0.7rem; height: 0.7rem; background: currentColor; opacity: 0.3; transform: scale(0.6); transition: transform 0.35s var(--ease), opacity 0.25s, background-color 0.25s; }
+  .swipe-dot i { width: 0.7rem; height: 0.7rem; background: currentColor; opacity: 0.3; transform: scale(0.6); transition: transform 0.35s var(--ease), opacity 0.25s; }
   .swipe-dot[aria-current] i { background: var(--accent); opacity: 1; transform: none; }
 
   /* About: its painting hangs on one strip, with the note and label beside it. */

@@ -54,6 +54,14 @@
 
   var mouse = { x: -9999, y: -9999 };
   window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  // Runs a step every frame for as long as it returns true, and again when the mouse moves.
+  function loop(step) {
+    var busy = false;
+    function run() { if (step()) requestAnimationFrame(run); else busy = false; }
+    function wake() { if (!busy) { busy = true; requestAnimationFrame(run); } }
+    window.addEventListener("pointermove", wake, { passive: true });
+    wake();
+  }
 
   /* ---- notes and instruments in the empty margins ------------------------- */
   // A few ink notes and instruments sit in the blank space near the page's
@@ -96,10 +104,7 @@
         var r = n.getBoundingClientRect();
         return { l: r.left - 24, r: r.right + 24, t: r.top + sy - pad, b: r.bottom + sy + pad };
       });
-      textRects = Array.prototype.map.call(document.querySelectorAll(avoidSel), function (n) {
-        var r = n.getBoundingClientRect();
-        return { l: r.left - 12, r: r.right + 12, t: r.top + sy - 12, b: r.bottom + sy + 12, };
-      });
+      measureText();
       var free = function (x, y, half) {
         for (var i = 0; i < rects.length; i++) {
           var q = rects[i];
@@ -127,23 +132,20 @@
         b.el.style.display = best ? "" : "none";
         if (best) { b.ax = best.x; b.ay = best.y; b.side = best.x < W / 2 ? -1 : 1; used.push(best); }
       });
+      wake();
     }
 
-    // Sticky cards and the fixed header move with the viewport, so check
-    // their live boxes every frame.
+    // Sticky cards and the fixed header move with the viewport, so their live
+    // boxes are read again in every frame that has a note on the screen.
     var liveEls = Array.prototype.slice.call(document.querySelectorAll(".case, .site-header"));
-    function overSticky(x, vy, half) {
-      for (var i = 0; i < liveEls.length; i++) {
-        var r = liveEls[i].getBoundingClientRect();
-        if (x + half > r.left - 12 && x - half < r.right + 12 && vy + half > r.top - 12 && vy - half < r.bottom + 12) return true;
-      }
-      return false;
-    }
+    function boxes() { return liveEls.map(function (n) { return n.getBoundingClientRect(); }); }
 
-    var t0 = null;
+    var t0 = null, awake = false, lastY = -1, live;
+    function wake() { if (!awake) { awake = true; requestAnimationFrame(frame); } }
     function frame(now) {
       if (root.classList.contains("is-ready") && t0 === null) t0 = now;
-      var H = window.innerHeight, W = document.documentElement.clientWidth, sy = window.scrollY;
+      var H = window.innerHeight, W = document.documentElement.clientWidth, sy = window.scrollY, moves = [];
+      live = null;
       bits.forEach(function (b, i) {
         if (b.hidden) return;
         // Slide in from the nearest border, one after another.
@@ -153,25 +155,35 @@
         // Scroll-driven drift: offset measured from when the piece is centred.
         var rel = sy + H / 2 - b.ay;
         var y = b.ay + rel * b.speed;
+        if (b.off && (y + b.size < sy || y - b.size > sy + H)) return;      // out of sight, and already put away
+        b.off = y + b.size < sy || y - b.size > sy + H;
         var x = b.ax + Math.sin(sy / 420 + b.phase) * 10 + offX;
         var rot = b.rot0 + sy * b.spin + (1 - enter) * b.side * 90;
         // Never over anything readable: fade out while overlapping, including
         // sticky cards and the fixed header, which move with the viewport.
-        var half = b.size / 2, hit = false;
+        var half = b.size / 2, hit = b.off;
         for (var j = 0; j < textRects.length && !hit; j++) {
           var q = textRects[j];
-          var qt = q.t, qb = q.b;
-          if (x + half > q.l && x - half < q.r && y + half > qt && y - half < qb) hit = true;
+          if (x + half > q.l && x - half < q.r && y + half > q.t && y - half < q.b) hit = true;
         }
-        if (!hit) hit = overSticky(x, y - sy, half);
-        b.el.style.opacity = hit ? "0" : "";
-        b.el.style.transform = "translate(" + (x - b.size / 2).toFixed(1) + "px," + (y - b.size / 2).toFixed(1) + "px) rotate(" + rot.toFixed(1) + "deg)";
+        for (var k = 0, vy = y - sy, r; k < liveEls.length && !hit; k++) {
+          r = (live = live || boxes())[k];
+          if (x + half > r.left - 12 && x - half < r.right + 12 && vy + half > r.top - 12 && vy - half < r.bottom + 12) hit = true;
+        }
+        moves.push([b, hit, "translate(" + (x - half).toFixed(1) + "px," + (y - half).toFixed(1) + "px) rotate(" + rot.toFixed(1) + "deg)"]);
       });
-      requestAnimationFrame(frame);
+      // All reading is done: now write, and only what changed.
+      moves.forEach(function (m) {
+        if (m[0].hit !== m[1]) { m[0].hit = m[1]; m[0].el.style.opacity = m[1] ? "0" : ""; }
+        m[0].el.style.transform = m[2];
+      });
+      // Sleep when the page stands still and every note has come in.
+      if (sy !== lastY || t0 === null || now - t0 < 1700 + bits.length * 140) { lastY = sy; requestAnimationFrame(frame); }
+      else awake = false;
     }
 
-    // Keep the map of readable content fresh: images load lazily and the
-    // page reflows, so re-measure on size changes and now and then on scroll.
+    // Keep the map of readable content fresh: images load lazily and the page
+    // reflows, so measure again on size changes and when a scroll has ended.
     function measureText() {
       var sy = window.scrollY;
       textRects = Array.prototype.map.call(document.querySelectorAll(avoidSel), function (n) {
@@ -179,10 +191,11 @@
         return { l: r.left - 12, r: r.right + 12, t: r.top + sy - 12, b: r.bottom + sy + 12 };
       });
     }
-    var lastMeasure = 0;
+    var settled;
     window.addEventListener("scroll", function () {
-      var now = performance.now();
-      if (now - lastMeasure > 300) { lastMeasure = now; measureText(); }
+      wake();
+      clearTimeout(settled);
+      settled = setTimeout(function () { measureText(); lastY = -1; wake(); }, 260);
     }, { passive: true });
     if ("ResizeObserver" in window) {
       var ro, main = document.querySelector("main");
@@ -190,7 +203,6 @@
     }
 
     placeAll();
-    requestAnimationFrame(frame);
     var rp;
     window.addEventListener("resize", function () { clearTimeout(rp); rp = setTimeout(placeAll, 200); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeAll);
@@ -204,11 +216,11 @@
   if (cursor && fine && !reduced) {
     var label = cursor.querySelector(".cursor-label");
     var cx = -200, cy = -200;
-    (function follow() {
+    loop(function () {
       cx += (mouse.x - cx) * 0.2; cy += (mouse.y - cy) * 0.2;
       cursor.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
-      requestAnimationFrame(follow);
-    })();
+      return Math.abs(mouse.x - cx) + Math.abs(mouse.y - cy) > 0.1;
+    });
     document.addEventListener("pointerleave", function () { cursor.classList.add("is-hidden"); });
     document.addEventListener("pointerenter", function () { cursor.classList.remove("is-hidden"); });
     document.addEventListener("pointerover", function (e) {
@@ -228,11 +240,11 @@
       a.addEventListener("pointerenter", function () { peekImg.src = a.getAttribute("data-peek"); peek.classList.add("is-on"); peekOn = true; });
       a.addEventListener("pointerleave", function () { peek.classList.remove("is-on"); peekOn = false; });
     });
-    (function followPeek() {
+    loop(function () {
       px += (mouse.x + 28 - px) * 0.14; py += (mouse.y - 90 - py) * 0.14;
       if (peekOn) peek.style.transform = "translate3d(" + px + "px," + py + "px,0) rotate(" + ((mouse.x - px) * 0.04).toFixed(2) + "deg)";
-      requestAnimationFrame(followPeek);
-    })();
+      return Math.abs(mouse.x + 28 - px) + Math.abs(mouse.y - 90 - py) > 0.1;
+    });
   }
 
   /* ---- dashboard bars grow into view -------------------------------------- */
@@ -346,17 +358,18 @@
         ty = (e.clientY - r.top) / r.height - 0.5;
       });
       sky.addEventListener("pointerleave", function () { tx = 0; ty = 0; });
-      (function drift() {
+      loop(function () {
+        var still = Math.abs(tx - sx) + Math.abs(ty - sy) < 0.0005;
         sx += (tx - sx) * 0.06; sy += (ty - sy) * 0.06;
-        if (wide.matches && (Math.abs(sx) > 0.0005 || Math.abs(sy) > 0.0005)) {
+        if (wide.matches && !still) {
           items.forEach(function (it) {
             var depth = 26 - it.w * 3.5;
             it.li.style.transform = "translate(-50%, -50%) translate(" + (-sx * depth).toFixed(2) + "px," + (-sy * depth).toFixed(2) + "px)";
           });
           drawLines();
         }
-        requestAnimationFrame(drift);
-      })();
+        return !still;
+      });
     }
 
     drawLines();

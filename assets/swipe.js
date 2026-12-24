@@ -4,7 +4,10 @@
    One card at a time, moved sideways with a thumb, the arrows or the dots.
    The next card pours in over the one you hold, like a liquid with a coral
    rim. Its edge bulges out to the thumb and stays with it, up and down too.
-   Let go and it lands in a third of a second; pull it back and it flows out.
+   Let go and it lands in a quarter of a second; pull it back and it flows out.
+
+   The liquid is one fixed shape. It is drawn once and from then on only moved,
+   so a phone has nothing to redraw while a card is on its way.
 
    Only up to 760px. Wider than that, or without this script, the cards follow
    each other down the page. Reduced motion gets a plain, quick cross-fade.
@@ -19,10 +22,11 @@
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
     !(window.CSS && CSS.supports && CSS.supports("clip-path", 'path("M0 0V1H1Z")'));    // too old for the liquid
 
-  var GAP = 10;       // px between two cards, and how much of the next one shows
-  var PACE = 11;      // how fast a card lands: at 11 it covers the old one in a third of a second
+  var GAP = 10;       // px between two cards
+  var PACE = 12;      // how fast a card lands once the finger is off
   var RIM = 14;       // px of coral along the edge of the card that pours in
-  var OUT = 70;       // px its edge runs on past the old card, to be well off the screen
+  var PULL = 70;      // px of swiping in which the bulge catches up with the thumb
+  var OUT = 110;      // px the edge heads for past the old card, so it leaves at speed
 
   /* ---- state --------------------------------------------------------------- */
   var on = false;
@@ -30,15 +34,13 @@
   var to = -1;        // the card coming in; -1 when nothing moves
   var later = -1;     // the card asked for in the meantime; -1 for none
   var side = 1;       // it comes from the right (1) or from the left (-1)
-  var p = 0, v = 0;   // how far it has come, 0 to 1, and its speed per second
-  var goal = 0;       // where it is heading once the finger is off
+  var d = 0, v = 0;   // px it has been pulled, and its speed per second
+  var goal = 0;       // where that is heading once the finger is off
   var held = false;
   var pull = 0, tug = 0;   // px past the first or last card, and their speed
   var tuck = 0;       // how far the waiting card is out of sight, 0 to 1
   var hint = 0;       // seconds into the hint that there is more to swipe
-  var level = 0;      // the tip of the bulge, in px from the top of the deck
-  var lead = 0;       // px it is off its own course, to be under the thumb
-  var W = 0, H = 0, step = 0, edge = 0, was = 0;
+  var W = 0, H = 0, step = 0, edge = 0;
   var running = false, last = 0;
 
   /* ---- the bar under the deck ---------------------------------------------- */
@@ -60,9 +62,13 @@
     b.addEventListener("click", run);
     return b;
   }
+  function box(cls) {
+    var b = document.createElement("div");
+    b.className = cls;
+    return b;
+  }
   var names = cards.map(function (c) { return c.querySelector(".case-title").textContent.trim(); });
-  var bar = document.createElement("div");
-  bar.className = "swipe-bar";
+  var bar = box("swipe-bar");
   bar.setAttribute("role", "group");
   bar.setAttribute("aria-label", "Choose a project");
   var prev = button("swipe-go", "Previous project", icon("M19.5 12h-15M11 5.5 4.5 12l6.5 6.5"), function () { turn(-1); });
@@ -71,13 +77,29 @@
     return button("swipe-dot", n + ", " + (i + 1) + " of " + names.length, document.createElement("i"), function () { show(i); });
   });
   bar.appendChild(prev);
-  dots.forEach(function (d) { bar.appendChild(d); });
+  dots.forEach(function (b) { bar.appendChild(b); });
   bar.appendChild(next);
   var says = document.createElement("p");
   says.className = "sr-only";
   says.setAttribute("aria-live", "polite");
 
-  /* ---- layout -------------------------------------------------------------- */
+  /* ---- the deck ------------------------------------------------------------ */
+  // Every card hangs in a pane of its own, and the panes lie in one view. The
+  // tab beside it is the edge of the card that waits.
+  var view = box("swipe-view"), tab = box("swipe-tab"), looks = [];
+  var rims = cards.map(function () {
+    var r = icon("");
+    r.removeAttribute("viewBox");
+    r.setAttribute("class", "swipe-rim");
+    return r;
+  });
+  var panes = cards.map(function (c, i) {
+    var p = box("swipe-pane");
+    p.appendChild(rims[i]);
+    view.appendChild(p);
+    return p;
+  });
+
   // Every card gets the height of the tallest. A shorter one uses the room for
   // more lines of its text, so nothing jumps when you change cards.
   function measure() {
@@ -93,6 +115,7 @@
     var high = cards.map(function (c) { return c.offsetHeight; });
     var row = text.map(function (t) { return parseFloat(getComputedStyle(t).lineHeight); });
     var need = text.map(function (t, i) { return Math.round(t.scrollHeight / row[i]); });
+    looks = cards.map(function (c) { var s = getComputedStyle(c); return [s.backgroundColor, s.borderLeftColor]; });
     H = Math.max.apply(null, high);
     W = stack.offsetWidth;
     step = W + GAP;
@@ -105,29 +128,34 @@
       body[i].classList.toggle("is-open", open[i]);
     });
     stack.style.setProperty("--tall", H + "px");
+    shape(H);
   }
 
-  // Which card is here, which one waits at the edge, and what the bar says.
+  // One card is here. The others wait on their side, ready to pour in.
   function rest() {
     cards.forEach(function (c, i) {
-      c.classList.toggle("is-here", i === at);
-      c.classList.toggle("is-near", i === at + 1);
-      c.classList.remove("is-in", "is-after");
-      if (i === at) c.classList.add("is-lit");
-      c.style.transform = c.style.opacity = c.style.clipPath = "";
-      if (i !== at) close(c);
+      var here = i === at;
+      panes[i].classList.toggle("is-here", here);
+      panes[i].style.opacity = "";
+      if (here) {
+        panes[i].style.transform = c.style.transform = "";
+        c.classList.add("is-lit");
+        c.removeAttribute("aria-hidden");
+      } else {
+        wait(i);
+        close(c);
+        c.setAttribute("aria-hidden", "true");
+      }
+      c.inert = !here;
     });
     stack.classList.remove("is-moving");
-    stack.style.height = "";
-    coral.setAttribute("d", "");
+    var look = looks[at + 1];
+    tab.hidden = !look;
+    if (look) { tab.style.backgroundColor = look[0]; tab.style.borderColor = look[1]; }
     mark(at);
   }
   function mark(i) {
-    cards.forEach(function (c, k) {
-      c.inert = k !== i;
-      if (k === i) c.removeAttribute("aria-hidden"); else c.setAttribute("aria-hidden", "true");
-    });
-    dots.forEach(function (d, k) { if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+    dots.forEach(function (b, k) { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     prev.setAttribute("aria-disabled", i === 0 ? "true" : "false");
     next.setAttribute("aria-disabled", i === cards.length - 1 ? "true" : "false");
   }
@@ -142,59 +170,111 @@
     b.firstChild.nodeValue = "Read more";
   }
 
+  /* ---- the liquid ----------------------------------------------------------- */
+  // A pane is cut to the shape of the liquid: a straight edge with a bulge half
+  // way down, and a coral rim along it. The pane moves with the edge, and the
+  // card inside moves back by as much, so the edge travels over a card that
+  // stays where it is. From the left it is the same shape in the mirror.
+  var deep = 0;       // px the bulge stands out
+  var half = 0;       // px from the top of the shape to its tip
+  var grip = 0;       // where the thumb took hold, in px from the side the card goes to
+  var level = 0;      // the height of the tip, in px from the top of the deck
+  var slack = { x: 0, y: 0 };   // px the tip is off the thumb that caught it in flight
+
+  function shape(tall) {
+    var size = Math.min(W, 460), r = 0.26 * size;
+    deep = Math.round(0.3 * size);
+    half = Math.ceil(tall) + 12;
+    var x = deep + RIM * 1.5 + 2, end = "V" + 2 * half;
+    var bell = function (x, t, r) {
+      var y = function (k) { return "," + (half + k * r).toFixed(1) + " "; };
+      return "V" + (half - 2.3 * r).toFixed(1) + "C" + x + y(-1.15) + t + y(-0.95) + t + y(0) + t + y(0.95) + x + y(1.15) + x + y(2.3);
+    };
+    // The hairline at 0 keeps a waiting card one unseen px in view. So the
+    // phone has it drawn before you reach for it.
+    stack.style.setProperty("--cut", 'path("M0,0V9ZM' + (x - RIM) + ",0" + bell(x - RIM, 2, r + 5) + end + "H" + (x + W + OUT * 2) + 'V0Z")');
+    rims.forEach(function (m) {
+      m.style.width = x + "px";
+      m.style.height = 2 * half + "px";
+      m.firstChild.setAttribute("d", "M0,0H" + x + bell(x, x - deep, r) + end + "H0Z");
+    });
+  }
+  // The middle of the rim at the tip: at the start, by now, and when all of it has left.
+  function brim() { return W + RIM * 0.75 + 1; }
+  function tip() { return grip - d + (brim() - grip) * Math.exp(-d / PULL) + slack.x; }
+  function gone() { return -deep - RIM * 0.75; }
+
+  function pour(i, from, t, y, come) {
+    var x = round(t - RIM * 0.75 - 2), top = round(y) - half;
+    come = round(come);
+    if (from < 0) x = W - x;
+    panes[i].style.transform = "translate(" + x + "px," + top + "px) scaleX(" + from + ")";
+    cards[i].style.transform = "translate(" + (come - from * x) + "px," + -top + "px) scaleX(" + from + ")";
+  }
+  function wait(i) {
+    var from = i > at ? 1 : -1;
+    if (calm) panes[i].style.transform = move(from * step);
+    else pour(i, from, brim(), H / 2, W - 1);
+  }
+  function round(n) { return Math.round(n * 64) / 64; }      // so that both moves cancel out exactly
+  function move(x) { return x ? "translateX(" + round(x) + "px)" : ""; }
+
   /* ---- moving -------------------------------------------------------------- */
-  function begin(i) {
-    if (to < 0) was = stack.offsetHeight;
-    else if (to !== i) {
-      cards[to].classList.remove("is-in");
-      cards[to].style.clipPath = "";
-    }
+  function begin(i, px) {
+    if (to >= 0 && to !== i) wait(to);
     to = i;
     side = i > at ? 1 : -1;
-    stack.classList.add("is-moving");
-    cards[i].classList.add("is-in");
-    // The card that waits at the edge: the one after next, or the one waiting now.
-    cards.forEach(function (c, k) {
-      c.classList.toggle("is-after", side > 0 ? k === i + 1 : k === at + 1);
-      if (side > 0 && k !== i) c.classList.remove("is-near");
-    });
-    rim.style.height = cards[at].offsetHeight + "px";
+    d = px || 0;
+    v = slack.x = slack.y = 0;
+    grip = held ? seen(thumb.x) + d : W - 70;
     level = held ? thumb.y : stack.offsetHeight / 2;
-    lead = 0;
-    place();
+    var tall = cards[at].offsetHeight;                         // longer, when its text is open
+    if (half !== Math.ceil(tall) + 12) shape(tall);
+    stack.classList.add("is-moving");
   }
+  function seen(x) { return side > 0 ? x : W - x; }
 
   // The finger is off, or a button was tapped: finish the move, or undo it.
   function release(done, speed) {
     held = false;
     hint = 0;
-    goal = done ? 1 : 0;
-    // It keeps the speed of the finger, up to the most that still ends in place.
-    v = done ? Math.min(speed, PACE * (1 - p)) : Math.max(speed, -PACE * p);
+    goal = done ? grip - gone() + OUT : -20;
+    v = done ? speed : Math.max(speed, -PACE * (d + 20));
     if (done) {
       mark(to);
-      cards[to].classList.add("is-lit");
-      say(to);
       // The card you leave was open, and longer: do not lose the new one above the screen.
       if (stack.getBoundingClientRect().top + cards[to].offsetHeight < window.innerHeight * 0.5) goTo(true);
     }
     wake();
   }
   function land() {
-    if (goal) {
-      at = to;
-      if (side < 0) tuck = 1;      // the card you left waits at the edge again: let it slide in
-    }
+    var was = view.offsetHeight;
+    if (goal > 0) at = to;
     to = -1;
-    p = v = 0;
+    d = v = slack.x = slack.y = 0;
     rest();
-    if (Math.abs(stack.offsetHeight - was) > 1 && window.ScrollTrigger) window.ScrollTrigger.refresh();
+    fit(was);
     if (later >= 0) {
       var i = later;
       later = -1;
       begin(i);
       release(true, 0);
     } else if (said !== at) say(at);
+  }
+  // After an open card the deck is shorter again: the page below moves up to it.
+  var fitting = 0;
+  function fit(was) {
+    var now = cards[at].offsetHeight;
+    if (Math.abs(was - now) < 2) return;
+    clearTimeout(fitting);
+    view.style.height = was + "px";
+    view.offsetHeight;
+    view.style.transition = "height 0.35s cubic-bezier(0.3, 0, 0.2, 1)";
+    view.style.height = now + "px";
+    fitting = setTimeout(function () {
+      view.style.transition = view.style.height = "";
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    }, 380);
   }
 
   function show(i) {
@@ -209,17 +289,16 @@
     else if (i === at) {               // it was on its way out: call it back
       release(false, v);
       mark(at);
-      say(at);
     } else {                           // one at a time: first this card, only faster
       hint = 0;
       later = i;
       mark(i);
     }
   }
-  function heading() { return later >= 0 ? later : to >= 0 && goal ? to : at; }
-  function turn(d) {
-    var i = heading() + d;
-    if (i < 0 || i >= cards.length) { if (to < 0) { tug = -d * 300; wake(); } return; }    // nothing there: a small shrug
+  function heading() { return later >= 0 ? later : to >= 0 && goal > 0 ? to : at; }
+  function turn(by) {
+    var i = heading() + by;
+    if (i < 0 || i >= cards.length) { if (to < 0) { tug = -by * 300; wake(); } return; }    // nothing there: a small shrug
     show(i);
   }
   // End a move at once, because the layout changes.
@@ -231,8 +310,8 @@
 
   /* ---- the finger ---------------------------------------------------------- */
   var down = null, trail = [], dragged = 0, touched = false;
-  var caught = false;                      // it took hold of a card that was still coming in
-  var thumb = { x: 0, y: 0, top: 0 };      // where it is on the deck
+  var caught = -1;                                  // the card that was still coming in when it took hold
+  var thumb = { x: 0, y: 0, left: 0, top: 0 };      // where it is on the deck
 
   stack.addEventListener("pointerdown", function (e) {
     if (!on || !e.isPrimary || e.pointerType === "mouse") return;
@@ -241,39 +320,41 @@
   });
   stack.addEventListener("pointermove", function (e) {
     if (!down || e.pointerId !== down.id) return;
-    var dx = e.clientX - down.x, dy = e.clientY - down.y;
-    if (!held) {
+    var dx = e.clientX - down.x, dy = e.clientY - down.y, first = !held;
+    if (first) {
       if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { down = null; return; }   // a scroll
       if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      var r = stack.getBoundingClientRect();
+      thumb.left = r.left;
+      thumb.top = r.top;
       touched = held = true;
-      caught = to >= 0 && goal === 1;
+      caught = heading() === at ? -1 : heading();
       hint = tug = 0;
       later = -1;
       try { stack.setPointerCapture(e.pointerId); } catch (err) { /* the finger is already gone */ }
-      down.x = e.clientX + (to >= 0 ? side * p * step : 0);
+      down.x = e.clientX + (to >= 0 ? side * d : 0);
       dx = e.clientX - down.x;
-      thumb.top = stack.getBoundingClientRect().top;
-      stack.classList.add("is-held");
     }
-    thumb.x = e.clientX - edge;
+    thumb.x = e.clientX - thumb.left;
     thumb.y = e.clientY - thumb.top;
     trail.push({ x: e.clientX, t: e.timeStamp });
     while (trail.length > 2 && e.timeStamp - trail[0].t > 90) trail.shift();
-    if (to >= 0 && -dx * side >= step) {               // all the way: go on with the card after it
-      down.x -= side * step;
-      dx = e.clientX - down.x;
-      goal = 1;
-      caught = false;
-      land();
+    if (first && to >= 0) {                                    // the tip flows on to the thumb that caught it
+      var was = tip();
+      slack.x = 0;
+      grip = seen(thumb.x) + d;
+      slack.x = was - tip();
+      slack.y = level - thumb.y;
     }
+    if (to < 0 && !dx) return;
     var i = to >= 0 && dx * side <= 0 ? to : at + (dx < 0 ? 1 : -1);
     if (i < 0 || i >= cards.length) {
-      if (to >= 0) { goal = 0; p = 0; land(); }
+      if (to >= 0) { goal = 0; land(); }
       pull = dx / (1 + Math.abs(dx) / 110) * 0.42;     // nothing there: it gives a little
     } else {
       pull = 0;
-      if (i !== to) begin(i);
-      p = Math.min(1, Math.abs(dx) / step);
+      if (i !== to) begin(i, Math.abs(dx));
+      d = Math.abs(dx);
     }
     wake();
   });
@@ -282,16 +363,17 @@
     down = null;
     if (!held) return;
     held = false;
-    stack.classList.remove("is-held");
     dragged = performance.now();
     if (to < 0) { wake(); return; }
     var a = trail[0], b = trail[trail.length - 1];
-    var speed = a && b.t > a.t && e.timeStamp - b.t < 90 ? -side * (b.x - a.x) / (b.t - a.t) * 1000 / step : 0;
-    release(speed > 0.75 || (p > 0.3 && speed > -0.4), speed);
-    if (caught && speed > 0.75) turn(side);          // a second flick before the first had landed
+    var speed = a && b.t > a.t && e.timeStamp - b.t < 90 ? -side * (b.x - a.x) / (b.t - a.t) * 1000 : 0;
+    release(speed > step * 0.75 || (d > step * 0.3 && speed > step * -0.4), speed);
+    if (caught >= 0 && speed > step * 0.75) show(caught + side);          // one more flick before the last had landed
   }
   stack.addEventListener("pointerup", up);
   stack.addEventListener("pointercancel", up);
+  // Without this Safari may start to scroll during a swipe, and Chrome takes the
+  // swipe for a scroll of its own and ignores a tap that follows right after.
   stack.addEventListener("touchmove", function (e) { if (held && e.cancelable) e.preventDefault(); }, { passive: false });
   // A swipe that ends on a link is not a tap on it.
   stack.addEventListener("click", function (e) {
@@ -312,87 +394,45 @@
     if (hint) {
       // Once, when the deck is first seen, the next card leans in and back.
       hint += dt;
-      p = 0.1 * Math.pow(Math.sin(Math.PI * Math.min(1, hint / 1.1)), 2);
-      if (hint > 1.1) { hint = 0; goal = 0; land(); }
+      d = 24 * Math.pow(Math.sin(Math.PI * Math.min(1, hint / 1.1)), 2);
+      if (hint > 1.1) { hint = goal = 0; land(); }
     } else if (to >= 0 && !held) {
-      // A critically damped spring: it slows down into place, never past it.
-      var pace = later < 0 ? PACE : PACE * 2, off = p - goal, c = (v + pace * off) * dt, e = Math.exp(-pace * dt);
-      p = Math.max(0, Math.min(1, goal + (off + c) * e));
+      // A critically damped spring: no wobble. It ends out of sight, still moving.
+      var pace = later < 0 ? PACE : PACE * 2, off = d - goal, c = (v + pace * off) * dt, e = Math.exp(-pace * dt);
+      d = goal + (off + c) * e;
       v = (v - pace * c) * e;
-      if (Math.abs(goal - p) * step < 0.5 || (later >= 0 && (goal ? base() < -edge : p < 0.01))) land();
+      if (goal > 0 ? tip() < gone() : d <= 0) land();
     }
-    if (held && to >= 0) {
-      var near = 1 - Math.exp(-dt * 20);
-      level += (thumb.y - level) * near;
-      lead += (Math.max(-60, Math.min(70, (side > 0 ? thumb.x : W - thumb.x) + RIM * 0.75 - tip())) - lead) * near;
-    } else lead *= Math.exp(-dt * PACE);
+    if (slack.x || slack.y) {
+      slack.x *= Math.exp(-dt * 18);
+      slack.y *= Math.exp(-dt * 18);
+      if (Math.abs(slack.x) + Math.abs(slack.y) < 0.5) slack.x = slack.y = 0;
+    }
+    if (held && to >= 0) level = thumb.y + slack.y;
     if (!held && (pull || tug)) {
       for (var m = 0, t = dt / 6; m < 6; m++) { tug += (-196 * pull - 28 * tug) * t; pull += tug * t; }
       if (Math.abs(pull) < 0.3 && Math.abs(tug) < 6) pull = tug = 0;
     }
-    if (tuck) { tuck *= Math.exp(-dt * PACE); if (tuck < 0.01) tuck = 0; }
+    if (to >= 0) tuck = Math.min(1, d / 12);
+    else if (tuck) { tuck *= Math.exp(-dt * PACE); if (tuck < 0.01) tuck = 0; }
     place();
     if (to >= 0 || pull || tug || tuck) requestAnimationFrame(frame);
     else running = false;
   }
-
-  function shift(card, x) { card.style.transform = x ? "translate3d(" + x.toFixed(2) + "px,0,0)" : ""; }
   function place() {
-    var old = cards[at], neu = cards[to];
-    if (to < 0) {
-      shift(old, pull);
-      if (cards[at + 1]) shift(cards[at + 1], tuck || pull ? step + tuck * 24 + pull : 0);
+    view.style.transform = move(pull);
+    tab.style.transform = move(pull + tuck * 24);              // it makes room, and comes back last
+    if (to < 0) return;
+    if (calm) {                                                // no liquid: they slide, and the old one fades
+      var p = Math.min(1, d / step);
+      panes[at].style.transform = move(-side * p * step);
+      panes[at].style.opacity = 1 - p;
+      panes[to].style.transform = move(side * (1 - p) * step);
       return;
     }
-    if (calm) {                        // no liquid: they slide, and the old one fades
-      shift(old, -side * p * step);
-      shift(neu, side * (1 - p) * step || 0.01);
-      old.style.opacity = 1 - p;
-    } else pour(old, neu);
-    cards.forEach(function (c) {       // the one that waits comes in last, or makes room
-      if (c.classList.contains("is-after")) shift(c, step + (side > 0 ? 72 * (1 - p) : 36 * p + tuck * 24));
-    });
-    if (old.offsetHeight !== neu.offsetHeight) stack.style.height = old.offsetHeight + (neu.offsetHeight - old.offsetHeight) * p + "px";
-  }
-
-  /* ---- the liquid ----------------------------------------------------------- */
-  // The new card lies over the old one, and both are cut along one line that
-  // travels across the screen: straight, with a bulge at the thumb. A coral rim
-  // covers the cut. All of it is worked out for a card that comes from the
-  // right; for one from the left, across() turns it into its mirror image.
-  var rim = document.createElementNS(NS, "svg"), coral = document.createElementNS(NS, "path");
-  rim.setAttribute("class", "swipe-rim");
-  rim.setAttribute("aria-hidden", "true");
-  rim.appendChild(coral);
-
-  // Where the line starts, and where it is by now: the tip runs ahead of the thumb, the rest hangs back.
-  function from() { return side > 0 ? step + tuck * 24 : W + edge + 2; }
-  function tip() { return from() - (from() + OUT) * (1 - Math.pow(1 - p, 1.45)); }
-  function base() { return from() - (from() + OUT) * Math.pow(p, 1.45); }
-
-  function pour(old, neu) {
-    var pullTo = lead * Math.min(1, p / 0.2, (1 - p) / 0.25);
-    var b = base() + pullTo * 0.4, t = tip() + pullTo, wide = RIM * Math.min(1, p / 0.1);
-    var r = (0.18 + 0.17 * p) * Math.min(W, 460), end = Math.max(old.offsetHeight, neu.offsetHeight) + 9;
-    var give = -side * 26 * p, come = side * from() * Math.pow(1 - p, 4) || 0.01;
-    shift(old, give);
-    shift(rim, give);
-    shift(neu, come);
-    var cut = function (left, far) {      // all of a card that is on one side of the line
-      return 'path("M' + across(b, left) + ",-9" + line(b, t, r, left) + "V" + end + "H" + across(far, left) + 'V-9Z")';
-    };
-    old.style.clipPath = cut(give, -99);
-    neu.style.clipPath = cut(come, W + 99);
-    coral.setAttribute("d", "M" + across(b - wide, give) + ",-9" + line(b - wide, t - wide * 1.5, r + 5, give) +
-      "V" + end + "H" + across(b + 2, give) + line(b + 2, t + 2, -r, give) + "V-9Z");
-  }
-  function across(x, left) { return ((side > 0 ? x : W - x) - left).toFixed(1); }
-  // From top to bottom, or with r below zero from bottom to top.
-  function line(b, t, r, left) {
-    var y = function (k) { return "," + (level + k * r).toFixed(1) + " "; };
-    b = across(b, left);
-    t = across(t, left);
-    return "V" + (level - 2.3 * r).toFixed(1) + "C" + b + y(-1.15) + t + y(-0.95) + t + y(0) + t + y(0.95) + b + y(1.15) + b + y(2.3);
+    var x = tip(), p1 = Math.max(0, Math.min(1, (brim() - x) / (brim() - gone())));
+    pour(to, side, x, Math.max(-10, Math.min(half - 2, level)), (W - 1) * Math.pow(1 - p1, 4));
+    cards[at].style.transform = move(-side * 26 * p1);
   }
 
   /* ---- links to a card: the list above, the fan in the hero, the address --- */
@@ -407,11 +447,11 @@
   }
   function jump(i) {
     settle();
-    was = stack.offsetHeight;
+    var was = view.offsetHeight;
     at = i;
     rest();
     say(i);
-    if (Math.abs(stack.offsetHeight - was) > 1 && window.ScrollTrigger) window.ScrollTrigger.refresh();
+    if (Math.abs(view.offsetHeight - was) > 1 && window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'), i = a ? find(a.getAttribute("href")) : -1;
@@ -431,31 +471,38 @@
   function start() {
     on = true;
     stack.classList.add("is-swipe");
-    stack.appendChild(rim);
+    stack.classList.toggle("is-calm", calm);
+    cards.forEach(function (c, i) { panes[i].insertBefore(c, rims[i]); });
+    stack.appendChild(view);
+    stack.appendChild(tab);
     stack.parentNode.insertBefore(bar, stack.nextSibling);
     stack.parentNode.insertBefore(says, bar.nextSibling);
     measure();
     rest();
   }
   function stop() {
-    on = false;
-    held = false;
+    on = held = false;
     down = null;
     to = later = -1;
-    p = pull = tug = tuck = hint = 0;
-    rest();
-    stack.classList.remove("is-swipe");
+    d = pull = tug = tuck = hint = 0;
+    clearTimeout(fitting);
+    view.style.transition = view.style.height = view.style.transform = "";
     cards.forEach(function (c) {
-      c.classList.remove("is-here", "is-near", "is-lit");
+      c.classList.remove("is-lit");
+      c.style.transform = "";
       c.inert = false;
       c.removeAttribute("aria-hidden");
+      close(c);
+      stack.appendChild(c);
     });
-    [rim, bar, says].forEach(function (n) { n.remove(); });
+    stack.classList.remove("is-swipe", "is-calm", "is-moving");
+    [view, tab, bar, says].forEach(function (n) { n.remove(); });
   }
   function again() {
     if (!on || (W === stack.offsetWidth && !again.fonts)) return;
     settle();
     measure();
+    rest();
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
   function flip() { if (phone.matches && !on) start(); else if (!phone.matches && on) stop(); }
