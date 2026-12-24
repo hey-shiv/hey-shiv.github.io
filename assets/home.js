@@ -472,6 +472,42 @@
     return;
   }
   gsap.registerPlugin(ST);
+
+  /* ---- a link into the page, such as #work from a case study --------------- */
+  // To measure, a refresh takes the page to the top and back. While the page is
+  // loading it can remember the wrong place, and the browser then drops its own
+  // jump. So until the page has settled the right place is kept here: the
+  // link's target, or wherever the visitor has scrolled to by then. On phones
+  // the deck looks after links to its own cards.
+  var goal = location.hash && document.getElementById(location.hash.slice(1));
+  var visit = performance.getEntriesByType("navigation")[0];
+  if (goal && goal.offsetHeight && visit && visit.type === "navigate") {
+    var place = 0, toGoal = true, edge = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    var before = function () {
+      place = window.scrollY;
+      toGoal = place < 2 || Math.abs(goal.getBoundingClientRect().top - edge) < 100;
+    };
+    var after = function () {
+      if (goal.closest(".is-swipe")) return;
+      if (toGoal) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        // Its place in the layout: on the screen it may still be rising into view.
+        place = -edge;
+        for (var el = goal; el; el = el.offsetParent) place += el.offsetTop;
+      }
+      window.scrollTo({ top: place, behavior: "instant" });
+    };
+    var settle = function () {
+      setTimeout(function () {
+        ST.removeEventListener("refreshInit", before);
+        ST.removeEventListener("refresh", after);
+      }, 1000);
+    };
+    ST.addEventListener("refreshInit", before);
+    ST.addEventListener("refresh", after);
+    if (document.readyState === "complete") settle(); else window.addEventListener("load", settle);
+  }
+
   setTimeout(choreograph, 0);                            // its own turn, so a tap is never kept waiting
 
   function choreograph() {
