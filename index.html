@@ -52,7 +52,7 @@
       rel="stylesheet"
     />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="stylesheet" href="assets/home.css?v=11" />
+    <link rel="stylesheet" href="assets/home.css?v=12" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -240,6 +240,7 @@
               <h3 class="case-title" id="brain-h"><a href="https://nodus-livid-seven.vercel.app/" target="_blank" rel="noreferrer" data-cursor="Open">NODUS</a></h3>
               <p class="case-q">Companies write down their failures and then repeat them. Could a graph notice the repeat before it happens?</p>
               <p>NODUS stores lessons from post-mortems, like Cloudflare&rsquo;s and CrowdStrike&rsquo;s, as patterns of roles and relationships in a FalkorDB graph, and checks every new plan against them. When a plan takes the shape of a past failure, even in different words, it names the one step that would repeat it. On a pre-declared synthetic test it caught all 18 risky plans with no false alarms. Plain keyword search wrongly flagged all 18 safe look-alikes.</p>
+              <button type="button" class="more" data-more aria-expanded="false">Read more<span class="more-of"> about NODUS</span></button>
               <p class="actions">
                 <a class="btn-pill" href="https://nodus-livid-seven.vercel.app/" target="_blank" rel="noreferrer" data-cursor="Open">Live demo</a>
                 <a class="btn-ghost" href="projects/nodus/" data-cursor="Read">Case study</a>
@@ -279,6 +280,7 @@
               <h3 class="case-title" id="cover-h"><a href="projects/cover-song-retrieval/" data-cursor="Read">Cover Song Retrieval</a></h3>
               <p class="case-q">Change the singer, the key and the tempo. Can a machine still tell it&rsquo;s the same song?</p>
               <p>A small encoder picks 30 candidates out of 15,000. Then alignment walks each one against the query frame by frame, the way two musicians find the same bar. My first full run lost to plain classical alignment by 4.5&times;. I went back into the errors, and three runs later the gap was 1.11&times;. Published systems still score higher, and the write-up says so.</p>
+              <button type="button" class="more" data-more aria-expanded="false">Read more<span class="more-of"> about Cover Song Retrieval</span></button>
               <p class="actions">
                 <a class="btn-pill" href="projects/cover-song-retrieval/" data-cursor="Read">Case study</a>
                 <a class="btn-ghost" href="blogs/Cover%20Song%20Retrieval/">Build notes</a>
@@ -320,6 +322,7 @@
               <h3 class="case-title" id="coil-h"><a href="projects/vcp-screener/" data-cursor="Read">Coil</a></h3>
               <p class="case-q">Which of 2,300 NSE stocks deserve my attention tonight?</p>
               <p>I swing trade, and 2,300 charts are too many to read by hand each evening, so I built Coil to read them first. Every night it scans every listed NSE stock for volatility contraction patterns, runs my own EMA breakout-and-retest scan, and answers typed screens like <code>Return 1M &gt; 10 AND Volume &gt; 1L</code>. Each stock on the shortlist opens with its charts, financials, ownership and a trade plan already worked out: pivot, stop and position size.</p>
+              <button type="button" class="more" data-more aria-expanded="false">Read more<span class="more-of"> about Coil</span></button>
               <p class="actions">
                 <a class="btn-pill" href="projects/vcp-screener/" data-cursor="Read">Case study</a>
                 <a class="btn-ghost" href="https://coil-vcp.vercel.app" target="_blank" rel="noreferrer">Live app <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
@@ -360,6 +363,7 @@
               <h3 class="case-title" id="align-h"><a href="https://github.com/hey-shiv/AgentAlign-Lab" target="_blank" rel="noreferrer" data-cursor="Code">AgentAlign</a></h3>
               <p class="case-q">Can an agent learn from its own attempts, with no human telling it which ones were good?</p>
               <p>A small coding model works through sandboxed terminal tasks, and tests grade every step, so nobody labels anything. My first run found nothing. Then I trained on what the agent actually reads: steps that led to a pass, each paired with one the checks proved wrong. On tasks it had never seen, the pass rate went from 7.1% to 11.3%, and runs that tried a forbidden command fell from 41% to 27%.</p>
+              <button type="button" class="more" data-more aria-expanded="false">Read more<span class="more-of"> about AgentAlign</span></button>
               <p class="actions">
                 <a class="btn-pill" href="https://github.com/hey-shiv/AgentAlign-Lab/blob/main/report/paper.md" target="_blank" rel="noreferrer" data-cursor="Read">Write-up</a>
                 <a class="btn-ghost" href="https://github.com/hey-shiv/AgentAlign-Lab" target="_blank" rel="noreferrer">Code <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
@@ -530,6 +534,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
     <script src="assets/site.js?v=5" defer></script>
-    <script src="assets/home.js?v=6" defer></script>
+    <script src="assets/home.js?v=7" defer></script>
   </body>
 </html>

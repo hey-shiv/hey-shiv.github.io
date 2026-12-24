@@ -3138,6 +3138,7 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
    phone wording there.
    ========================================================================== */
 .only-phone { display: none; }
+.fold-btn { all: unset; }
 
 /* Tablets and phones on their side. The header used to wrap onto two or three
    rows and stay there while you read. Links to other places now sit on a
@@ -3187,10 +3188,43 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
   .world-hud .hud-label { text-align: center; }
   body footer p { font-size: 0.78rem; }
 
+  /* Length: sections, lists and paragraphs sit closer than on a wide screen. */
+  main > section:where(:not(.hero, .world)) { margin-bottom: 1.9rem; padding-top: 1.9rem; }
+  main > section.architecture-panel { margin-top: 0; }
+  .detail-hero > p:not([class]), .detail-hero .lede { font-size: 1.04rem; line-height: 1.45; }
+  main > section > p:not([class]) { line-height: 1.58; }
+  main > article > p, main > article li { font-size: 1rem; line-height: 1.6; }
+  main > article h2 { margin: 2rem 0 0.7rem; padding-top: 0.6rem; }
+  main > article pre { margin: 1rem 0 1.2rem; padding: 0.8rem 0.9rem; }
+  main > article .article-figure { margin: 1.4rem 0; }
+  .world-inner { row-gap: 1.4rem; }
+  .world-step { padding: 0.8rem 0; }
+  .world-step p:not([class]) { line-height: 1.55; }
+  .lab-note-list > li { gap: 0.2rem; padding: 0.75rem 0; }
+  .detail-list > li, .now-list > li { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .status-list > li { padding: 0.9rem 0; }
+  .status-list p { line-height: 1.55; }
+  .summary-grid, .now-grid { gap: 0.7rem; }
+  .summary-block, .now-block { padding: 0.9rem 1rem; }
+  .roadmap-list, .pipeline-grid { gap: 0.8rem; }
+  .diagram-lane-label { padding: 0.5rem 0.75rem; }
+  .diagram-flow > li { padding: 0.5rem 0.75rem; }
+  body footer { margin-top: 1.6rem; }
+
+  /* The sections that close a long case study fold to one row each. */
+  main > section[data-fold] { margin-bottom: 0; padding-top: 0; }
+  main > section[data-fold]:not(.is-folded) { padding-bottom: 1.2rem; }
+  main > section[data-fold] > .section-label { margin: 0; }
+  .is-folded > :not(.section-label) { display: none; }
+  .fold-btn { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; width: 100%; min-height: 3rem; color: var(--heading); cursor: pointer; }
+  .fold-btn::after { content: "+"; font-size: 1.25rem; line-height: 1; }
+  .fold-btn[aria-expanded="true"]::after { content: "\2212"; }
+  .fold-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
   /* Numbers: one per row, the figure on the left and what it counts beside it. */
-  .metric-strip, .metric-strip-large { grid-template-columns: minmax(0, 1fr); gap: 0; margin: var(--s8) 0; border-top: 1px solid var(--border); }
-  .metric-strip span { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); align-items: baseline; gap: var(--s4); padding: var(--s5) 0; border-bottom: 1px solid var(--border); font-size: 0.78rem; letter-spacing: 0.05em; }
-  .metric-strip strong { font-size: 2.1rem; line-height: 1; white-space: nowrap; }
+  .metric-strip, .metric-strip-large { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 1.4rem 0; border-top: 1px solid var(--border); }
+  .metric-strip span { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); align-items: baseline; gap: var(--s4); padding: 0.7rem 0; border-bottom: 1px solid var(--border); font-size: 0.78rem; letter-spacing: 0.05em; }
+  .metric-strip strong { font-size: 1.8rem; line-height: 1; white-space: nowrap; }
 
   /* Results: each measure names itself on its own line, and its four runs sit
      under the four run headings. */

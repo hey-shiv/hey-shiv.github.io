@@ -392,3 +392,36 @@
     update();
   });
 })();
+
+/* ---------------------------------------------------------------- folds --- */
+// On phones, the reference sections that close a long case study fold to their
+// headings. They stay open on wider screens, in print and without this script.
+(function () {
+  var sections = document.querySelectorAll("section[data-fold]");
+  if (!sections.length || !window.matchMedia) return;
+  var narrow = window.matchMedia("(max-width: 760px)");
+
+  function set(section, btn, open) {
+    section.classList.toggle("is-folded", !open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function build() {
+    if (!narrow.matches) return;
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    sections.forEach(function (section) {
+      var label = section.querySelector(".section-label");
+      if (!label || label.querySelector(".fold-btn")) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "fold-btn";
+      while (label.firstChild) btn.appendChild(label.firstChild);
+      label.appendChild(btn);
+      btn.addEventListener("click", function () { set(section, btn, section.classList.contains("is-folded")); });
+      set(section, btn, !!target && section.contains(target));
+    });
+  }
+
+  build();
+  if (narrow.addEventListener) narrow.addEventListener("change", build);
+})();

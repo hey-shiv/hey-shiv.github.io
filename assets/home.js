@@ -246,6 +246,19 @@
     dashes.forEach(function (d) { d.classList.add("is-on"); });
   }
 
+  /* ---- phones: project text opens on request ------------------------------ */
+  // The stylesheet shortens the paragraph on small screens only. The button is
+  // hidden everywhere else.
+  document.querySelectorAll("[data-more]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var open = btn.parentNode.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.firstChild.nodeValue = open ? "Show less" : "Read more";
+      if (!open) btn.scrollIntoView({ block: "nearest" });
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    });
+  });
+
   /* ---- skills constellation ----------------------------------------------- */
   // Lines join skills that were used in the same project. Hover or focus a
   // skill to see where it was used; the rest of the sky dims.
