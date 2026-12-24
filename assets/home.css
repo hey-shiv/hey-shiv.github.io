@@ -273,12 +273,15 @@ button { font: inherit; color: inherit; }
 .bar + .bar i { transition-delay: 0.08s; }
 .bar + .bar + .bar i { transition-delay: 0.16s; }
 .bar + .bar + .bar + .bar i { transition-delay: 0.24s; }
+/* A line at a value, drawn by the bottom edge of its label. The label stands
+   in the margin beside the bars, clear of their numbers. */
+.has-line { padding-right: 3.2rem; }
 .parity {
   position: absolute;
   left: 0;
   right: 0;
   bottom: calc(1.6rem + (100% - 1.6rem) * var(--at) / var(--max) * 0.8);
-  border-top: 1px dashed rgba(234, 232, 224, 0.5);
+  border-bottom: 1px dashed rgba(234, 232, 224, 0.5);
   color: rgba(234, 232, 224, 0.6);
   font-family: var(--mono);
   font-size: 0.62rem;
@@ -1011,6 +1014,26 @@ a, button { -webkit-tap-highlight-color: transparent; }
    hide phone markup there.
    ========================================================================== */
 .only-phone, .log-axis, .more { display: none; }
+
+/* Small laptops, above 1100px and up to 1490px. In one row the header needs
+   1473px, and it used to push the creative résumé off the right edge. Now its
+   parts move closer as the window gets narrower (--air goes from 12px to 0).
+   Under 1350px "résumé" is said once for the pair, and under 1275px the status
+   line goes, as it does on tablets. */
+@media screen and (min-width: 1100.02px) and (max-width: 1490px) {
+  .site-header { --air: clamp(0px, (100vw - 1350px) * 0.086, 12px); gap: calc(1.25rem + var(--air)); font-size: calc(0.95rem + var(--air) * 0.067); }
+  .site-nav { gap: calc(1.1rem + var(--air) * 0.93); }
+  .status { font-size: calc(0.8rem + var(--air) * 0.053); }
+  .nav-social a { width: calc(2.2rem + var(--air) * 0.4); height: calc(2.2rem + var(--air) * 0.4); }
+  .resume-pair a { padding-inline: calc(0.8rem + var(--air) * 0.27); }
+}
+@media screen and (min-width: 1275px) and (max-width: 1349.98px) {
+  .rp-pro .rp-word { display: none; }
+}
+@media screen and (min-width: 1100.02px) and (max-width: 1274.98px) {
+  .status { display: none; }
+  .site-nav { margin-right: auto; }
+}
 
 /* Tablets and phones on their side, 1100px and under. One row is too long for
    the header here, and it used to push the résumés off the right edge. Links
