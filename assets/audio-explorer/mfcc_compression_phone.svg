@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 920" role="img" aria-labelledby="title desc">
+  <title id="title">MFCC compression from Mel spectrum</title>
+  <desc id="desc">A dense Mel spectrogram is compressed into thirteen cepstral coefficients that summarize spectral shape.</desc>
+  <rect width="670" height="920" fill="#f7f4ee"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="40" y="66" fill="#69635a" font-size="24" letter-spacing="2">MFCCS</text>
+    <text x="40" y="112" fill="#111111" font-size="34" font-weight="700">A large texture becomes</text>
+    <text x="40" y="154" fill="#111111" font-size="34" font-weight="700">a small fingerprint</text>
+    <rect x="70" y="195" width="530" height="276" rx="20" fill="#ffffff" stroke="#d8d1c3" stroke-width="2"/>
+    <rect x="106" y="225" width="458" height="18" fill="#f7dfb1" opacity=".9"/>
+    <rect x="106" y="243" width="458" height="18" fill="#e5bd83" opacity=".9"/>
+    <rect x="106" y="261" width="458" height="18" fill="#c9865d" opacity=".9"/>
+    <rect x="106" y="279" width="458" height="18" fill="#8c684f" opacity=".9"/>
+    <rect x="106" y="297" width="458" height="18" fill="#536d75" opacity=".9"/>
+    <rect x="106" y="315" width="458" height="18" fill="#3f5d72" opacity=".9"/>
+    <rect x="106" y="333" width="458" height="18" fill="#51698e" opacity=".9"/>
+    <rect x="106" y="351" width="458" height="18" fill="#6f8b77" opacity=".9"/>
+    <rect x="106" y="369" width="458" height="18" fill="#b45309" opacity=".9"/>
+    <rect x="106" y="387" width="458" height="18" fill="#d99a66" opacity=".9"/>
+    <rect x="106" y="405" width="458" height="18" fill="#f1c27a" opacity=".9"/>
+    <rect x="106" y="423" width="458" height="18" fill="#fff3dc" opacity=".9"/>
+    <text x="335" y="510" fill="#69635a" font-size="24" text-anchor="middle">128 Mel values per frame</text>
+    <path d="M335 534 V588" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M324 576 L335 588 L346 576" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="70" y="614" width="530" height="230" rx="20" fill="#111111"/>
+    <rect x="119.0" y="762" width="20" height="50" rx="9" fill="#f7f4ee"/>
+    <rect x="153.5" y="689" width="20" height="123" rx="9" fill="#f7f4ee"/>
+    <rect x="188.0" y="652" width="20" height="160" rx="9" fill="#f7f4ee"/>
+    <rect x="222.5" y="713" width="20" height="99" rx="9" fill="#f7f4ee"/>
+    <rect x="257.0" y="672" width="20" height="140" rx="9" fill="#f7f4ee"/>
+    <rect x="291.5" y="744" width="20" height="68" rx="9" fill="#f7f4ee"/>
+    <rect x="326.0" y="722" width="20" height="90" rx="9" fill="#f7f4ee"/>
+    <rect x="360.5" y="771" width="20" height="41" rx="9" fill="#f7f4ee"/>
+    <rect x="395.0" y="740" width="20" height="72" rx="9" fill="#f7f4ee"/>
+    <rect x="429.5" y="782" width="20" height="30" rx="9" fill="#f7f4ee"/>
+    <rect x="464.0" y="768" width="20" height="44" rx="9" fill="#f7f4ee"/>
+    <rect x="498.5" y="793" width="20" height="19" rx="9" fill="#f7f4ee"/>
+    <rect x="533.0" y="784" width="20" height="28" rx="9" fill="#f7f4ee"/>
+    <text x="335" y="884" fill="#69635a" font-size="24" text-anchor="middle">13 coefficients summarize the envelope</text>
+  </g>
+</svg>

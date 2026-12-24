@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 800" role="img" aria-labelledby="title desc">
+  <title id="title">Fourier transform as frequency decomposition</title>
+  <desc id="desc">A mixed waveform enters a simple prism-like transform and separates into low, mid, and high frequency sine components.</desc>
+  <rect width="670" height="800" fill="#f7f4ee"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="40" y="66" fill="#69635a" font-size="24" letter-spacing="2">FOURIER TRANSFORM</text>
+    <text x="40" y="112" fill="#111111" font-size="34" font-weight="700">A waveform is a mixture</text>
+    <text x="40" y="154" fill="#111111" font-size="34" font-weight="700">of simpler waves</text>
+    <path d="M70 240 C89.1 184.1 103.9 184.1 123.0 240 C142.1 295.9 156.9 295.9 176.0 240 C195.1 184.1 209.9 184.1 229.0 240 C248.1 295.9 262.9 295.9 282.0 240 C301.1 184.1 315.9 184.1 335.0 240 C354.1 295.9 368.9 295.9 388.0 240 C407.1 184.1 421.9 184.1 441.0 240 C460.1 295.9 474.9 295.9 494.0 240 C513.1 184.1 527.9 184.1 547.0 240 C566.1 295.9 580.9 295.9 600.0 240" fill="none" stroke="#111111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="335" y="322" fill="#69635a" font-size="24" text-anchor="middle">mixed signal</text>
+    <path d="M335 342 V378" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M205 380 H465 L335 520 Z" fill="#ffffff" stroke="#d8d1c3" stroke-width="3"/>
+    <text x="335" y="422" fill="#69635a" font-size="25" text-anchor="middle">transform</text>
+    <path d="M335 520 C335 590 120 570 120 640" fill="none" stroke="#b45309" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M335 520 V640" fill="none" stroke="#4c7a67" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M335 520 C335 590 550 570 550 640" fill="none" stroke="#4f648f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M66 680 C75.7 653.4 83.3 653.4 93.0 680 C102.7 706.6 110.3 706.6 120.0 680 C129.7 653.4 137.3 653.4 147.0 680 C156.7 706.6 164.3 706.6 174.0 680" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M270 680 C277.8 642.8 283.9 642.8 291.7 680 C299.5 717.2 305.5 717.2 313.3 680 C321.1 642.8 327.2 642.8 335.0 680 C342.8 717.2 348.9 717.2 356.7 680 C364.5 642.8 370.5 642.8 378.3 680 C386.1 717.2 392.2 717.2 400.0 680" fill="none" stroke="#4c7a67" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M496 680 C499.9 653.4 502.9 653.4 506.8 680 C510.7 706.6 513.7 706.6 517.6 680 C521.5 653.4 524.5 653.4 528.4 680 C532.3 706.6 535.3 706.6 539.2 680 C543.1 653.4 546.1 653.4 550.0 680 C553.9 706.6 556.9 706.6 560.8 680 C564.7 653.4 567.7 653.4 571.6 680 C575.5 706.6 578.5 706.6 582.4 680 C586.3 653.4 589.3 653.4 593.2 680 C597.1 706.6 600.1 706.6 604.0 680" fill="none" stroke="#4f648f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="120" y="744" fill="#6f3b08" font-size="24" text-anchor="middle">low</text>
+    <text x="335" y="744" fill="#345b49" font-size="24" text-anchor="middle">mid</text>
+    <text x="550" y="744" fill="#34476f" font-size="24" text-anchor="middle">high</text>
+    <text x="120" y="774" fill="#6f3b08" font-size="24" text-anchor="middle">component</text>
+    <text x="335" y="774" fill="#345b49" font-size="24" text-anchor="middle">component</text>
+    <text x="550" y="774" fill="#34476f" font-size="24" text-anchor="middle">component</text>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 980" role="img" aria-labelledby="title desc">
+  <title id="title">Audio Explorer app architecture</title>
+  <desc id="desc">A minimal map of the Streamlit app, shared audio data object, compute modules, and Plotly rendering layer.</desc>
+  <rect width="670" height="980" fill="#f7f4ee"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="40" y="66" fill="#69635a" font-size="24" letter-spacing="2">APP ARCHITECTURE</text>
+    <text x="40" y="112" fill="#111111" font-size="34" font-weight="700">One shared audio object keeps</text>
+    <text x="40" y="154" fill="#111111" font-size="34" font-weight="700">the app understandable</text>
+    <rect x="135" y="195" width="400" height="112" rx="20" fill="#111111"/>
+    <text x="165" y="244" fill="#ffffff" font-size="30" font-weight="700">app.py</text>
+    <text x="165" y="282" fill="#cfc8bc" font-size="24">Streamlit controls</text>
+    <path d="M335 307 V352" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M324 340 L335 352 L346 340" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="135" y="362" width="400" height="146" rx="20" fill="#ffffff" stroke="#d8d1c3" stroke-width="2"/>
+    <text x="165" y="412" fill="#111111" font-size="30" font-weight="700">AudioFile</text>
+    <text x="165" y="450" fill="#69635a" font-size="24">samples, sample rate,</text>
+    <text x="165" y="482" fill="#69635a" font-size="24">duration, metadata</text>
+    <path d="M335 508 V540 H90 V776" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90 604 H124" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M114 594 L126 604 L114 614" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90 690 H124" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M114 680 L126 690 L114 700" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90 776 H124" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M114 766 L126 776 L114 786" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="135" y="568" width="400" height="72" rx="18" fill="#fffaf0" stroke="#d7b27a" stroke-width="2"/>
+    <text x="165" y="613" fill="#111111" font-size="26" font-weight="700">compute_waveform()</text>
+    <rect x="135" y="654" width="400" height="72" rx="18" fill="#eef6f2" stroke="#9fbea8" stroke-width="2"/>
+    <text x="165" y="699" fill="#111111" font-size="26" font-weight="700">compute_stft()</text>
+    <rect x="135" y="740" width="400" height="72" rx="18" fill="#eef3fb" stroke="#aab9d7" stroke-width="2"/>
+    <text x="165" y="785" fill="#111111" font-size="26" font-weight="700">compute_mfcc()</text>
+    <path d="M335 812 V858" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M324 846 L335 858 L346 846" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="135" y="868" width="400" height="72" rx="18" fill="#ffffff" stroke="#d8d1c3" stroke-width="2"/>
+    <text x="165" y="913" fill="#111111" font-size="26" font-weight="700">plotly figures</text>
+  </g>
+</svg>

@@ -115,7 +115,10 @@ dc_offset = np.mean(y)</code></pre>
           <p>The Fourier transform is one of those ideas that feels more dramatic the longer you sit with it. It says that a complicated signal can be written exactly as a sum of simple waves.</p>
 
           <figure class="article-figure">
-            <img src="../../assets/audio-explorer/fourier_prism_minimal.svg" alt="A minimal Fourier transform diagram showing a mixed waveform separated into frequency components" />
+            <picture>
+              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/fourier_prism_phone.svg" />
+              <img src="../../assets/audio-explorer/fourier_prism_minimal.svg" alt="A minimal Fourier transform diagram showing a mixed waveform separated into frequency components" />
+            </picture>
             <figcaption>The Fourier transform answers the question the waveform cannot: which frequencies are inside this sound?</figcaption>
           </figure>
 
@@ -133,7 +136,10 @@ magnitude = np.abs(X)</code></pre>
           <p>The short-time Fourier transform, or STFT, is a practical compromise. Instead of taking one Fourier transform across the entire signal, it slices the waveform into overlapping windows and computes a Fourier transform for each slice. Then it stacks those spectra side by side.</p>
 
           <figure class="article-figure">
-            <img src="../../assets/audio-explorer/stft_windows_minimal.svg" alt="A minimal STFT diagram showing overlapping windows over a waveform becoming spectrogram columns" />
+            <picture>
+              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/stft_windows_phone.svg" />
+              <img src="../../assets/audio-explorer/stft_windows_minimal.svg" alt="A minimal STFT diagram showing overlapping windows over a waveform becoming spectrogram columns" />
+            </picture>
             <figcaption>The STFT turns one long waveform into many local frequency snapshots.</figcaption>
           </figure>
 
@@ -150,7 +156,10 @@ S_db = librosa.amplitude_to_db(np.abs(S), ref=np.max)</code></pre>
           <p>A normal spectrogram uses a linear frequency axis. Every hertz gets equal spacing. Human hearing is not arranged like that. We are much more sensitive to small differences in low frequencies than equal-sized differences in high frequencies. The difference between 100 Hz and 200 Hz is enormous perceptually. The difference between 8,000 Hz and 8,100 Hz is not.</p>
 
           <figure class="article-figure">
-            <img src="../../assets/audio-explorer/mel_scale_minimal.svg" alt="A minimal comparison of linear frequency bins and Mel-spaced frequency bands" />
+            <picture>
+              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/mel_scale_phone.svg" />
+              <img src="../../assets/audio-explorer/mel_scale_minimal.svg" alt="A minimal comparison of linear frequency bins and Mel-spaced frequency bands" />
+            </picture>
             <figcaption>Mel scaling compresses high frequencies and keeps more detail in the lower ranges where human pitch perception is finer.</figcaption>
           </figure>
 
@@ -177,7 +186,10 @@ mel_db = librosa.power_to_db(mel_power, ref=np.max)</code></pre>
           <p>Mel-frequency cepstral coefficients, or MFCCs, compress the Mel spectrogram even further. They start with the log-Mel spectrum, apply a discrete cosine transform, and keep only a small number of coefficients. Audio Explorer keeps 13, which is a classic choice.</p>
 
           <figure class="article-figure">
-            <img src="../../assets/audio-explorer/mfcc_compression_minimal.svg" alt="A minimal MFCC diagram showing a dense Mel texture compressed into thirteen coefficients" />
+            <picture>
+              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/mfcc_compression_phone.svg" />
+              <img src="../../assets/audio-explorer/mfcc_compression_minimal.svg" alt="A minimal MFCC diagram showing a dense Mel texture compressed into thirteen coefficients" />
+            </picture>
             <figcaption>MFCCs summarize the broad spectral envelope instead of preserving every Mel band.</figcaption>
           </figure>
 
@@ -194,7 +206,10 @@ delta_mfcc = librosa.feature.delta(mfcc)</code></pre>
           <p>Rhythm takes a different route. Beat tracking begins by looking for onsets: moments where spectral energy rises sharply. Drum hits, plucked notes, and strong attacks tend to create these spikes.</p>
 
           <figure class="article-figure">
-            <img src="../../assets/audio-explorer/beat_tracking_minimal.svg" alt="A minimal beat tracking diagram showing onset peaks aligned to beat markers" />
+            <picture>
+              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/beat_tracking_phone.svg" />
+              <img src="../../assets/audio-explorer/beat_tracking_minimal.svg" alt="A minimal beat tracking diagram showing onset peaks aligned to beat markers" />
+            </picture>
             <figcaption>Beat tracking searches for strong repeated attacks and turns them into a tempo estimate and beat timeline.</figcaption>
           </figure>
 
@@ -209,7 +224,10 @@ beat_times = librosa.frames_to_time(beat_frames, sr=sr)</code></pre>
           <p>I kept the architecture plain, because the point was to learn the pipeline. There is one Streamlit entry point, one loader, and separate visualization modules for waveform, spectrogram, Mel spectrogram, MFCCs, rhythm, and audio physics helpers.</p>
 
           <figure class="article-figure">
-            <img src="../../assets/audio-explorer/app_architecture_minimal.svg" alt="A minimal architecture diagram for the Audio Explorer Streamlit app" />
+            <picture>
+              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/app_architecture_phone.svg" />
+              <img src="../../assets/audio-explorer/app_architecture_minimal.svg" alt="A minimal architecture diagram for the Audio Explorer Streamlit app" />
+            </picture>
             <figcaption>The architecture stays readable by separating loading, computation, and plotting.</figcaption>
           </figure>
 

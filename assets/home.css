@@ -1007,7 +1007,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
    Small screens
    --------------------------------------------------------------------------
    Kept last in the file so it can be read and changed on its own. Nothing in
-   here applies above 1100px. The two classes below hide phone markup there.
+   here applies above 1100px, or to a printed page. The two classes below
+   hide phone markup there.
    ========================================================================== */
 .only-phone, .log-axis { display: none; }
 
@@ -1015,7 +1016,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
    the header here, and it used to push the résumés off the right edge. Links
    go on a first strip that scrolls away; the name and the two résumés sit on
    a slim row that stays. Every target is 44px tall. */
-@media (max-width: 1100px) {
+@media screen and (max-width: 1100px) {
   :root { --nav-h: 3.5rem; --strip-h: 2.75rem; }
   .site-header {
     position: sticky;
@@ -1050,7 +1051,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 /* Phones, 760px and under. */
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
   .only-phone { display: inline; }
   .only-wide { display: none; }
 
@@ -1155,7 +1156,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 /* The smallest phones: the same slim row, a little tighter. */
-@media (max-width: 345px) {
+@media screen and (max-width: 345px) {
   .site-header { padding: 0 0.75rem; }
   .nav-social { margin-right: -0.7rem; }
   .brand { font-size: 1.05rem; }

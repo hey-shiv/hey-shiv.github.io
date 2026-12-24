@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 650" role="img" aria-labelledby="title desc">
+  <title id="title">Beat tracking from onset strength</title>
+  <desc id="desc">A waveform with onset peaks is aligned to beat markers and summarized as tempo and beat intervals.</desc>
+  <rect width="670" height="650" fill="#f7f4ee"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="40" y="66" fill="#69635a" font-size="24" letter-spacing="2">RHYTHM BRANCH</text>
+    <text x="40" y="112" fill="#111111" font-size="34" font-weight="700">Beat tracking looks for</text>
+    <text x="40" y="154" fill="#111111" font-size="34" font-weight="700">repeated moments of attack</text>
+    <path d="M40 300 C50.6 252.1 58.9 252.1 69.5 300 C80.1 347.9 88.4 347.9 99.0 300 C109.6 252.1 117.9 252.1 128.5 300 C139.1 347.9 147.4 347.9 158.0 300 C168.6 252.1 176.9 252.1 187.5 300 C198.1 347.9 206.4 347.9 217.0 300 C227.6 252.1 235.9 252.1 246.5 300 C257.1 347.9 265.4 347.9 276.0 300 C286.6 252.1 294.9 252.1 305.5 300 C316.1 347.9 324.4 347.9 335.0 300 C345.6 252.1 353.9 252.1 364.5 300 C375.1 347.9 383.4 347.9 394.0 300 C404.6 252.1 412.9 252.1 423.5 300 C434.1 347.9 442.4 347.9 453.0 300 C463.6 252.1 471.9 252.1 482.5 300 C493.1 347.9 501.4 347.9 512.0 300 C522.6 252.1 530.9 252.1 541.5 300 C552.1 347.9 560.4 347.9 571.0 300 C581.6 252.1 589.9 252.1 600.5 300 C611.1 347.9 619.4 347.9 630.0 300" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M79.0 214 V386" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="79.0" cy="214" r="9" fill="#b45309"/>
+    <path d="M166.7 214 V386" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="166.7" cy="214" r="9" fill="#b45309"/>
+    <path d="M254.4 214 V386" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="254.4" cy="214" r="9" fill="#b45309"/>
+    <path d="M342.1 214 V386" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="342.1" cy="214" r="9" fill="#b45309"/>
+    <path d="M429.8 214 V386" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="429.8" cy="214" r="9" fill="#b45309"/>
+    <path d="M517.5 214 V386" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="517.5" cy="214" r="9" fill="#b45309"/>
+    <path d="M605.2 214 V386" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="605.2" cy="214" r="9" fill="#b45309"/>
+    <text x="48" y="432" fill="#69635a" font-size="24">onset</text>
+    <text x="626" y="432" fill="#69635a" font-size="24" text-anchor="end">consistent spacing becomes tempo</text>
+    <rect x="110" y="480" width="450" height="118" rx="18" fill="#ffffff" stroke="#d8d1c3" stroke-width="2"/>
+    <text x="140" y="530" fill="#111111" font-size="28" font-weight="700">BPM + beat times</text>
+    <text x="140" y="568" fill="#69635a" font-size="24">a pulse map for the whole track</text>
+  </g>
+</svg>

@@ -3134,7 +3134,8 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
    Small screens
    --------------------------------------------------------------------------
    Kept last in the file so it can be read and changed on its own. Nothing in
-   here applies above 1000px. The class below hides phone wording there.
+   here applies above 1000px, or to a printed page. The class below hides
+   phone wording there.
    ========================================================================== */
 .only-phone { display: none; }
 
@@ -3142,7 +3143,7 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
    rows and stay there while you read. Links to other places now sit on a
    first strip that scrolls away; the name and the résumés are a slim row that
    stays. */
-@media (max-width: 1000px) {
+@media screen and (max-width: 1000px) {
   :root { --nav-h: 3.5rem; --strip-h: 2.75rem; }
   .site-header { top: calc(-1 * var(--strip-h)); flex-wrap: wrap; gap: 0; min-height: 0; padding: 0; background: color-mix(in srgb, var(--bg) 97%, transparent); }
   .site-nav { order: 2; flex: 0 0 100%; flex-wrap: nowrap; justify-content: flex-end; gap: var(--s5); height: var(--nav-h); font-size: 0.86rem; }
@@ -3164,9 +3165,8 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
 }
 
 /* Phones, 760px and under. */
-@media (max-width: 760px) {
-  .nav-word, .only-wide { display: none; }
-  .only-phone { display: inline; }
+@media screen and (max-width: 760px) {
+  .nav-word { display: none; }
   .site-nav { gap: var(--s4); }
 
   /* Labels: nothing under 12px. Tracking comes in as the size goes up, so
@@ -3214,8 +3214,15 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
   .detail-hero { padding-bottom: var(--s7); }
 }
 
+/* Figures that swap to an upright version here say top and bottom, not left
+   and right. */
+@media screen and (max-width: 600px) {
+  .only-wide { display: none; }
+  .only-phone { display: inline; }
+}
+
 /* The smallest phones. */
-@media (max-width: 345px) {
+@media screen and (max-width: 345px) {
   .nav-social a, .theme-toggle { width: 2.4rem; }
   .site-header > :last-child:not(.site-nav) { margin-right: -0.6rem; }
   .site-nav { gap: 0.6rem; font-size: 0.75rem; letter-spacing: 0; }

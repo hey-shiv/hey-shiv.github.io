@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 760" role="img" aria-labelledby="title desc">
+  <title id="title">Linear frequency compared with Mel scale</title>
+  <desc id="desc">A minimal comparison of equally spaced frequency bins and perceptually spaced Mel bands.</desc>
+  <rect width="670" height="760" fill="#f7f4ee"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="40" y="66" fill="#69635a" font-size="24" letter-spacing="2">MEL SCALE</text>
+    <text x="40" y="112" fill="#111111" font-size="34" font-weight="700">The model sees frequency</text>
+    <text x="40" y="154" fill="#111111" font-size="34" font-weight="700">closer to how we hear it</text>
+    <text x="48" y="234" fill="#111111" font-size="28" font-weight="700">Linear bins</text>
+    <path d="M50 300 H620" fill="none" stroke="#d8d1c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50.0 264 V336" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M121.2 264 V336" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M192.5 264 V336" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M263.8 264 V336" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M335.0 264 V336" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M406.2 264 V336" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M477.5 264 V336" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M548.8 264 V336" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M620.0 264 V336" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="48" y="374" fill="#69635a" font-size="24">0 Hz</text>
+    <text x="622" y="374" fill="#69635a" font-size="24" text-anchor="end">11 kHz</text>
+    <text x="48" y="460" fill="#111111" font-size="28" font-weight="700">Mel bands</text>
+    <path d="M50 526 H620" fill="none" stroke="#d8d1c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M50.0 490 V562" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M85.9 490 V562" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M126.8 490 V562" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M175.2 490 V562" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M235.9 490 V562" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M313.9 490 V562" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M415.5 490 V562" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M508.5 490 V562" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M620.0 490 V562" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="48" y="600" fill="#69635a" font-size="24">0 Mel</text>
+    <text x="622" y="600" fill="#69635a" font-size="24" text-anchor="end">perceptual high end</text>
+    <text x="335" y="672" fill="#69635a" font-size="24" text-anchor="middle">more resolution where pitch</text>
+    <text x="335" y="704" fill="#69635a" font-size="24" text-anchor="middle">differences matter most</text>
+  </g>
+</svg>

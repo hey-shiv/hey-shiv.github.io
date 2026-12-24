@@ -21,6 +21,6 @@
 .w .list { max-width: 640px; }
 
 /* Phones: the way back is a full-size target. */
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
   .w .back { padding: 0.7rem 0; margin: -0.7rem 0 calc(40px - 0.7rem); }
 }
