@@ -66,7 +66,7 @@
       })();
     </script>
     <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="stylesheet" href="assets/home.css?v=20" />
+    <link rel="stylesheet" href="assets/home.css?v=21" />
     <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin />
@@ -210,13 +210,19 @@
 
       <!-- ===================== MANIFESTO ===================== -->
       <section class="manifesto" aria-label="How I work">
-        <p class="bracket bracket-dark">[ how i work ]</p>
-        <p class="fill-text">
-          The hardest thing in music is knowing when not to play. A beautiful phrase in the
-          wrong place is the worst thing you can do. Every machine I build is learning that same
-          decision. One waits while you think and answers when you stop. One reads a plan and
-          sees a failure someone already lived through.
-        </p>
+        <div class="cut">
+          <p class="bracket bracket-dark">[ how i work<span aria-hidden="true"> &middot; <span class="cut-state">first draft</span></span> ]</p>
+          <!-- <del> is what the pen crosses out and data-note is what it writes above.
+               The words left over must be the words of the sentence below, in order. -->
+          <p class="draft" aria-hidden="true">
+            <del>Hello! I am a highly</del> <del data-note="says everyone">motivated engineer.</del>
+            I want to <del data-note="who talks like this?">leverage AI to</del> make
+            <del data-note="such as?">innovative solutions for</del> you<del>. I</del> feel
+            <del data-note="show, don&rsquo;t tell">passionate about</del> something new
+            <del data-note="really?">every day</del>.
+          </p>
+          <p class="final">I want to make you feel <u>something new</u>.</p>
+        </div>
       </section>
 
       <!-- ===================== WORK INDEX ===================== -->
@@ -555,6 +561,6 @@
     <script src="assets/vendor/lenis.min.js" defer></script>
     <script src="assets/site.js?v=7" defer></script>
     <script src="assets/swipe.js?v=3" defer></script>
-    <script src="assets/home.js?v=13" defer></script>
+    <script src="assets/home.js?v=14" defer></script>
   </body>
 </html>

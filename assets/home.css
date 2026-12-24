@@ -520,17 +520,51 @@ button { font: inherit; color: inherit; }
 .hero-doodle { position: absolute; left: var(--pad); bottom: 1.6rem; display: flex; align-items: flex-end; gap: 0.6rem; }
 
 /* ----------------------------------------------------------- manifesto --- */
-.manifesto { display: grid; gap: 2.2rem; padding: 18vh var(--pad) 20vh; }
-.fill-text {
-  max-width: 17em;
-  font-size: clamp(2rem, 4.6vw, 4.9rem);
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+/* The paragraph everyone writes, crossed out until one sentence is left. At
+   rest (no script, less motion, print) the crossed-out draft simply stands
+   above the sentence. With motion the two share one place, and they do so from
+   the first paint, so that nothing below moves when the script arrives.
+   home.js then adds .is-live: the pen draws over the draft, and the words it
+   leaves fly into the sentence. If it cannot, it adds .is-plain. */
+.manifesto { padding: 18vh var(--pad) 20vh; }
+.cut { position: relative; display: grid; gap: 2.2rem; }
+.draft, .final { font-weight: 600; font-variation-settings: "opsz" 96; letter-spacing: -0.045em; text-wrap: balance; }
+.draft { max-width: 17.5em; font-size: clamp(2rem, min(4.3vw, 8.6vh), 4.7rem); line-height: 1.52; }
+.draft del { color: rgba(42, 26, 23, 0.3); text-decoration-color: var(--accent); text-decoration-thickness: 0.085em; }
+.final { font-size: clamp(3rem, 9vw, 10rem); line-height: 0.94; }
+.final u { text-decoration-color: var(--accent); text-decoration-thickness: 0.055em; text-decoration-skip-ink: none; text-underline-offset: 0.1em; }
+.pen, .pen-notes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pen path { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pen-notes span {
+  position: absolute;
+  color: var(--ink-soft);
+  font-family: var(--hand);
+  font-size: clamp(1.15rem, 2vw, 1.9rem);
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
 }
-.js-motion .fill-text .w { color: rgba(14, 14, 12, 0.14); transition: color 0.25s linear; }
-.js-motion .fill-text .w.on { color: var(--ink); }
+.pen-notes .on { opacity: 1; }
+.pen-notes .verdict { font-size: clamp(1.6rem, 3vw, 2.9rem); transform: rotate(-5deg); }
+@media print { .is-live .draft, .fly, .pen, .pen-notes { display: none; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js .manifesto:not(.is-plain) .draft, .fly { grid-area: 2 / 1; }
+  .js .manifesto:not(.is-plain) .final:not(.fly) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .is-live .draft del { color: inherit; text-decoration: none; }
+  .fly span { display: inline-block; transform-origin: 0 0; }
+  .fly u { text-decoration: none; }
+}
+/* Wide screens hold the page still while you scroll through the crossing out. */
+@media screen and (min-width: 760.02px) and (prefers-reduced-motion: no-preference) {
+  .js .manifesto:not(.is-plain) { height: calc(100vh + min(260vh, 2000px)); height: calc(100svh + min(260svh, 2000px)); padding: 0; }
+  .js .manifesto:not(.is-plain) .cut { position: sticky; top: 0; height: 100vh; height: 100svh; padding: var(--nav-h) var(--pad) 0; align-content: center; overflow: hidden; }
+}
+/* An upright tablet has the height for bigger type. */
+@media screen and (min-width: 760.02px) and (orientation: portrait) {
+  .draft { font-size: 5.2vw; }
+  .final { font-size: 10.9vw; }
+}
 
 /* ---------------------------------------------------------- work index --- */
 .work, .also { padding: 0 var(--pad) 14vh; }
@@ -1174,8 +1208,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .work-head { gap: 0.5rem; margin-bottom: 1.1rem; }
   .skills-head { gap: 0.7rem; margin-bottom: 0.9rem; }
   .work, .also, .skills { padding-top: 0; padding-bottom: 3.2rem; }
-  .manifesto { gap: 1rem; padding: 2.2rem var(--pad) 3.2rem; }
-  .fill-text { font-size: 1.45rem; line-height: 1.16; }
+  .manifesto { padding: 2.2rem var(--pad) 3.2rem; }
+  .cut { gap: 1rem; }
+  .draft { font-size: 7.5vw; line-height: 1.6; }
+  .final { font-size: 13.2vw; }
 
   /* Hero: the deck takes the height of its cards, no more. */
   .hero { gap: 0.6rem; padding: 1.5rem var(--pad) 1.2rem; }
@@ -1387,6 +1423,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Big phones: the small builds have room for their whole text. */
 @media screen and (min-width: 540px) and (max-width: 760px) {
+  .draft { font-size: 5.2vw; line-height: 1.52; }
+  .final { font-size: 10.9vw; }
   .js .cell:not(.is-open) > p:not([class]) { display: block; -webkit-mask: none; mask: none; }
   .js .cell .more { display: none; }
 }

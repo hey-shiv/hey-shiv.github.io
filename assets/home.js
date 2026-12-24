@@ -86,7 +86,7 @@
     }
 
     // Everything the notes must stay clear of, in page coordinates.
-    var avoidSel = ".site-header, .hero-copy, .deck, .hero-doodle, .stack, .constellation, .contact, " +
+    var avoidSel = ".site-header, .hero-copy, .deck, .hero-doodle, .manifesto, .stack, .constellation, .contact, " +
       "main h1, main h2, main h3, main p, main li, main a, main button, main figure, main dl, .case, .wall, .index, .cells";
     var textRects = [];   // page-coordinate boxes of everything readable, for the per-frame check
     function placeAll() {
@@ -466,8 +466,11 @@
   });
 
   /* ---- everything below needs GSAP ---------------------------------------- */
-  var gsap = window.gsap, ST = window.ScrollTrigger;
-  if (reduced || !gsap || !ST) return;
+  var gsap = window.gsap, ST = window.ScrollTrigger, manifesto = document.querySelector(".manifesto");
+  if (reduced || !gsap || !ST) {
+    if (manifesto) manifesto.classList.add("is-plain");
+    return;
+  }
   gsap.registerPlugin(ST);
   setTimeout(choreograph, 0);                            // its own turn, so a tap is never kept waiting
 
@@ -511,23 +514,127 @@
     }, { once: true });
   }
 
-  /* ---- manifesto: words fill in as you read ------------------------------- */
-  document.querySelectorAll(".fill-text").forEach(function (p) {
-    var words = p.textContent.trim().split(/\s+/).map(function (w) {
-      var s = document.createElement("span");
-      s.className = "w";
-      s.textContent = w;
-      return s;
-    });
-    p.textContent = "";
-    words.forEach(function (w, i) { if (i) p.appendChild(document.createTextNode(" ")); p.appendChild(w); });
-    ST.create({
-      trigger: p, start: "top 80%", end: "bottom 40%", scrub: true,
-      onUpdate: function (self) {
-        var n = Math.round(self.progress * words.length);
-        for (var i = 0; i < words.length; i++) words[i].classList.toggle("on", i < n);
+  /* ---- manifesto: a first draft is crossed out, the words left fly together */
+  // Wide screens hold still and cross the words out as you scroll. A phone plays
+  // it once, when the paragraph arrives, so that it costs no extra scrolling.
+  // Both texts live in the page. If they no longer match, or nothing is
+  // underlined, they stay as they are.
+  if (manifesto) gsap.matchMedia().add({ phone: "(max-width: 760px)", wide: "(min-width: 760.02px)" }, function (mq) {
+    var cut = manifesto.querySelector(".cut"), asWritten = cut.innerHTML;
+    var draft = cut.querySelector(".draft"), last = cut.querySelector(".final"), state = cut.querySelector(".cut-state");
+    var clamp = gsap.utils.clamp(0, 1), part = function (v, a, b) { return clamp((v - a) / (b - a)); };
+    var ease = function (t) { return t * t * (3 - 2 * t); };
+    var add = function (tag, cls, text) { var n = document.createElement(tag); n.className = cls; n.textContent = text || ""; return n; };
+    // Every word gets a span; outside the crossed-out parts a full stop gets its own.
+    function split(p) {
+      var texts = [], walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), out = [];
+      while (walk.nextNode()) texts.push(walk.currentNode);
+      texts.forEach(function (t) {
+        var struck = t.parentNode.tagName === "DEL", bits = document.createDocumentFragment();
+        t.data.split(struck ? /(\s+)/ : /(\s+|\.)/).forEach(function (w) {
+          if (!w.trim()) { if (w) bits.appendChild(document.createTextNode(" ")); return; }
+          var s = add("span", "", w);
+          s.struck = struck; s.under = t.parentNode.tagName === "U"; s.note = "";
+          if (struck && t.parentNode.dataset.note) { s.note = t.parentNode.dataset.note; t.parentNode.dataset.note = ""; }
+          bits.appendChild(s); out.push(s);
+        });
+        t.parentNode.replaceChild(bits, t);
+      });
+      return out;
+    }
+    var fly = last.cloneNode(true);
+    fly.classList.add("fly");
+    fly.setAttribute("aria-hidden", "true");
+    var all = split(draft), end = split(fly), said = function (s) { return s.textContent; };
+    var kept = all.filter(function (s) { return !s.struck; }), struck = all.filter(function (s) { return s.struck; });
+    if (kept.map(said).join(" ") !== end.map(said).join(" ") || !end.some(function (s) { return s.under; })) { cut.innerHTML = asWritten; manifesto.classList.add("is-plain"); return; }
+
+    var pen = document.createElementNS("http://www.w3.org/2000/svg", "svg"), notes = add("div", "pen-notes");
+    pen.setAttribute("class", "pen");
+    pen.setAttribute("aria-hidden", "true");
+    notes.setAttribute("aria-hidden", "true");
+    struck.forEach(function (s) { if (s.note) s.note = notes.appendChild(add("span", "", s.note)); });
+    var verdict = notes.appendChild(add("span", "verdict", "keep."));
+    cut.append(fly, pen, notes);
+    manifesto.classList.add("is-live");
+
+    var strokes = [], under, from = [], to = [], leave = [], across = [], size = 1, at = { p: 0 };
+    var wobble = function (i) { var x = Math.sin(i * 91.7) * 4375.5; return x - Math.floor(x) - 0.5; };   // a steady hand, but a hand
+    function stroke(width, d) {
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("pathLength", 1); path.setAttribute("stroke-width", width); path.setAttribute("d", d);
+      return pen.appendChild(path);
+    }
+    function measure() {
+      var box = cut.getBoundingClientRect(), f = parseFloat(getComputedStyle(draft).fontSize), big = parseFloat(getComputedStyle(fly).fontSize);
+      var where = function (s) { var r = s.getBoundingClientRect(); return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height }; };
+      end.forEach(function (s) { s.style.transform = "none"; });
+      from = kept.map(where); to = end.map(where); size = f / big;
+      from.forEach(function (r, i) { r.y += (r.h - to[i].h * size) / 2; });      // line heights differ: match the letters, not the boxes
+      pen.textContent = "";
+      strokes = struck.map(function (s, i) {
+        var r = where(s), next = struck[i + 1], n = next && where(next), a = f * 0.1, y = r.y + r.h * 0.56;
+        var joined = n && all.indexOf(next) === all.indexOf(s) + 1 && Math.abs(n.y - r.y) < 4;
+        return stroke(Math.max(3, f * 0.085), "M" + (r.x - a) + " " + (y + wobble(i) * a) +
+          " C" + (r.x + r.w * 0.3) + " " + (y + wobble(i + 9) * a * 2) + " " + (r.x + r.w * 0.7) + " " + (y + wobble(i + 21) * a * 2) +
+          " " + (r.x + r.w + (joined ? f * 0.24 : a)) + " " + (y + wobble(i + 1) * a));
+      });
+      struck.forEach(function (s, i) {
+        if (!s.note) return;
+        var r = where(s);
+        s.note.style.left = Math.min(r.x + f * 0.2, box.width - s.note.offsetWidth - 12) + "px";
+        s.note.style.top = r.y - f * 0.34 + "px";
+        s.note.style.transform = "rotate(" + (i % 2 ? 2 : -3) + "deg)";
+      });
+      // The line goes under the underlined words, or under their last line.
+      var u = to.filter(function (r, i) { return end[i].under; }), e = u[u.length - 1];
+      var x0 = u.filter(function (r) { return Math.abs(r.y - e.y) < 5; })[0].x, x1 = e.x + e.w, y = e.y + e.h * 0.98, long = x1 - x0;
+      under = stroke(Math.max(4, big * 0.055), "M" + x0 + " " + y + " C" + (x0 + long * 0.3) + " " + (y - big * 0.05) + " " + (x0 + long * 0.6) + " " + (y + big * 0.07) + " " + x1 + " " + (y - big * 0.02));
+      verdict.style.left = x1 - verdict.offsetWidth + "px";
+      verdict.style.top = y + big * 0.16 + "px";
+      // Who leaves when: line by line. A word on its way right would run into the
+      // next one, so then the last word of the line goes first; and two that part
+      // in opposite directions keep a wider gap.
+      var t = 0, i = 0;
+      across = to.map(function (r, k) { return r.x > from[k].x - 1; });
+      while (i < kept.length) {
+        var line = [];
+        for (var y0 = from[i].y; i < kept.length && Math.abs(from[i].y - y0) < f * 0.5; i++) line.push(i);
+        if (line.slice(0, -1).some(function (k) { return across[k]; })) line.reverse();
+        line.forEach(function (k, n) { if (n) t += across[k] === across[line[n - 1]] ? 0.04 : 0.22; leave[k] = t; });
+        t += 0.16;
       }
-    });
+      leave = leave.map(function (v) { return v * 0.66 / (t - 0.16); });
+    }
+    function draw() {
+      var p = at.p, crossed = part(p, 0.05, 0.55) * struck.length, go = part(p, 0.61, 0.9), gone = 1 - part(p, 0.6, 0.7), up = p > 0.6;
+      struck.forEach(function (s, i) {
+        var t = clamp(crossed - i);
+        strokes[i].style.strokeDashoffset = 1 - t;
+        strokes[i].style.opacity = t ? gone : 0;
+        s.style.opacity = (1 - 0.8 * t) * gone;
+        if (s.note) s.note.classList.toggle("on", crossed > i + 0.6 && !up);
+      });
+      kept.forEach(function (s) { s.style.visibility = up ? "hidden" : ""; });
+      end.forEach(function (s, i) {
+        // To the right: across, then up. To the left: up, then across, and only then does it grow.
+        var q = clamp((go - leave[i]) / 0.34), one = 1 - ease(clamp(q * 1.5)), two = 1 - ease(clamp(q * 1.5 - 0.5));
+        var x = across[i] ? one : two, y = across[i] ? two : one, small = across[i] ? 1 - ease(q) : two;
+        s.style.visibility = up ? "" : "hidden";
+        s.style.transform = q > 0.999 ? "none" : "translate(" + ((from[i].x - to[i].x) * x).toFixed(2) + "px," + ((from[i].y - to[i].y) * y).toFixed(2) + "px) scale(" + (1 - (1 - size) * small).toFixed(4) + ")";
+      });
+      under.style.strokeDashoffset = 1 - ease(part(p, 0.91, 0.97));
+      under.style.opacity = p > 0.911 ? 1 : 0;
+      verdict.classList.toggle("on", p > 0.965);
+      if (state) state.textContent = p > 0.75 ? "final draft" : "first draft";
+    }
+    function fit() { measure(); draw(); }
+    fit();
+    ST.addEventListener("refresh", fit);
+    gsap.to(at, mq.conditions.phone
+      ? { p: 1, delay: 0.4, duration: 6, ease: "none", onUpdate: draw, scrollTrigger: { trigger: draft, start: "top 62%", once: true } }
+      : { p: 1, ease: "none", onUpdate: draw, scrollTrigger: { trigger: manifesto, start: "top top", end: "bottom bottom", scrub: 0.3 } });
+    return function () { ST.removeEventListener("refresh", fit); manifesto.classList.remove("is-live"); cut.innerHTML = asWritten; };
   });
 
   /* ---- index rows, cells and headings slide in ---------------------------- */
