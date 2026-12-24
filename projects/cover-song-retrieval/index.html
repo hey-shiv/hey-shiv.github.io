@@ -19,7 +19,7 @@
       })();
     </script>
     <link rel="icon" type="image/png" href="../../assets/favicon.png" />
-    <link rel="stylesheet" href="../../assets/site.css?v=2" />
+    <link rel="stylesheet" href="../../assets/site.css?v=3" />
     <link rel="preload" href="../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../../assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
   </head>
@@ -27,9 +27,10 @@
     <div class="container">
       <header class="site-header">
         <nav class="site-nav" aria-label="Primary">
-          <a href="../../index.html" class="nav-logo" aria-label="Home">Shivashant</a>
-          <a href="../../index.html" class="nav-work" aria-current="page">Work</a>
+          <a href="../../index.html" class="nav-logo" aria-label="Shivashant, home">Shivashant</a>
+          <a href="../../index.html#work" class="nav-work" aria-current="true">Work</a>
           <a href="../../resume/">Professional<span class="nav-word"> r&eacute;sum&eacute;</span></a>
+          <a href="../../writings/" class="nav-writings">Writings</a>
           <a href="../../creative-resume/" class="nav-creative">&#10022; Creative<span class="nav-word"> r&eacute;sum&eacute;</span></a>
         </nav>
         <ul class="nav-social" aria-label="Social links">
@@ -176,7 +177,7 @@
         </section>
 
         <section aria-labelledby="overview">
-          <p class="section-label" id="overview">Overview</p>
+          <p class="section-label" role="heading" aria-level="2" id="overview">Overview</p>
           <p>
             A cover changes the key, the tempo, the instruments, the singer, sometimes the
             structure. What stays is the composition, a sequence of harmony. The system tries to
@@ -203,7 +204,7 @@
         </section>
 
         <section aria-labelledby="dataset">
-          <p class="section-label" id="dataset">Dataset</p>
+          <p class="section-label" role="heading" aria-level="2" id="dataset">Dataset</p>
           <p>
             Da-TACOS (Yesiler et al., ISMIR 2019). The benchmark subset holds 13,000 cover tracks
             in 1,000 cliques, plus 2,000 distractors that belong to no clique and exist purely to
@@ -211,9 +212,9 @@
             against all 15,000 recordings and has 12 true covers to find; a random ranking scores
             about 0.0008 MAP.
           </p>
-          <div class="metric-strip metric-strip-large" aria-label="Da-TACOS benchmark composition">
-            <span><strong>13000</strong> queries</span>
-            <span><strong>15000</strong> candidates</span>
+          <div class="metric-strip metric-strip-large" role="group" aria-label="Da-TACOS benchmark composition">
+            <span><strong>13,000</strong> queries</span>
+            <span><strong>15,000</strong> candidates</span>
             <span><strong>12</strong> covers per query</span>
             <span><strong>142</strong> tests</span>
           </div>
@@ -226,7 +227,7 @@
         </section>
 
         <section aria-labelledby="results">
-          <p class="section-label" id="results">Results</p>
+          <p class="section-label" role="heading" aria-level="2" id="results">Results</p>
           <h2>Four runs, and a 4.5&times; deficit that closed to 1.11&times;.</h2>
           <div class="compare">
             <table role="table" class="compare-table compare-table-wide">
@@ -274,7 +275,7 @@
         </section>
 
         <section aria-labelledby="learned">
-          <p class="section-label" id="learned">What the experiments taught</p>
+          <p class="section-label" role="heading" aria-level="2" id="learned">What the experiments taught</p>
           <ul class="lab-note-list">
             <li>
               <strong>The shortlist is the ceiling</strong>
@@ -329,7 +330,7 @@
         </section>
 
         <section class="architecture-panel" aria-labelledby="architecture">
-          <p class="section-label" id="architecture">Architecture</p>
+          <p class="section-label" role="heading" aria-level="2" id="architecture">Architecture</p>
           <h2>Audio features to a ranked list, in two stages.</h2>
           <figure class="system-map" aria-label="Cover song retrieval architecture diagram">
             <div class="system-map-title">
@@ -393,7 +394,7 @@
         </section>
 
         <section aria-labelledby="decisions" data-fold>
-          <p class="section-label" id="decisions">Design decisions</p>
+          <p class="section-label" role="heading" aria-level="2" id="decisions">Design decisions</p>
           <ul class="detail-list">
             <li>Implement the classical baseline first, so a neural improvement has to prove itself against something real.</li>
             <li>Write DTW and the retrieval metrics from the textbook recurrence, with no cover-song library imported.</li>
@@ -406,7 +407,7 @@
         </section>
 
         <section aria-labelledby="failures" data-fold>
-          <p class="section-label" id="failures">Limitations</p>
+          <p class="section-label" role="heading" aria-level="2" id="failures">Limitations</p>
           <ul class="lab-note-list">
             <li>
               <strong>Accuracy is below published systems</strong>
@@ -432,7 +433,7 @@
         </section>
 
         <section aria-labelledby="lessons" data-fold>
-          <p class="section-label" id="lessons">What it taught me</p>
+          <p class="section-label" role="heading" aria-level="2" id="lessons">What it taught me</p>
           <p>
             The hardest part was never the model. It was the discipline around it: deciding what
             counts as a correct retrieval, splitting so nothing can leak, and locking settings
@@ -448,7 +449,7 @@
         </section>
 
         <section aria-labelledby="roadmap" data-fold>
-          <p class="section-label" id="roadmap">What&rsquo;s next</p>
+          <p class="section-label" role="heading" aria-level="2" id="roadmap">What&rsquo;s next</p>
           <ul class="roadmap-list">
             <li>
               <span>Done</span>
@@ -480,7 +481,7 @@
         </section>
 
         <section aria-labelledby="reading" data-fold>
-          <p class="section-label" id="reading">Reading it stands on</p>
+          <p class="section-label" role="heading" aria-level="2" id="reading">Reading it stands on</p>
           <ul class="now-list">
             <li>Serr&agrave;, G&oacute;mez, Herrera &amp; Serra (2008) &mdash; chroma binary similarity and local alignment for cover song identification.</li>
             <li>Yesiler et al. (2019) &mdash; Da-TACOS, the dataset and benchmarking protocol this project follows.</li>
@@ -497,6 +498,6 @@
       </footer>
     </div>
     <script src="../../assets/instrument.js?v=6" defer></script>
-    <script src="../../assets/site.js?v=6" defer></script>
+    <script src="../../assets/site.js?v=7" defer></script>
   </body>
 </html>

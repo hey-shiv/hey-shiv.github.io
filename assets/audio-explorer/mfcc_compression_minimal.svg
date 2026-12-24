@@ -48,6 +48,6 @@
       <rect x="308" y="198" width="16" height="18" rx="8"/>
       <rect x="336" y="190" width="16" height="26" rx="8"/>
     </g>
-    <text x="50" y="348" fill="#cfc8bc" font-family="Inter, Arial, sans-serif" font-size="19">13 coefficients summarize the envelope</text>
+    <text x="50" y="348" fill="#69635a" font-family="Inter, Arial, sans-serif" font-size="19">13 coefficients summarize the envelope</text>
   </g>
 </svg>

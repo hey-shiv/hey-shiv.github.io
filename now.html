@@ -19,7 +19,7 @@
       })();
     </script>
     <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="stylesheet" href="assets/site.css?v=2" />
+    <link rel="stylesheet" href="assets/site.css?v=3" />
     <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
   </head>
@@ -27,8 +27,8 @@
     <div class="container">
       <header class="site-header">
         <nav class="site-nav" aria-label="Primary">
-          <a href="index.html" class="nav-logo" aria-label="Home">Shivashant</a>
-          <a href="index.html" class="nav-work">Work</a>
+          <a href="index.html" class="nav-logo" aria-label="Shivashant, home">Shivashant</a>
+          <a href="index.html#work" class="nav-work">Work</a>
           <a href="resume/">Professional<span class="nav-word"> r&eacute;sum&eacute;</span></a>
           <a href="writings/" class="nav-writings">Writings</a>
           <a href="creative-resume/" class="nav-creative">&#10022; Creative<span class="nav-word"> r&eacute;sum&eacute;</span></a>
@@ -52,7 +52,7 @@
         </section>
 
         <section aria-labelledby="now-focus">
-          <p class="section-label" id="now-focus">Currently</p>
+          <p class="section-label" role="heading" aria-level="2" id="now-focus">Currently</p>
           <ol class="status-list">
             <li>
               <span class="st-num">01</span>
@@ -98,7 +98,7 @@
         </section>
 
         <section aria-labelledby="active-projects">
-          <p class="section-label" id="active-projects">Active projects</p>
+          <p class="section-label" role="heading" aria-level="2" id="active-projects">Active projects</p>
           <div class="now-grid">
             <div class="now-block">
               <h3><a href="https://nodus-livid-seven.vercel.app/">NODUS</a></h3>
@@ -109,7 +109,7 @@
               </p>
             </div>
             <div class="now-block">
-              <h3>Cover Song Retrieval</h3>
+              <h3><a href="projects/cover-song-retrieval/">Cover Song Retrieval</a></h3>
               <p>
                 Complete. A two-stage system (learned encoder, then subsequence DTW reranking with
                 hubness correction) evaluated four times on the full Da-TACOS benchmark, with a
@@ -118,7 +118,7 @@
               </p>
             </div>
             <div class="now-block">
-              <h3>Coil</h3>
+              <h3><a href="projects/vcp-screener/">Coil</a></h3>
               <p>
                 Live and in daily use for my own swing-trade analysis. Recently added NSE Screens
                 (a typed query screener over every listed stock), a four-level sector picker, and
@@ -126,7 +126,7 @@
               </p>
             </div>
             <div class="now-block">
-              <h3>Audio Explorer</h3>
+              <h3><a href="blogs/Audio%20Explorer/">Audio Explorer</a></h3>
               <p>
                 A completed interactive toolkit for inspecting the transformations that prepare
                 audio for AI systems: waveform, STFT, Mel, MFCC and beat tracking.
@@ -136,7 +136,7 @@
         </section>
 
         <section aria-labelledby="bottlenecks">
-          <p class="section-label" id="bottlenecks">Where it is stuck</p>
+          <p class="section-label" role="heading" aria-level="2" id="bottlenecks">Where it is stuck</p>
           <ul class="now-list">
             <li>Shortlist recall: only 13.6% of true covers reach the top 30, and that caps the whole hybrid.</li>
             <li>Rerankers at large K: from a shortlist of about 200, most failures are covers outranked inside the list.</li>
@@ -147,7 +147,7 @@
         </section>
 
         <section aria-labelledby="experiments">
-          <p class="section-label" id="experiments">Next experiments</p>
+          <p class="section-label" role="heading" aria-level="2" id="experiments">Next experiments</p>
           <ul class="pipeline-grid">
             <li>
               <span>01</span>
@@ -168,7 +168,7 @@
         </section>
 
         <section aria-labelledby="reading">
-          <p class="section-label" id="reading">Reading</p>
+          <p class="section-label" role="heading" aria-level="2" id="reading">Reading</p>
           <ul class="now-list">
             <li>Serr&agrave; et al. 2008 on chroma binary similarity and local alignment for cover detection.</li>
             <li>Da-TACOS (Yesiler et al. 2019) for dataset structure, cliques, distractors, and benchmark discipline.</li>
@@ -179,7 +179,7 @@
         </section>
 
         <section aria-labelledby="milestones">
-          <p class="section-label" id="milestones">Milestones</p>
+          <p class="section-label" role="heading" aria-level="2" id="milestones">Milestones</p>
           <ul class="roadmap-list">
             <li>
               <span>Cover Song Retrieval</span>
@@ -204,6 +204,6 @@
         <p>Bengaluru, India / shivashant.work@gmail.com</p>
       </footer>
     </div>
-    <script src="assets/site.js?v=6" defer></script>
+    <script src="assets/site.js?v=7" defer></script>
   </body>
 </html>

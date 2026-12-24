@@ -234,13 +234,21 @@
   if (peek && fine && !reduced) {
     var peekImg = peek.querySelector("img");
     var px = 0, py = 0, peekOn = false;
-    document.querySelectorAll("[data-peek]").forEach(function (a) {
-      a.addEventListener("pointerenter", function () { peekImg.src = a.getAttribute("data-peek"); peek.classList.add("is-on"); peekOn = true; });
+    var hold = function () { peek.style.transform = "translate3d(" + px + "px," + py + "px,0) rotate(" + ((mouse.x - px) * 0.04).toFixed(2) + "deg)"; };
+    var rows = document.querySelectorAll("[data-peek]"), fetched = false;
+    rows.forEach(function (a) {
+      a.addEventListener("pointerenter", function (e) {
+        mouse.x = e.clientX; mouse.y = e.clientY;
+        if (Math.abs(mouse.x + 28 - px) > 300) { px = mouse.x + 28; py = mouse.y - 90; }
+        hold();
+        peekImg.src = a.getAttribute("data-peek"); peek.classList.add("is-on"); peekOn = true;
+        if (!fetched) { fetched = true; rows.forEach(function (r) { new Image().src = r.getAttribute("data-peek"); }); }
+      });
       a.addEventListener("pointerleave", function () { peek.classList.remove("is-on"); peekOn = false; });
     });
     loop(function () {
       px += (mouse.x + 28 - px) * 0.14; py += (mouse.y - 90 - py) * 0.14;
-      if (peekOn) peek.style.transform = "translate3d(" + px + "px," + py + "px,0) rotate(" + ((mouse.x - px) * 0.04).toFixed(2) + "deg)";
+      if (peekOn) hold();
       return Math.abs(mouse.x + 28 - px) + Math.abs(mouse.y - 90 - py) > 0.1;
     });
   }
@@ -536,7 +544,7 @@
 
   /* ---- stacked cases: each card recedes as the next one arrives ----------- */
   var mm = gsap.matchMedia();
-  mm.add("(min-width: 1100px) and (min-height: 860px)", function () {
+  mm.add("(min-width: 1240px) and (min-height: 860px)", function () {
     var cases = gsap.utils.toArray(".case");
     cases.forEach(function (c, i) {
       var next = cases[i + 1];
@@ -582,7 +590,7 @@
     });
   };
   mm.add(phones, function () { rise(document.querySelector(".stack"), "top 84%"); });
-  mm.add("(min-width: 761px) and (max-width: 1099px), (min-width: 761px) and (max-height: 859px)", function () {
+  mm.add("(min-width: 761px) and (max-width: 1239.98px), (min-width: 761px) and (max-height: 859.98px)", function () {
     gsap.utils.toArray(".case").forEach(function (c) { rise(c, "top 55%"); });
     gsap.utils.toArray(".wall .plate").forEach(function (f, i) {
       gsap.fromTo(f, { yPercent: i % 2 ? 14 : 8 }, {

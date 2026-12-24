@@ -17,8 +17,8 @@
 @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 400 800; font-stretch: 100%; font-display: swap; src: url("fonts/bricolage-grotesque.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/geist-mono.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/geist-mono.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Caveat"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/caveat.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Caveat"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/caveat.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 400; font-display: block; src: url("fonts/caveat.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 500; font-display: block; src: url("fonts/caveat.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 
 :root {
@@ -260,7 +260,7 @@ button { font: inherit; color: inherit; }
   gap: 1rem;
   color: rgba(234, 232, 224, 0.55);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
 }
 .dash-foot span:first-child { color: var(--cream); }
 
@@ -283,7 +283,7 @@ button { font: inherit; color: inherit; }
   transition: transform 1.2s var(--ease);
 }
 .bar-hi i { background: var(--accent); }
-.bar span { position: absolute; left: 0; right: 0; bottom: -1.5rem; color: rgba(234, 232, 224, 0.55); font-family: var(--mono); font-size: 0.66rem; text-align: center; }
+.bar span { position: absolute; left: 0; right: 0; bottom: -1.5rem; color: rgba(234, 232, 224, 0.55); font-family: var(--mono); font-size: 0.6875rem; text-align: center; }
 .bar + .bar i { transition-delay: 0.08s; }
 .bar + .bar + .bar i { transition-delay: 0.16s; }
 .bar + .bar + .bar + .bar i { transition-delay: 0.24s; }
@@ -298,7 +298,7 @@ button { font: inherit; color: inherit; }
   border-bottom: 1px dashed rgba(234, 232, 224, 0.5);
   color: rgba(234, 232, 224, 0.6);
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-style: normal;
   text-align: right;
   line-height: 1.6;
@@ -314,7 +314,7 @@ button { font: inherit; color: inherit; }
 .dash-empty p { position: absolute; inset: 0 0 1.6rem; display: grid; place-items: center; color: var(--cream); font-family: var(--mono); font-size: 0.8rem; }
 
 .dash-pairs { display: grid; gap: 0.55rem; }
-.pair-label { margin-top: 0.4rem; color: rgba(234, 232, 224, 0.55); font-family: var(--mono); font-size: 0.66rem; }
+.pair-label { margin-top: 0.4rem; color: rgba(234, 232, 224, 0.55); font-family: var(--mono); font-size: 0.6875rem; }
 .hbar { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) 3.4rem; align-items: center; gap: 0.7rem; font-family: var(--mono); font-size: 0.72rem; }
 .hbar span { color: rgba(234, 232, 224, 0.7); }
 .hbar i {
@@ -368,14 +368,14 @@ button { font: inherit; color: inherit; }
 
 /* Two résumés, one capsule: the professional one stays quiet, the creative one carries the colour. */
 .resume-pair { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-2); padding: 3px; gap: 2px; }
-.resume-pair a { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 1rem; border-radius: 999px; font-weight: 600; white-space: nowrap; transition: background-color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s; }
+.resume-pair a { display: inline-flex; align-items: center; padding: 0.45rem 1rem; border-radius: 999px; font-weight: 600; white-space: nowrap; transition: background-color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s; }
 .rp-pro { color: var(--ink-soft); font-weight: 500; }
 .rp-pro:hover { background: var(--stone-2); color: var(--ink); }
 .rp-creative { position: relative; overflow: hidden; background: var(--accent); color: var(--ink); box-shadow: 0 2px 14px -2px rgba(255, 111, 97, 0.55); }
 .rp-creative::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%); transform: translateX(-120%); }
 .rp-creative:hover { transform: translateY(-1px); box-shadow: 0 6px 20px -4px rgba(255, 111, 97, 0.7); }
 .rp-creative:hover::after { transform: translateX(120%); transition: transform 0.7s var(--ease); }
-.rp-spark { width: 0.9rem; height: 0.9rem; fill: currentColor; animation: spark 3.6s var(--ease) infinite; }
+.rp-spark { width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; fill: currentColor; animation: spark 3.6s var(--ease) infinite; }
 @keyframes spark { 0%, 70%, 100% { transform: rotate(0) scale(1); } 85% { transform: rotate(90deg) scale(1.3); } }
 .resume-pair a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .rp-spark { animation: none; } .rp-creative::after { display: none; } }
@@ -497,8 +497,15 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 4px 12px -6px rgba(42, 26, 23, 0.4);
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: 0.6875rem;
   white-space: nowrap;
+}
+/* At rest three of the four cards are half covered, so they show a number only
+   and the name slides out of it when you reach for the card. */
+@media (min-width: 761px) {
+  .ct-name { display: inline-block; max-width: 0; overflow: hidden; vertical-align: top; white-space: pre; transition: max-width 0.45s var(--ease); }
+  .card:last-child .ct-name, .card:hover .ct-name, .card a:focus-visible .ct-name { max-width: 9rem; }
+  .deck:has(.card:not(:last-child):hover) .card:last-child .ct-name { max-width: 0; }
 }
 @media (hover: hover) {
   .deck .card:hover > a, .deck .card > a:focus-visible {
@@ -641,7 +648,7 @@ button { font: inherit; color: inherit; }
 .plate-art .frame img { aspect-ratio: 4 / 5; object-fit: cover; }
 .plate figcaption { display: grid; gap: 0.1rem; color: var(--label); }
 .plate figcaption b { font-size: 0.8rem; font-weight: 600; letter-spacing: -0.01em; }
-.plate figcaption span { color: var(--label-soft); font-family: var(--mono); font-size: 0.6rem; line-height: 1.4; }
+.plate figcaption span { color: var(--label-soft); font-family: var(--mono); font-size: 0.6875rem; letter-spacing: -0.02em; line-height: 1.4; text-wrap: balance; }
 
 .wall-note {
   position: absolute;
@@ -653,6 +660,7 @@ button { font: inherit; color: inherit; }
   font-size: clamp(1.3rem, 1.7vw, 1.7rem);
   line-height: 1;
   text-align: center;
+  text-wrap: balance;
 }
 .wall-arrow {
   position: absolute;
@@ -666,12 +674,13 @@ button { font: inherit; color: inherit; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.wall:not(:has(.plate-data)) .wall-arrow { display: none; }     /* one picture: nothing to point at */
 
 .case-body { display: grid; gap: 1rem; }
 .case-title { font-size: clamp(2.3rem, 3.8vw, 4.4rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.055em; }
 .case-title a { background: linear-gradient(currentColor, currentColor) no-repeat 0 95% / 0 3px; transition: background-size 0.5s var(--ease); }
 .case-title a:hover { background-size: 100% 3px; }
-.case-q { font-size: clamp(1.15rem, 1.5vw, 1.4rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
+.case-q { font-size: clamp(1.15rem, 1.5vw, 1.4rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; text-wrap: pretty; }
 .case-body > p:not([class]) { font-size: 0.95rem; line-height: 1.6; opacity: 0.82; }
 .case-data .dash-bars { height: 8.5rem; }
 
@@ -688,6 +697,7 @@ button { font: inherit; color: inherit; }
 .skills { padding: 6vh var(--pad) 16vh; }
 .skills-head { display: grid; gap: 1.2rem; max-width: 60rem; margin-bottom: 2rem; }
 .skills-head h2 { font-size: clamp(2.4rem, 5.2vw, 5.6rem); }
+.skills-head h2, .about h2 { text-wrap: balance; }
 .constellation { position: relative; height: clamp(34rem, 80vh, 48rem); }
 .links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .links line { stroke: var(--ink); stroke-width: 1; opacity: 0.1; transition: opacity 0.35s; }
@@ -767,7 +777,7 @@ button { font: inherit; color: inherit; }
   50%  { transform: translate(-6%, 7%) scale(0.97); }
   75%  { transform: translate(-15%, -4%) scale(1.03); }
   100% { transform: translate(0, 0) scale(1); }
-} }
+}
 .contact :focus-visible { outline-color: var(--navy); }
 .contact .bracket { color: var(--navy-soft); }
 
@@ -811,7 +821,7 @@ button { font: inherit; color: inherit; }
 .sound-toggle {
   position: absolute;
   top: 1.4rem;
-  right: var(--pad);
+  left: calc(var(--pad) + 5.5rem);                      /* where a score has its tempo mark, clear of the stems */
   padding: 0.3rem 0.7rem;
   border: 1px solid rgba(27, 42, 74, 0.16);
   border-radius: 999px;
@@ -906,13 +916,22 @@ button { font: inherit; color: inherit; }
 
 /* ---------------------------------------------------------- responsive --- */
 /* Stacking only where a whole card fits the screen. */
-@media (min-width: 1100px) and (min-height: 860px) {
+@media (min-width: 1240px) and (min-height: 860px) {
   .case {
     position: sticky;
     top: calc(var(--nav-h) + 1rem + var(--n) * 1.1rem);
     height: min(44rem, calc(100vh - var(--nav-h) - 3rem - var(--n) * 1.1rem));
+    grid-template-rows: minmax(0, 1fr);                  /* the panel ends with the card, never below it */
   }
-  }
+  /* The card's height is fixed, so on big screens the pictures stop growing
+     before they cover the handwritten note above them. */
+  .wall .plate-art { width: min(57%, 25.25rem); }
+  .wall .plate-data { width: min(43%, 19rem); }
+}
+/* Below 1500px the text wraps onto more lines and needs the whole height. */
+@media (min-width: 1240px) and (max-width: 1500px) and (min-height: 860px) {
+  .case-side, .case-flip .case-side { padding-block: 0; gap: 1.2rem; }
+}
 
 @media (max-width: 1100px) {
   .status { display: none; }
@@ -924,7 +943,7 @@ button { font: inherit; color: inherit; }
     transition: none;
     will-change: transform;                             /* four finished prints to move, not to redraw */
     transform: translate(-50%, -50%)
-      translateX(calc(var(--off) * (3vw + var(--spread, 0) * 13vw)))
+      translateX(calc(var(--off) * (max(3vw, 2.15rem) * (1 - var(--spread, 0)) + var(--spread, 0) * var(--fan, 16vw))))
       translateY(calc(var(--off) * var(--off) * var(--spread, 0) * 2.2vw - var(--spread, 0) * 1.5rem))
       rotate(calc(var(--off) * (6deg - var(--spread, 0) * 1deg)))
       scale(calc(0.94 + var(--spread, 0) * 0.08));
@@ -933,14 +952,22 @@ button { font: inherit; color: inherit; }
   .case-flip .wall { order: 0; }
   .plate { transition: none; }
   .case-flip .case-side { padding: 1rem 0; }
-  .cells { grid-template-columns: minmax(0, 1fr); }
+  .card:not(:last-child) .card-tag { opacity: var(--spread, 0); }     /* the labels show as the fan opens */
+  html:not(.js-motion) .deck { --spread: 1; }                         /* without motion it is simply open */
   .about { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 860.02px) and (max-width: 1100px) {
+  .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-bottom: 9rem; }   /* room for the walker */
+  .deck { --fan: 6.6vw; margin-top: 0; }                /* beside the name there is less room to open */
+}
+@media (max-width: 860px) {
   .index a { grid-template-columns: 2.5rem minmax(0, 1fr); }
   .ix-field, .ix-status { grid-column: 2; justify-content: flex-start; }
 }
 
 @media (max-width: 760px) {
   :root { --pad: 1.25rem; --radius: 22px; }
+  .cells { grid-template-columns: minmax(0, 1fr); }
   .site-nav { display: none; }
   .site-header { gap: 0.5rem; padding: 0 0.75rem; justify-content: space-between; }
   .header-inner { gap: 0.2rem; }
@@ -1044,6 +1071,30 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 @media screen and (min-width: 1275px) and (max-width: 1349.98px) {
   .rp-pro .rp-word { display: none; }
+}
+
+/* Tablets and small windows, 761 to 1279px. The staff is too short to set all
+   seven labels in one row, so the notes spread evenly along it and the address
+   takes the row below. */
+@media screen and (min-width: 760.02px) and (max-width: 1279.98px) {
+  .staff { margin-bottom: 12rem; }
+  .note:nth-child(1) { --x: 1% !important; }
+  .note:nth-child(2) { --x: 17% !important; }
+  .note:nth-child(3) { --x: 31% !important; }
+  .note:nth-child(4) { --x: 45% !important; }
+  .note:nth-child(5) { --x: 60% !important; }
+  .note:nth-child(6) { --x: 73% !important; }
+  .note:nth-child(7) { --x: 87% !important; }
+  .note-label { font-size: clamp(0.95rem, 0.55rem + 0.85vw, 1.15rem); }
+  .note-label small { letter-spacing: -0.02em; }
+  .note-mail .note-label { top: 6.6rem; }
+  .note-mail .copy { left: calc(clamp(1.4rem, 2.3vw, 2.2rem) * 12.9 + 1.2rem); top: 8rem; }    /* right after the address */
+}
+@media screen and (min-width: 1280px) and (max-width: 1439.98px) {
+  .note:not(.note-mail) .note-label { font-size: clamp(1.02rem, 1.28vw, 1.15rem); }
+}
+@media screen and (min-width: 760.02px) and (max-width: 980px) {
+  .skill { font-size: calc(0.86rem + var(--w, 0) * 0.34rem); }
 }
 @media screen and (min-width: 1100.02px) and (max-width: 1274.98px) {
   .status { display: none; }

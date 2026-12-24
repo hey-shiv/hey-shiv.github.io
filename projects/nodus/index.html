@@ -19,7 +19,7 @@
       })();
     </script>
     <link rel="icon" type="image/png" href="../../assets/favicon.png" />
-    <link rel="stylesheet" href="../../assets/site.css?v=2" />
+    <link rel="stylesheet" href="../../assets/site.css?v=3" />
     <link rel="preload" href="../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../../assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
   </head>
@@ -27,9 +27,10 @@
     <div class="container">
       <header class="site-header">
         <nav class="site-nav" aria-label="Primary">
-          <a href="../../index.html" class="nav-logo" aria-label="Home">Shivashant</a>
-          <a href="../../index.html" class="nav-work" aria-current="page">Work</a>
+          <a href="../../index.html" class="nav-logo" aria-label="Shivashant, home">Shivashant</a>
+          <a href="../../index.html#work" class="nav-work" aria-current="true">Work</a>
           <a href="../../resume/">Professional<span class="nav-word"> r&eacute;sum&eacute;</span></a>
+          <a href="../../writings/" class="nav-writings">Writings</a>
           <a href="../../creative-resume/" class="nav-creative">&#10022; Creative<span class="nav-word"> r&eacute;sum&eacute;</span></a>
         </nav>
         <ul class="nav-social" aria-label="Social links">
@@ -69,7 +70,7 @@
         </section>
 
         <section aria-labelledby="why">
-          <p class="section-label" id="why">Why a graph</p>
+          <p class="section-label" role="heading" aria-level="2" id="why">Why a graph</p>
           <p>
             Text search finds lessons by what they sound like, and that is how a lessons database
             ends up unused. Two plans show the gap. A tariff-table refresh shares almost no words
@@ -89,7 +90,7 @@
         </section>
 
         <section aria-labelledby="features">
-          <p class="section-label" id="features">What it does</p>
+          <p class="section-label" role="heading" aria-level="2" id="features">What it does</p>
           <ul class="lab-note-list">
             <li><strong>Echoes</strong><span>The past failure and the new plan side by side, every condition with the sentence it was taken from.</span></li>
             <li><strong>Foresight</strong><span>When one condition is missing, it names the remaining step that would complete the repeat, before it happens.</span></li>
@@ -101,8 +102,8 @@
         </section>
 
         <section aria-labelledby="build">
-          <p class="section-label" id="build">Result and build</p>
-          <div class="metric-strip metric-strip-large" aria-label="NODUS metrics">
+          <p class="section-label" role="heading" aria-level="2" id="build">Result and build</p>
+          <div class="metric-strip metric-strip-large" role="group" aria-label="NODUS metrics">
             <span><strong>18 / 18</strong> risky plans caught</span>
             <span><strong>0</strong> false alarms</span>
             <span><strong>18 / 18</strong> look-alikes flagged by keyword search</span>
@@ -122,7 +123,7 @@
         </section>
 
         <section class="architecture-panel" aria-labelledby="architecture">
-          <p class="section-label" id="architecture">Architecture</p>
+          <p class="section-label" role="heading" aria-level="2" id="architecture">Architecture</p>
           <p>
             No AI writes a query that runs. Lessons are data, a deterministic compiler turns them
             into parameterized Cypher, and a person approves a lesson before it is used.
@@ -162,7 +163,7 @@
         </section>
 
         <section aria-labelledby="limits">
-          <p class="section-label" id="limits">Notes</p>
+          <p class="section-label" role="heading" aria-level="2" id="limits">Notes</p>
           <ul class="detail-list">
             <li>The company and its plans are synthetic; the three seed lessons come from public post-mortems.</li>
             <li>Structure can&rsquo;t see intent: a trivial change with the risky shape still gets a full echo.</li>
@@ -176,6 +177,6 @@
       </footer>
     </div>
     <script src="../../assets/instrument.js?v=6" defer></script>
-    <script src="../../assets/site.js?v=6" defer></script>
+    <script src="../../assets/site.js?v=7" defer></script>
   </body>
 </html>
