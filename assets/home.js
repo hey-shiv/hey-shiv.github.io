@@ -2,10 +2,10 @@
    home.js — interaction and motion for the homepage.
    --------------------------------------------------------------------------
    Progressive: the page is complete without this file. Helpers that do not
-   need libraries run first (opening, cursor, index preview, skills
-   constellation, dashboards); the scroll choreography needs GSAP, and Lenis
-   smooths the wheel where there is a mouse. Reduced motion skips the opening
-   and all choreography.
+   need libraries run first (opening, cursor, index preview, the pile of
+   books, dashboards); the scroll choreography needs GSAP, and Lenis smooths
+   the wheel where there is a mouse. Reduced motion skips the opening and all
+   choreography.
    ========================================================================== */
 
 (function () {
@@ -86,7 +86,7 @@
     }
 
     // Everything the notes must stay clear of, in page coordinates.
-    var avoidSel = ".site-header, .hero-copy, .deck, .hero-doodle, .manifesto, .stack, .constellation, .contact, " +
+    var avoidSel = ".site-header, .hero-copy, .deck, .hero-doodle, .manifesto, .stack, .pile, .contact, " +
       "main h1, main h2, main h3, main p, main li, main a, main button, main figure, main dl, .case, .wall, .index, .cells";
     var textRects = [];   // page-coordinate boxes of everything readable, for the per-frame check
     function placeAll() {
@@ -134,9 +134,9 @@
       wake();
     }
 
-    // Sticky cards and the fixed header move with the viewport, so their live
-    // boxes are read again in every frame that has a note on the screen.
-    var liveEls = Array.prototype.slice.call(document.querySelectorAll(".case, .site-header"));
+    // Sticky cards and headings and the fixed header move with the viewport, so
+    // their live boxes are read again in every frame with a note on the screen.
+    var liveEls = Array.prototype.slice.call(document.querySelectorAll(".case, .skills-head, .site-header"));
     function boxes() { return liveEls.map(function (n) { return n.getBoundingClientRect(); }); }
 
     var t0 = null, awake = false, lastY = -1, live;
@@ -223,7 +223,7 @@
     document.addEventListener("pointerenter", function () { cursor.classList.remove("is-hidden"); });
     document.addEventListener("pointerover", function (e) {
       var t = e.target.closest("a, button");
-      if (!t || t.classList.contains("skill")) { cursor.classList.remove("is-big"); return; }
+      if (!t || t.closest(".pile")) { cursor.classList.remove("is-big"); return; }
       label.textContent = t.getAttribute("data-cursor") || (t.target === "_blank" ? "Open" : "Go");
       cursor.classList.add("is-big");
     });
@@ -277,112 +277,49 @@
     });
   });
 
-  /* ---- skills constellation ----------------------------------------------- */
-  // Lines join skills that were used in the same project. Hover or focus a
-  // skill to see where it was used; the rest of the sky dims.
-  var sky = document.querySelector("[data-constellation]");
-  if (sky) {
-    var names = {
-      cover: "Cover Song Retrieval", coil: "Coil",
-      llm: "Modern Mini LLM", nn: "Neural Network from Scratch", audio: "Audio Explorer", align: "AgentAlign"
+  /* ---- skills: a pile of books -------------------------------------------- */
+  // Every tool is a book. Pull one out and it opens, and the one that was open
+  // closes. Python lies at the bottom: pull that, and the whole pile shakes.
+  var pile = document.querySelector(".pile");
+  if (pile) {
+    var books = Array.prototype.slice.call(pile.children), bottom = books[books.length - 1];
+    var setOpen = function (book, open) {
+      book.classList.toggle("is-open", open);
+      book.querySelector("button").setAttribute("aria-expanded", open ? "true" : "false");
     };
-    var svg = sky.querySelector(".links");
-    var items = Array.prototype.slice.call(sky.querySelectorAll(".skill")).map(function (btn) {
-      var p = (btn.getAttribute("data-projects") || "").split(/\s+/).filter(Boolean);
-      return { btn: btn, li: btn.parentNode, projects: p, w: p.length };
-    });
-    var nameEl = sky.querySelector("[data-skill-name]");
-    var usedEl = sky.querySelector("[data-skill-used]");
-
-    // For each project, chain its skills left to right so the lines stay sparse.
-    var edges = [];
-    Object.keys(names).forEach(function (key) {
-      var members = items.filter(function (it) { return it.projects.indexOf(key) !== -1; });
-      members.sort(function (a, b) { return parseFloat(a.li.style.getPropertyValue("--x")) - parseFloat(b.li.style.getPropertyValue("--x")); });
-      for (var i = 1; i < members.length; i++) edges.push({ a: members[i - 1], b: members[i], project: key });
-    });
-    var lines = edges.map(function () {
-      var l = document.createElementNS("http://www.w3.org/2000/svg", "line");
-      svg.appendChild(l);
-      return l;
-    });
-
-    var wide = window.matchMedia("(min-width: 761px)");
-    function drawLines() {
-      if (!wide.matches) return;                         // phones list the skills without lines
-      var box = sky.getBoundingClientRect();
-      items.forEach(function (it) {
-        var r = it.btn.getBoundingClientRect();
-        it.x = r.left + r.width / 2 - box.left;
-        it.y = r.top + r.height / 2 - box.top;
-      });
-      edges.forEach(function (e, i) {
-        lines[i].setAttribute("x1", e.a.x); lines[i].setAttribute("y1", e.a.y);
-        lines[i].setAttribute("x2", e.b.x); lines[i].setAttribute("y2", e.b.y);
-      });
-    }
-
-    function describe(it) {
-      if (!it.projects.length) return "In my toolkit, not in the projects shown here.";
-      if (it.projects.length === 6) return "Used in every project here.";
-      return "Used in " + it.projects.map(function (k) { return names[k]; }).join(", ") + ".";
-    }
-    function activate(it) {
-      sky.classList.add("is-active");
-      svg.classList.add("is-active");
-      items.forEach(function (o) {
-        var shared = o !== it && o.projects.some(function (k) { return it.projects.indexOf(k) !== -1; });
-        o.btn.classList.toggle("is-on", o === it);
-        o.btn.classList.toggle("is-rel", shared);
-      });
-      edges.forEach(function (e, i) {
-        lines[i].classList.toggle("is-rel", it.projects.indexOf(e.project) !== -1);
-      });
-      nameEl.textContent = it.btn.textContent;
-      usedEl.textContent = describe(it);
-    }
-    function reset() {
-      sky.classList.remove("is-active");
-      svg.classList.remove("is-active");
-      items.forEach(function (o) { o.btn.classList.remove("is-on", "is-rel"); });
-      lines.forEach(function (l) { l.classList.remove("is-rel"); });
-    }
-    items.forEach(function (it) {
-      it.btn.addEventListener("pointerenter", function () { activate(it); });
-      it.btn.addEventListener("focus", function () { activate(it); });
-      it.btn.addEventListener("click", function () { activate(it); });
-    });
-    // Touch fires pointerleave right after a tap; only a mouse leaving clears it.
-    sky.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") reset(); });
-    sky.addEventListener("focusout", function (e) { if (!sky.contains(e.relatedTarget)) reset(); });
-
-    // Gentle depth: heavier skills drift less than light ones as the cursor moves.
-    if (fine && !reduced) {
-      var tx = 0, ty = 0, sx = 0, sy = 0;
-      sky.addEventListener("pointermove", function (e) {
-        var r = sky.getBoundingClientRect();
-        tx = (e.clientX - r.left) / r.width - 0.5;
-        ty = (e.clientY - r.top) / r.height - 0.5;
-      });
-      sky.addEventListener("pointerleave", function () { tx = 0; ty = 0; });
-      loop(function () {
-        var still = Math.abs(tx - sx) + Math.abs(ty - sy) < 0.0005;
-        sx += (tx - sx) * 0.06; sy += (ty - sy) * 0.06;
-        if (wide.matches && !still) {
-          items.forEach(function (it) {
-            var depth = 26 - it.w * 3.5;
-            it.li.style.transform = "translate(-50%, -50%) translate(" + (-sx * depth).toFixed(2) + "px," + (-sy * depth).toFixed(2) + "px)";
-          });
-          drawLines();
+    // The page is a little longer or shorter afterwards. The scroll animations
+    // further down measure again, but never while somebody is scrolling.
+    var afterwards, remeasure = function () {
+      var ST = window.ScrollTrigger;
+      if (!ST) return;
+      ST.removeEventListener("scrollEnd", remeasure);
+      if (ST.isScrolling()) ST.addEventListener("scrollEnd", remeasure); else ST.refresh();
+    };
+    books.forEach(function (book) {
+      var spine = book.querySelector("button");
+      spine.addEventListener("click", function () {
+        clearTimeout(afterwards);
+        afterwards = setTimeout(remeasure, 500);
+        var was = pile.querySelector(".is-open"), y = spine.getBoundingClientRect().top;
+        book.classList.remove("is-away");
+        setOpen(book, was !== book);
+        if (was && was !== book) {
+          // Out of sight above, it closes at once and the page is moved along,
+          // so the spine under the finger stays where it is.
+          var away = was.getBoundingClientRect().bottom < 0;
+          was.classList.toggle("is-away", away);
+          setOpen(was, false);
+          if (away) window.scrollTo({ top: window.scrollY + spine.getBoundingClientRect().top - y, behavior: "instant" });
         }
-        return !still;
+        if (book !== bottom || was === book || reduced || !book.animate) return;
+        books.forEach(function (b, i) {
+          var up = books.length - 1 - i;
+          if (up) b.querySelector("button").animate([0, -5, 6, -4, 3, 0].map(function (x) {
+            return { transform: "translateX(" + x * (1 + up * 0.05) + "px)" };
+          }), { duration: 620, delay: up * 9 });
+        });
       });
-    }
-
-    drawLines();
-    window.addEventListener("resize", drawLines);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLines);
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) drawLines(); }, { rootMargin: "50%" }).observe(sky);
+    });
   }
 
   /* ---- contact: copy the address, and show the time in Bengaluru ------- */

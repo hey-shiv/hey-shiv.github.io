@@ -7,8 +7,8 @@
    only as stone-toned duotones that match each topic, and turn to full
    colour when you reach for them. Ideas taken from several references and
    recombined: a hand-drawn loader, a fanned deck of chapters, a hover index,
-   stacking case cards with real-number dashboards, and a skills
-   constellation joined by the projects that used them.
+   stacking case cards with real-number dashboards, and a pile of books,
+   one for every tool.
    ========================================================================== */
 
 /* ---------------------------------------------------------------- fonts ---
@@ -732,40 +732,86 @@ button { font: inherit; color: inherit; }
 .skills-head { display: grid; gap: 1.2rem; max-width: 60rem; margin-bottom: 2rem; }
 .skills-head h2 { font-size: clamp(2.4rem, 5.2vw, 5.6rem); }
 .skills-head h2, .about h2 { text-wrap: balance; }
-.constellation { position: relative; height: clamp(34rem, 80vh, 48rem); }
-.links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.links line { stroke: var(--ink); stroke-width: 1; opacity: 0.1; transition: opacity 0.35s; }
-.links line.is-rel { opacity: 0.7; }
-.links.is-active line:not(.is-rel) { opacity: 0.04; }
-.skill-list li { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); will-change: transform; }
-.skill {
-  padding: 0.12em 0.38em;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  font-size: calc(0.95rem + var(--w, 0) * 0.42rem);
-  font-weight: calc(400 + var(--w, 0) * 40);
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  opacity: calc(0.38 + var(--w, 0) * 0.1);
-  cursor: pointer;
-  transition: opacity 0.3s, background-color 0.25s, color 0.25s;
+/* A pile of books, one for every tool. The colour of the cover is a class on
+   the book. How crooked and how thick it lies follows from its place in the
+   pile, so a new book needs nothing but its own lines in index.html. */
+.pile { display: grid; justify-items: center; width: 100%; max-width: 38rem; margin-inline: auto; padding-bottom: 5px; border-bottom: 5px solid var(--ink); }
+.book {
+  --cover: var(--paper-2); --type: var(--ink); --band: rgba(181, 57, 45, 0.6);
+  --in: 1.4rem; --x: 0rem; --tilt: 0deg;
+  width: calc(100% - var(--in));
+  transform: translateX(var(--x)) rotate(var(--tilt));
+  transition: transform 0.45s var(--ease);
 }
-.skill:hover, .skill:focus-visible, .skill.is-on { background: var(--accent); color: var(--ink); opacity: 1; outline: none; }
-.skill.is-rel { opacity: 1; }
-.constellation.is-active .skill:not(.is-on):not(.is-rel) { opacity: 0.16; }
-.skill-readout {
-  position: absolute;
-  left: 0;
-  bottom: -2.2rem;
+.book.coral { --cover: var(--accent); --band: rgba(42, 26, 23, 0.35); }
+.book.pink { --cover: #ffc9c1; --band: rgba(42, 26, 23, 0.28); }
+.book.yellow { --cover: #f6c52e; --band: rgba(42, 26, 23, 0.4); }
+.book.green { --cover: #2c6a58; --type: var(--paper); --band: rgba(246, 197, 46, 0.75); }
+.book.brick { --cover: #b5392d; --type: var(--paper); --band: rgba(255, 245, 239, 0.45); }
+.book.brown { --cover: #6b4a41; --type: var(--paper); --band: rgba(255, 176, 168, 0.6); }
+.book.black { --cover: var(--ink); --type: var(--paper); --band: rgba(255, 245, 239, 0.4); }
+
+.book:nth-child(4n) { --in: 2.5rem; }
+.book:nth-child(4n+1) { --in: 0.8rem; }
+.book:nth-child(4n+2) { --in: 2rem; }
+.book:nth-child(5n) { --x: 0.55rem; }
+.book:nth-child(5n+1) { --x: -0.4rem; }
+.book:nth-child(5n+3) { --x: 0.3rem; }
+.book:nth-child(5n+4) { --x: -0.65rem; }
+.book:nth-child(3n) { --tilt: 0.45deg; }
+.book:nth-child(3n+1) { --tilt: -0.4deg; }
+.book:last-child, .book.is-open { --x: 0rem; --tilt: 0deg; }
+.book:last-child { --in: 0rem; }
+
+.book button {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  font-family: var(--mono);
-  font-size: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 2.2rem;
+  padding: 0.2rem 1.1rem;
+  border: 0;
+  border-radius: 3px 6px 6px 3px;
+  background:
+    linear-gradient(90deg, transparent 7px, var(--band) 7px 9px, transparent 9px 11px, var(--band) 11px 12px, transparent 12px calc(100% - 9px), var(--band) calc(100% - 9px) calc(100% - 7px), transparent calc(100% - 7px)),
+    var(--cover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -3px 3px -2px rgba(31, 20, 17, 0.26), 0 1px 0 rgba(31, 20, 17, 0.5);
+  color: var(--type);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease);
 }
-.skill-readout [data-skill-name] { padding: 0.1rem 0.5rem; border-radius: 6px; background: var(--ink); color: var(--paper); font-weight: 500; }
-.skill-readout [data-skill-used] { color: var(--muted); }
+.book:nth-last-child(-n+14) button { min-height: 2.35rem; }
+.book:nth-last-child(-n+6) button { min-height: 2.55rem; }
+.book:last-child button { min-height: 3.1rem; }
+.book button:focus-visible { outline-color: currentColor; outline-offset: -5px; }
+.book b { flex: none; font-weight: 600; letter-spacing: -0.025em; }
+.book cite { font-size: 0.81rem; font-style: normal; font-weight: 500; line-height: 1.05; letter-spacing: -0.015em; text-align: right; text-wrap: balance; }
+@media (hover: hover) and (pointer: fine) {
+  .book:not(.is-open):hover button { transform: translateX(-0.7rem); }
+}
+
+.fold {                                                 /* the paper: it grows, and the words on it are uncovered */
+  display: grid;
+  grid-template-rows: 1fr;
+  margin: 0 7px 0 4px;
+  background: repeating-linear-gradient(0deg, #e9d9d2 0 1px, transparent 1px 3px) no-repeat 0 100% / 100% 7px, var(--paper-2);
+  transition: grid-template-rows 0.45s var(--ease);
+}
+.leaf { overflow: hidden; transition: visibility 0.45s; }
+.leaf p { padding: 0.95rem 1rem 0; font-size: clamp(1.18rem, 1.7vw, 1.4rem); font-weight: 500; line-height: 1.22; letter-spacing: -0.02em; text-wrap: balance; }
+.leaf small { display: block; padding: 0.5rem 1rem 1.3rem; color: var(--muted); font-family: var(--mono); font-size: 0.76rem; line-height: 1.45; text-wrap: balance; }
+/* On paper, and without scripts, every book lies open. */
+@media screen {
+  .js .book:not(.is-open) .fold { grid-template-rows: 0fr; }
+  .js .book:not(.is-open) .leaf { visibility: hidden; }
+}
+.book.is-away :is(.fold, .leaf) { transition: none; }
+@media screen and (min-width: 760.02px) {
+  .skills { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 4vw; align-items: start; }
+  .skills-head { position: sticky; top: calc(var(--nav-h) + 2rem); margin-bottom: 0; }
+}
 
 /* --------------------------------------------------------------- about --- */
 .about { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3rem 5vw; align-items: center; padding: 8vh var(--pad) 16vh; }
@@ -1025,18 +1071,6 @@ button { font: inherit; color: inherit; }
   .wall.wall-solo { min-height: 0; padding: 3rem 7% 2rem; }
   .deck { height: 21rem; margin-top: 0.5rem; }
   .hero-doodle { display: none; }
-  /* The constellation becomes a wrapped list on phones. */
-  .constellation { height: auto; }
-  .links { display: none; }
-  .skill-list { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; }
-  .skill-list li { position: static; transform: none; }
-  /* The readout rides along at the bottom of the screen while you tap through skills. */
-  .skill-readout {
-    position: sticky; bottom: 1rem; z-index: 2; margin-top: 1.5rem;
-    padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 14px;
-    background: rgba(255, 245, 239, 0.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    box-shadow: 0 14px 30px -18px rgba(42, 26, 23, 0.35);
-  }
   .contact-head { flex-wrap: wrap; }
   .contact::before { top: 18%; right: 12%; bottom: 18%; left: 12%; }
   /* One thin staff line threads the note heads together. */
@@ -1126,9 +1160,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 @media screen and (min-width: 1280px) and (max-width: 1439.98px) {
   .note:not(.note-mail) .note-label { font-size: clamp(1.02rem, 1.28vw, 1.15rem); }
-}
-@media screen and (min-width: 760.02px) and (max-width: 980px) {
-  .skill { font-size: calc(0.86rem + var(--w, 0) * 0.34rem); }
 }
 @media screen and (min-width: 1100.02px) and (max-width: 1274.98px) {
   .status { display: none; }
@@ -1390,10 +1421,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .cell > p:not([class]) { grid-area: text; margin-top: 0.25rem; font-size: 0.88rem; }
   .cell-meta { grid-area: meta; align-self: end; margin: 0.3rem 0 0; }
 
-  /* Skills: flush left, readable at rest, and tall enough to tap. */
-  .skill-list { align-items: baseline; gap: 0 0.2rem; margin-left: -0.35rem; }
-  .skill { min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.35rem; text-align: left; border: solid transparent; border-width: 5px 0; border-radius: 12px; background-clip: padding-box; font-size: calc(0.98rem + var(--w, 0) * 0.12rem); opacity: calc(0.66 + var(--w, 0) * 0.055); }
-  .skill-readout { margin-top: 0.7rem; }
+  /* Skills: straighter books, so that every title has room on its spine. */
+  .book { --in: 1rem; }
+  .book:nth-child(2n) { --in: 1.4rem; }
+  .book button { gap: 0.5rem; padding-inline: 1rem; }
 
   /* About. */
   .about { gap: 1.3rem; padding: 0 var(--pad) 3.4rem; }

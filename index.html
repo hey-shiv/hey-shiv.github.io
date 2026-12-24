@@ -66,7 +66,7 @@
       })();
     </script>
     <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="stylesheet" href="assets/home.css?v=21" />
+    <link rel="stylesheet" href="assets/home.css?v=22" />
     <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin />
@@ -439,40 +439,108 @@
         </ul>
       </section>
 
-      <!-- ===================== SKILLS CONSTELLATION ===================== -->
+      <!-- ===================== SKILLS ===================== -->
       <section class="skills" id="skills" aria-labelledby="skills-h">
         <header class="skills-head">
-          <p class="bracket bracket-dark">[ skills &middot; pick one to see where i used it ]</p>
-          <h2 id="skills-h">Everything I reach for, joined by where I used it.</h2>
+          <p class="bracket bracket-dark">[ skills &middot; pull one out ]</p>
+          <h2 id="skills-h">Every tool I use is secretly a book on my shelf.</h2>
         </header>
-        <div class="constellation" data-constellation>
-          <svg class="links" aria-hidden="true"></svg>
-          <ul class="skill-list">
-            <li style="--x: 50%; --y: 47%; --w: 6"><button type="button" class="skill" data-projects="cover coil llm nn audio align">/python</button></li>
-            <li style="--x: 31%; --y: 27%; --w: 4"><button type="button" class="skill" data-projects="cover coil llm nn">/numpy</button></li>
-            <li style="--x: 69%; --y: 24%; --w: 2"><button type="button" class="skill" data-projects="coil cover">/pandas</button></li>
-            <li style="--x: 41%; --y: 68%; --w: 3"><button type="button" class="skill" data-projects="cover llm align">/pytorch</button></li>
-            <li style="--x: 20%; --y: 50%; --w: 2"><button type="button" class="skill" data-projects="cover audio">/signal-processing</button></li>
-            <li style="--x: 33%; --y: 86%; --w: 1"><button type="button" class="skill" data-projects="cover">/scipy</button></li>
-            <li style="--x: 79%; --y: 56%; --w: 2"><button type="button" class="skill" data-projects="cover llm">/matplotlib</button></li>
-            <li style="--x: 88%; --y: 35%; --w: 1"><button type="button" class="skill" data-projects="coil">/fastapi</button></li>
-            <li style="--x: 90%; --y: 13%; --w: 1"><button type="button" class="skill" data-projects="coil">/yfinance</button></li>
-            <li style="--x: 61%; --y: 82%; --w: 3"><button type="button" class="skill" data-projects="cover coil align">/pytest</button></li>
-            <li style="--x: 20%; --y: 74%; --w: 2"><button type="button" class="skill" data-projects="llm align">/hugging-face</button></li>
-            <li style="--x: 9%; --y: 31%; --w: 1"><button type="button" class="skill" data-projects="audio">/librosa</button></li>
-            <li style="--x: 7%; --y: 64%; --w: 1"><button type="button" class="skill" data-projects="audio">/streamlit</button></li>
-            <li style="--x: 53%; --y: 12%; --w: 1"><button type="button" class="skill" data-projects="cover">/dtw</button></li>
-            <li style="--x: 75%; --y: 90%; --w: 1"><button type="button" class="skill" data-projects="coil">/backtesting</button></li>
-            <li style="--x: 21%; --y: 11%; --w: 0"><button type="button" class="skill" data-projects="">/reinforcement-learning</button></li>
-            <li style="--x: 45%; --y: 93%; --w: 2"><button type="button" class="skill" data-projects="llm align">/transformers</button></li>
-            <li style="--x: 68%; --y: 43%; --w: 1"><button type="button" class="skill" data-projects="nn">/backprop</button></li>
-            <li style="--x: 60%; --y: 63%; --w: 1"><button type="button" class="skill" data-projects="cover">/typescript</button></li>
-            <li style="--x: 92%; --y: 74%; --w: 0"><button type="button" class="skill" data-projects="">/sql</button></li>
-            <li style="--x: 84%; --y: 5%; --w: 0"><button type="button" class="skill" data-projects="">/scikit-learn</button></li>
-            <li style="--x: 6%; --y: 90%; --w: 0"><button type="button" class="skill" data-projects="">/git</button></li>
-          </ul>
-          <p class="skill-readout" aria-live="polite"><span data-skill-name>/python</span> <span data-skill-used>Used across every project here.</span></p>
-        </div>
+        <!-- One book per tool, and the more projects use it, the lower it lies. To add a book, copy a
+             whole <li>. Covers: white, coral, pink, yellow, green, brick, brown, black. -->
+        <ul class="pile">
+          <li class="book white">
+            <button type="button" aria-expanded="false"><b>scikit-learn</b> <cite>The Lessons of History</cite></button>
+            <div class="fold"><div class="leaf"><p>Learn from the past. Guess the future. Be wrong, politely.</p><small>in my toolkit, not in these projects yet</small></div></div>
+          </li>
+          <li class="book coral">
+            <button type="button" aria-expanded="false"><b>Reinforcement learning</b> <cite>Dopamine Detox</cite></button>
+            <div class="fold"><div class="leaf"><p>Give it a treat every time it&rsquo;s right. Watch it cheat for treats.</p><small>in my toolkit, not in these projects yet</small></div></div>
+          </li>
+          <li class="book green is-open">
+            <button type="button" aria-expanded="true"><b>Backtesting</b> <cite>Thinking, Fast and Slow</cite></button>
+            <div class="fold"><div class="leaf"><p>Fast: I&rsquo;m a genius. Slow: my pattern made 11.0% a year, and random picks made 22.3%.</p><small>used in: Coil</small></div></div>
+          </li>
+          <li class="book yellow">
+            <button type="button" aria-expanded="false"><b>SQL</b> <cite>In the Presence of Absence</cite></button>
+            <div class="fold"><div class="leaf"><p>Poets call it absence. SQL calls it NULL.</p><small>used in: Coil</small></div></div>
+          </li>
+          <li class="book brown">
+            <button type="button" aria-expanded="false"><b>librosa</b> <cite>The Nightingale</cite></button>
+            <div class="fold"><div class="leaf"><p>It hears every note. I only have to ask.</p><small>used in: Audio&nbsp;Explorer</small></div></div>
+          </li>
+          <li class="book coral">
+            <button type="button" aria-expanded="false"><b>DTW</b> <cite>Make Time</cite></button>
+            <div class="fold"><div class="leaf"><p>Stretches one song until it lines up with another. Slow. Careful. Worth it.</p><small>used in: Cover&nbsp;Song&nbsp;Retrieval</small></div></div>
+          </li>
+          <li class="book black">
+            <button type="button" aria-expanded="false"><b>Backprop</b> <cite>The Obstacle Is the Way</cite></button>
+            <div class="fold"><div class="leaf"><p>The mistake shows you the way back. I wrote this one by hand, to be sure.</p><small>used in: Neural&nbsp;Network&nbsp;from&nbsp;Scratch</small></div></div>
+          </li>
+          <li class="book brick">
+            <button type="button" aria-expanded="false"><b>yfinance</b> <cite>All Marketers Are Liars</cite></button>
+            <div class="fold"><div class="leaf"><p>Yahoo said 59.6%. The company&rsquo;s own filing said 42.3%. Now I check the filing.</p><small>used in: Coil</small></div></div>
+          </li>
+          <li class="book green">
+            <button type="button" aria-expanded="false"><b>Knowledge graphs</b> <cite>Breaking the Habit</cite></button>
+            <div class="fold"><div class="leaf"><p>Companies write down their disasters, then have them again. This remembers for them.</p><small>used in: NODUS</small></div></div>
+          </li>
+          <li class="book pink">
+            <button type="button" aria-expanded="false"><b>TypeScript</b> <cite>The Four Agreements</cite></button>
+            <div class="fold"><div class="leaf"><p>You said you&rsquo;d send a number. Send a number.</p><small>used in: Cover&nbsp;Song&nbsp;Retrieval, NODUS</small></div></div>
+          </li>
+          <li class="book yellow">
+            <button type="button" aria-expanded="false"><b>SciPy</b> <cite>Things No One Taught Us</cite></button>
+            <div class="fold"><div class="leaf"><p>There was already a function for that. There is always already a function for that.</p><small>used in: Cover&nbsp;Song&nbsp;Retrieval, Audio&nbsp;Explorer</small></div></div>
+          </li>
+          <li class="book white">
+            <button type="button" aria-expanded="false"><b>Streamlit</b> <cite>How to Tell a Story</cite></button>
+            <div class="fold"><div class="leaf"><p>Same numbers. But now somebody wants to look at them.</p><small>used in: Audio&nbsp;Explorer, NODUS</small></div></div>
+          </li>
+          <li class="book brick">
+            <button type="button" aria-expanded="false"><b>Transformers</b> <cite>Hyperfocus</cite></button>
+            <div class="fold"><div class="leaf"><p>Attention is all you need. They wrote a whole paper about it.</p><small>used in: Modern&nbsp;Mini&nbsp;LLM, AgentAlign</small></div></div>
+          </li>
+          <li class="book yellow">
+            <button type="button" aria-expanded="false"><b>Hugging Face</b> <cite>Steal Like an Artist</cite></button>
+            <div class="fold"><div class="leaf"><p>Somebody already taught the machine to read. I say thank you and take it from there.</p><small>used in: Modern&nbsp;Mini&nbsp;LLM, AgentAlign</small></div></div>
+          </li>
+          <li class="book black">
+            <button type="button" aria-expanded="false"><b>Signal processing</b> <cite>When Breath Becomes Air</cite></button>
+            <div class="fold"><div class="leaf"><p>Somebody sings. Breath becomes air. Air becomes numbers. That&rsquo;s where I come in.</p><small>used in: Cover&nbsp;Song&nbsp;Retrieval, Audio&nbsp;Explorer</small></div></div>
+          </li>
+          <li class="book pink">
+            <button type="button" aria-expanded="false"><b>pandas</b> <cite>Of Mice and Men</cite></button>
+            <div class="fold"><div class="leaf"><p>And pandas. These ones carry 2,301 stocks home every night.</p><small>used in: Coil, Cover&nbsp;Song&nbsp;Retrieval</small></div></div>
+          </li>
+          <li class="book white">
+            <button type="button" aria-expanded="false"><b>FastAPI</b> <cite>The Stranger</cite></button>
+            <div class="fold"><div class="leaf"><p>A stranger asks. You answer politely. You never see them again.</p><small>used in: Coil, NODUS</small></div></div>
+          </li>
+          <li class="book coral">
+            <button type="button" aria-expanded="false"><b>PyTorch</b> <cite>The Mountain Is You</cite></button>
+            <div class="fold"><div class="leaf"><p>Training is walking down a mountain in fog. I took 150 steps. The best view was at 138.</p><small>used in: Cover&nbsp;Song&nbsp;Retrieval, Modern&nbsp;Mini&nbsp;LLM, AgentAlign</small></div></div>
+          </li>
+          <li class="book pink">
+            <button type="button" aria-expanded="false"><b>Matplotlib</b> <cite>The Little Prince</cite></button>
+            <div class="fold"><div class="leaf"><p>&ldquo;Draw me a sheep.&rdquo; Here is a box plot. The sheep is inside.</p><small>used in: Cover&nbsp;Song&nbsp;Retrieval, Modern&nbsp;Mini&nbsp;LLM, Audio&nbsp;Explorer</small></div></div>
+          </li>
+          <li class="book brown">
+            <button type="button" aria-expanded="false"><b>pytest</b> <cite>Notes from Underground</cite></button>
+            <div class="fold"><div class="leaf"><p>740 small voices in the basement, telling me what&rsquo;s wrong with me.</p><small>used in: Coil, Cover&nbsp;Song&nbsp;Retrieval, NODUS, AgentAlign</small></div></div>
+          </li>
+          <li class="book black">
+            <button type="button" aria-expanded="false"><b>NumPy</b> <cite>The Count of Monte Cristo</cite></button>
+            <div class="fold"><div class="leaf"><p>He counts. That&rsquo;s the whole job.</p><small>used in: Cover&nbsp;Song&nbsp;Retrieval, Coil, Modern&nbsp;Mini&nbsp;LLM, Neural&nbsp;Network&nbsp;from&nbsp;Scratch, Audio&nbsp;Explorer</small></div></div>
+          </li>
+          <li class="book green">
+            <button type="button" aria-expanded="false"><b>Git</b> <cite>The Midnight Library</cite></button>
+            <div class="fold"><div class="leaf"><p>Every life I didn&rsquo;t choose. Still there, if I want it back.</p><small>used in: everything</small></div></div>
+          </li>
+          <li class="book yellow">
+            <button type="button" aria-expanded="false"><b>Python</b> <cite>The ONE Thing</cite></button>
+            <div class="fold"><div class="leaf"><p>Careful. Everything else is standing on it.</p><small>used in: every project on this page</small></div></div>
+          </li>
+        </ul>
       </section>
 
       <!-- ===================== ABOUT ===================== -->
@@ -561,6 +629,6 @@
     <script src="assets/vendor/lenis.min.js" defer></script>
     <script src="assets/site.js?v=7" defer></script>
     <script src="assets/swipe.js?v=3" defer></script>
-    <script src="assets/home.js?v=14" defer></script>
+    <script src="assets/home.js?v=15" defer></script>
   </body>
 </html>
