@@ -552,7 +552,8 @@
     gsap.utils.toArray(".case").forEach(function (c) {
       gsap.fromTo(c, { y: 70, scale: 0.94, opacity: 0.5 }, {
         y: 0, scale: 1, opacity: 1, ease: "none",
-        scrollTrigger: { trigger: c, start: "top bottom", end: "top 55%", scrub: 0.5 }
+        // Cards are short on phones, so there they settle almost at once.
+        scrollTrigger: { trigger: c, start: "top bottom", end: function () { return window.innerWidth <= 760 ? "top 84%" : "top 55%"; }, scrub: 0.5 }
       });
     });
     gsap.utils.toArray(".wall .plate").forEach(function (f, i) {

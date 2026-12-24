@@ -1078,8 +1078,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .resume-pair a, .resume-pair a:hover { padding: 0 0.75rem; border-radius: 999px; font-size: 0.84rem; line-height: 1.55; }
 
   /* Length: a phone shows one column, so every desktop gap and heading size
-     here costs a full screen width of scrolling. Sections sit closer, and each
-     flagship project takes about one screen. */
+     here costs a full screen width of scrolling. Sections sit closer, and the
+     projects keep every part at a smaller size. */
   .work-head h2 { font-size: clamp(1.7rem, 8.6vw, 2.6rem); line-height: 1; }
   .skills-head h2, .about h2 { font-size: clamp(1.6rem, 7.6vw, 2.4rem); line-height: 1.02; }
   .work-head { gap: 0.5rem; margin-bottom: 1.1rem; }
@@ -1088,11 +1088,11 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .manifesto { gap: 1rem; padding: 2.2rem var(--pad) 3.2rem; }
   .fill-text { font-size: 1.45rem; line-height: 1.16; }
 
-  /* Hero: the deck takes the height of its cards, no more. GitHub is in the
-     strip right above, so it gives up its button. */
+  /* Hero: the deck takes the height of its cards, no more. */
   .hero { gap: 0.6rem; padding: 1.5rem var(--pad) 1.2rem; }
   .hero-copy { gap: 1rem; }
-  .hero-actions a[href^="https://github.com"] { display: none; }
+  .hero-actions { gap: 0.3rem; }
+  .hero-actions a { min-height: 2.75rem; padding: 0 clamp(0.6rem, 3vw, 1.1rem); font-size: clamp(0.8rem, 3.5vw, 0.9rem); }
   .deck { height: calc(48vw + 2.4rem); margin-top: 0; }
   .card-tag { left: 0.8rem; bottom: 0.8rem; padding: 0.25rem 0.6rem; font-size: 0.75rem; line-height: 1.3; }
   .keep { white-space: nowrap; }
@@ -1110,69 +1110,101 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .ix-status { grid-area: 1 / 3; }
   .ix-field { grid-area: 2 / 2 / auto / -1; }
 
-  /* Flagship cards. The wall is one strip: the painting, with its note and its
-     label beside it. The second picture stays off phones. */
-  .stack { gap: 1.2rem; margin-top: 1.8rem; }
-  .case { gap: 1rem; padding: 0.9rem; }
-  .case-side, .case-flip .case-side { gap: 1rem; padding: 0; }
-  .wall:not(.wall-solo), .wall.wall-solo {
-    display: grid;
-    grid-template: "art note" 1fr "art label" auto / 6.6rem minmax(0, 1fr);
-    align-items: center;
-    gap: 0.5rem 1.1rem;
-    padding: 0.9rem 1rem;
+  /* Flagship cards: every part of the desktop card, at a smaller size. The two
+     pictures hang together with the name and their labels beside them. Under
+     that the note, the question, the text, the chart and the links. */
+  .stack { gap: 1rem; margin-top: 1.4rem; }
+  .case {
+    --art: clamp(6.2rem, 31.5vw, 9rem);
+    grid-template: "art tag" auto "art name" auto "art label" auto "art second" 1fr "note note" auto "ask ask" auto "text text" auto "data data" auto "links links" auto / var(--art) minmax(0, 1fr);
+    gap: 0 0.95rem;
+    padding: 0.9rem;
   }
-  .wall.wall-solo { grid-template-columns: 9rem minmax(0, 1fr); }
-  .wall .plate-art { display: contents; }
-  .wall .plate-data { display: none; }
-  .wall .frame { grid-area: art; padding: 5px; border-width: 4px; box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.55); transform: rotate(-1.2deg); }
-  .wall-note { grid-area: note; position: static; font-size: 1.3rem; text-align: left; text-wrap: balance; }
-  .wall figcaption { grid-area: label; }
+  .case :is(.wall, .plate), .case-side, .case-body { display: contents; }
+  .case .bracket { grid-area: tag; align-items: flex-start; }
+  .case .bracket .dot { flex: none; margin-top: 0.42em; }
+  .case-title { grid-area: name; margin-top: 0.35rem; font-size: clamp(1.4rem, 6.9vw, 2rem); line-height: 1; }
+  .case .plate-art figcaption { grid-area: label; margin-top: 0.55rem; }
+  .case .plate-data figcaption { grid-area: second; margin-top: 0.4rem; }
+  .case figcaption { gap: 0; align-content: start; text-wrap: pretty; }
+  .case .plate figcaption b { font-size: 0.82rem; letter-spacing: -0.02em; line-height: 1.25; }
+  .case .plate figcaption span { letter-spacing: -0.045em; line-height: 1.3; }
+  .case .frame { grid-area: art; padding: 4px; border-width: 3px; box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.55); }
+  .case .plate-art .frame { width: 84%; align-self: start; margin-bottom: 2.3rem; transform: rotate(-1.4deg); }
+  .case .plate-data .frame { z-index: 1; width: 94%; align-self: end; justify-self: end; transform: rotate(1.4deg); }
+  /* NODUS hangs one picture. */
+  #brain { --art: clamp(4.8rem, 24vw, 7rem); }
+  #brain .frame { width: 100%; margin-bottom: 0; }
+  .case .wall-note { grid-area: note; position: static; margin-top: 0.65rem; font-size: 1.12rem; letter-spacing: -0.01em; text-align: left; text-wrap: balance; }
+  .case-q { grid-area: ask; margin-top: 0.4rem; font-size: 1rem; line-height: 1.28; text-wrap: pretty; }
+  .case-body > p:not([class]) { grid-area: text; margin-top: 0.4rem; font-size: 0.92rem; }
+  .case-data { grid-area: data; margin-top: 0.65rem; }
+  .case .actions { grid-area: links; gap: 0.3rem; margin-top: 0.65rem; }
+  .actions a { min-height: 2.75rem; padding: 0 clamp(0.5rem, 2.7vw, 0.95rem); font-size: clamp(0.78rem, 3.5vw, 0.86rem); }
 
-  .case-body { gap: 0.6rem; }
-  .case-title { font-size: clamp(1.7rem, 7.8vw, 2.3rem); line-height: 1; }
-  .case-q { font-size: 1.06rem; line-height: 1.3; }
-  .case-body > p:not([class]) { font-size: 0.94rem; line-height: 1.5; }
-  .js .case-body:not(.is-open) > p:not([class]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-  /* The words look small and tap at 44px: the padding reaches into the gaps. */
-  .js .more { display: inline-block; justify-self: start; padding: 0.85rem 0.8rem; margin: -0.85rem -0.8rem; border: 0; background: none; color: inherit; font: inherit; font-size: 0.88rem; font-weight: 600; line-height: 1.3; text-decoration: underline; text-underline-offset: 0.25em; scroll-margin: 5rem; }
+  /* Project text starts at two lines. Read more sits at the end of the second,
+     where the text fades out. It looks small and taps at 44px. */
+  .case-body { --row: 1.38rem; }
+  .cell { --row: 1.28rem; }
+  :is(.case-body, .cell) > p:not([class]) { line-height: var(--row); }
+  .js :is(.case-body, .cell):not(.is-open) > p:not([class]) {
+    --fade: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--row)) no-repeat, linear-gradient(90deg, #000 calc(100% - 7.2rem), transparent calc(100% - 5rem)) 0 100% / 100% var(--row) no-repeat;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    -webkit-mask: var(--fade);
+    mask: var(--fade);
+  }
+  .js .is-open > p:not([class]) { padding-bottom: var(--row); }
+  .js .more { grid-area: text; position: relative; z-index: 1; display: inline-block; align-self: end; justify-self: end; padding: 0.8rem; margin: -0.8rem; border: 0; background: none; color: inherit; font: inherit; font-size: 0.86rem; font-weight: 600; line-height: var(--row); text-decoration: underline; text-underline-offset: 0.25em; scroll-margin: 5rem; }
   .more-of { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .actions { gap: 0.3rem; margin-top: 0.3rem; }
-  .actions a { padding: 0 clamp(0.5rem, 2.7vw, 0.95rem); font-size: clamp(0.78rem, 3.5vw, 0.86rem); }
-  .case-title a, .cell h3 a { display: inline-block; min-width: 2.75rem; padding: 0.65rem 0; margin: -0.65rem 0; }
 
-  /* Charts: one number per row. Its name and value on a line, its bar at full
-     width underneath. */
-  .dash { gap: 0.8rem; padding: 0.95rem 1rem 0.9rem; }
-  .dash-head, .dash-foot { flex-wrap: wrap; gap: 0.1rem 1rem; font-size: 0.75rem; line-height: 1.5; }
+  /* About: its painting hangs on one strip, with the note and label beside it. */
+  .wall.wall-solo { display: grid; grid-template: "art note" 1fr "art label" auto / 9rem minmax(0, 1fr); align-items: center; gap: 0.5rem 1.1rem; padding: 0.9rem 1rem; }
+  .wall-solo .plate { display: contents; }
+  .wall-solo .frame { grid-area: art; padding: 5px; border-width: 4px; box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.55); transform: rotate(-1.2deg); }
+  .wall-solo .wall-note { grid-area: note; position: static; font-size: 1.3rem; text-align: left; text-wrap: balance; }
+  .wall-solo figcaption { grid-area: label; }
+  .case-title a, .cell h3 a { display: inline-block; min-width: 2.75rem; padding: 0.75rem 0; margin: -0.75rem 0; }
+
+  /* Charts: one line per number. Its name, its bar, its value. */
+  .dash { --lab: 2.5rem; --val: 2.8rem; --col: 0.6rem; gap: 0.45rem; padding: 0.7rem 0.85rem 0.65rem; border-radius: 14px; }
+  #brain .dash { --lab: 6rem; --val: 1.3rem; }
+  #coil .dash { --lab: 4.1rem; }
+  .dash-head, .dash-foot { flex-wrap: wrap; gap: 0 0.8rem; font-size: 0.75rem; letter-spacing: -0.03em; line-height: 1.35; }
   .dash-foot span > .only-phone { color: inherit; }
-  .case-data .dash-bars, .dash-pairs { display: grid; gap: 0.6rem; height: auto; padding: 0; }
-  .bar, .hbar { display: grid; grid-template: "label value" auto "bar bar" 9px / minmax(0, 1fr) auto; align-items: baseline; gap: 0.25rem 1rem; height: auto; }
-  .bar span, .hbar span { grid-area: label; position: static; color: rgba(234, 232, 224, 0.8); font-size: 0.82rem; line-height: 1.2; text-align: left; }
-  .bar b, .hbar b { grid-area: value; margin: 0; font-size: 1rem; line-height: 1.2; text-align: right; }
+  /* Two headings are too long to share a line, so they run on instead. */
+  :is(#cover, #agentalign) .dash-head { display: block; text-wrap: balance; }
+  :is(#cover, #agentalign) .dash-head span:first-child { padding-right: 0.8rem; }
+  .case-data .dash-bars, .dash-pairs { display: grid; gap: 0; height: auto; padding: 0; }
+  .bar, .hbar { display: grid; grid-template: "label bar value" 1.2rem / var(--lab) minmax(0, 1fr) var(--val); align-items: center; gap: 0 var(--col); height: auto; }
+  .bar span, .hbar span { grid-area: label; position: static; color: rgba(234, 232, 224, 0.8); font-size: 0.75rem; letter-spacing: -0.03em; line-height: 1; text-align: left; white-space: nowrap; }
+  .bar b, .hbar b { grid-area: value; margin: 0; font-size: 0.86rem; letter-spacing: -0.03em; line-height: 1; text-align: right; }
   .bar i, .hbar i { grid-area: bar; width: calc(var(--v) / var(--max) * 100%); height: 9px; border-radius: 2px 5px 5px 2px; transform-origin: left; }
   .js-motion .dash:not(.is-on) .bar i { transform: scaleX(0); }
   /* Out of 18: the empty track is what makes a zero visible. */
   .dash-of .bar::before { content: ""; grid-area: bar; height: 9px; border-radius: 2px 5px 5px 2px; background: rgba(234, 232, 224, 0.09); }
-  /* Parity runs down through all four bars at exactly 1x. */
-  #cover .dash-bars { padding-bottom: 1.2rem; }
+  /* Parity runs down through all four bars at exactly 1x, and is named in the
+     free space after the last one. */
   .parity {
     top: 0;
     right: auto;
     bottom: 0;
-    left: calc(var(--at) / var(--max) * 100%);
+    left: calc(var(--lab) + var(--col) + (100% - var(--lab) - var(--val) - 2 * var(--col)) * var(--at) / var(--max));
     display: flex;
     align-items: flex-end;
-    padding-left: 0.5rem;
+    padding-left: calc(0.4rem + 2.5%);
     border: 0;
     border-left: 1px dashed rgba(234, 232, 224, 0.65);
     color: rgba(234, 232, 224, 0.8);
     font-size: 0.75rem;
-    line-height: 1.2;
+    letter-spacing: -0.03em;
+    line-height: 1.2rem;
     white-space: pre;
   }
   /* Log scale: every bar is cut at 10, 100 and 1,000, and the axis says so. */
-  .pair-label { margin: 0; font-size: 0.75rem; }
+  .pair-label { margin: 0; font-size: 0.75rem; letter-spacing: -0.03em; line-height: 1.35; }
   .dash-pairs .hbar::after {
     content: "";
     grid-area: bar;
@@ -1183,18 +1215,18 @@ a, button { -webkit-tap-highlight-color: transparent; }
       transparent 0 calc(89.2% - 1px), var(--dash) 0 calc(89.2% + 1px),
       transparent 0);
   }
-  .log-axis { position: relative; display: block; height: 0.8rem; margin-top: -0.2rem; color: rgba(234, 232, 224, 0.6); font-family: var(--mono); font-size: 0.75rem; line-height: 1; }
+  .log-axis { position: relative; display: block; height: 0.8rem; margin: 0 calc(var(--val) + var(--col)) 0 calc(var(--lab) + var(--col)); color: rgba(234, 232, 224, 0.6); font-family: var(--mono); font-size: 0.75rem; letter-spacing: -0.04em; line-height: 1; }
   .log-axis span { position: absolute; left: calc(var(--at) * 1%); transform: translateX(-50%); }
   .log-axis span:first-child { transform: none; }
 
-  /* The three small builds are a row you swipe. The next one shows at the edge. */
-  .cells { display: flex; gap: 0.8rem; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); border: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; }
-  .cells::-webkit-scrollbar { display: none; }
-  .cell { flex: 0 0 min(82%, 19rem); gap: 0.5rem; padding: 0.8rem 0.8rem 1rem; border: 1px solid var(--line); border-radius: 18px; scroll-snap-align: start; }
-  .cell-art { aspect-ratio: 2 / 1; margin-bottom: 0.3rem; }
-  .cell h3 { font-size: 1.12rem; }
+  /* The three small builds: a slim row each, picture beside the words. */
+  .cells { border-left: 0; }
+  .cell { display: grid; grid-template: "art name" auto "art text" auto "art meta" 1fr / 4.9rem minmax(0, 1fr); gap: 0 0.95rem; padding: 0.7rem 0; border-right: 0; }
+  .cell-art { grid-area: art; align-self: start; aspect-ratio: 1 / 1.08; margin: 0; border-radius: 10px; }
+  .cell h3 { grid-area: name; font-size: 1.08rem; }
   .cell h3 a { padding: 0.85rem 0; margin: -0.85rem 0; }
-  .cell > p:not([class]) { font-size: 0.92rem; line-height: 1.48; }
+  .cell > p:not([class]) { grid-area: text; margin-top: 0.25rem; font-size: 0.88rem; }
+  .cell-meta { grid-area: meta; align-self: end; margin: 0.3rem 0 0; }
 
   /* Skills: flush left, readable at rest, and tall enough to tap. */
   .skill-list { align-items: baseline; gap: 0 0.2rem; margin-left: -0.35rem; }
@@ -1227,10 +1259,18 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .to-top { grid-area: 1 / 2; }
 }
 
-/* The smallest phones: the same slim row, a little tighter. */
+/* Big phones: the small builds have room for their whole text. */
+@media screen and (min-width: 540px) and (max-width: 760px) {
+  .js .cell:not(.is-open) > p:not([class]) { display: block; -webkit-mask: none; mask: none; }
+  .js .cell .more { display: none; }
+}
+
+/* The smallest phones: a tighter header, and room for the log axis. */
 @media screen and (max-width: 345px) {
   .site-header { padding: 0 0.75rem; }
   .nav-social { margin-right: -0.7rem; }
   .brand { font-size: 1.05rem; }
   .resume-pair a, .resume-pair a:hover { padding: 0 0.6rem; font-size: 0.78rem; }
+  #coil .dash { --val: 2.5rem; --col: 0.45rem; }
+  .log-axis span:last-child { transform: translateX(-38%); }
 }
