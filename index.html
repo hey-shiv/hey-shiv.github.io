@@ -40,19 +40,36 @@
         }
         root.dataset.theme = theme === "dark" ? "dark" : "light";
         root.style.colorScheme = root.dataset.theme;
+        root.classList.add("js");
+
+        // The drawn opening plays once per visit: not on the way back from a
+        // project, not on a link into the page, and never with reduced motion.
+        var seen = true;
         try {
-          root.classList.add("js");
+          seen = sessionStorage.getItem("opened");
+          sessionStorage.setItem("opened", "1");
         } catch (error) {}
+        if (seen || location.hash || document.prerendering || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.add("is-ready");
+          return;
+        }
+        root.classList.add("is-opening");
+        requestAnimationFrame(function () {
+          performance.mark("opening");
+        });
+        // home.js lifts the sheet. Should it never arrive, the page opens anyway.
+        setTimeout(function () {
+          if (root.classList.contains("is-ready")) return;
+          root.classList.add("is-ready");
+          document.dispatchEvent(new CustomEvent("site:ready"));
+        }, 4000);
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist+Mono:wght@400;500&amp;family=Caveat:wght@400;500&amp;display=swap"
-      rel="stylesheet"
-    />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="stylesheet" href="assets/home.css?v=16" />
+    <link rel="stylesheet" href="assets/home.css?v=17" />
+    <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -163,10 +180,10 @@
 
         <!-- A fanned deck: one duotone painting per chapter. -->
         <ul class="deck" aria-label="Chapters">
-          <li class="card" style="--i: 0"><a href="#brain" data-cursor="01"><span class="duo"><img src="assets/art/syndics.jpg" alt="" style="object-position: 50% 42%" /></span><span class="card-tag">01<span class="ct-name"> &middot; NODUS</span></span></a></li>
-          <li class="card" style="--i: 1"><a href="#cover" data-cursor="02"><span class="duo"><img src="assets/art/musicians.jpg" alt="" style="object-position: 50% 30%" /></span><span class="card-tag">02<span class="ct-name"> &middot; Cover Song</span></span></a></li>
-          <li class="card" style="--i: 2"><a href="#coil" data-cursor="03"><span class="duo"><img src="assets/art/moneylender.jpg" alt="" style="object-position: 50% 40%" /></span><span class="card-tag">03<span class="ct-name"> &middot; Coil</span></span></a></li>
-          <li class="card" style="--i: 3"><a href="#agentalign" data-cursor="04"><span class="duo"><img src="assets/art/ambassadors.jpg" alt="" style="object-position: 50% 55%" /></span><span class="card-tag">04<span class="ct-name"> &middot; AgentAlign</span></span></a></li>
+          <li class="card" style="--i: 0"><a href="#brain" data-cursor="01"><span class="duo"><picture><source type="image/webp" srcset="assets/art/syndics-480.webp 480w, assets/art/syndics-640.webp 640w, assets/art/syndics-800.webp 800w, assets/art/syndics-1200.webp 1200w" sizes="(max-width: 760px) 67vw, clamp(276px, 28.2vw, 459px)" /><img src="assets/art/syndics.jpg" width="1920" height="1298" alt="" style="object-position: 50% 42%" /></picture></span><span class="card-tag">01<span class="ct-name"> &middot; NODUS</span></span></a></li>
+          <li class="card" style="--i: 1"><a href="#cover" data-cursor="02"><span class="duo"><picture><source type="image/webp" srcset="assets/art/musicians-480.webp 480w, assets/art/musicians-640.webp 640w, assets/art/musicians-800.webp 800w, assets/art/musicians-1200.webp 1200w, assets/art/musicians-1600.webp 1600w" sizes="(max-width: 760px) 59vw, clamp(242px, 24.7vw, 402px)" /><img src="assets/art/musicians.jpg" width="2000" height="1521" alt="" style="object-position: 50% 30%" /></picture></span><span class="card-tag">02<span class="ct-name"> &middot; Cover Song</span></span></a></li>
+          <li class="card" style="--i: 2"><a href="#coil" data-cursor="03"><span class="duo"><picture><source type="image/webp" srcset="assets/art/moneylender-480.webp 480w, assets/art/moneylender-640.webp 640w, assets/art/moneylender-800.webp 800w, assets/art/moneylender-1200.webp 1200w, assets/art/moneylender-1600.webp 1600w" sizes="(max-width: 760px) 48vw, clamp(196px, 20.0vw, 325px)" /><img src="assets/art/moneylender.jpg" width="1680" height="1581" alt="" style="object-position: 50% 40%" /></picture></span><span class="card-tag">03<span class="ct-name"> &middot; Coil</span></span></a></li>
+          <li class="card" style="--i: 3"><a href="#agentalign" data-cursor="04"><span class="duo"><picture><source type="image/webp" srcset="assets/art/ambassadors-480.webp 480w, assets/art/ambassadors-640.webp 640w, assets/art/ambassadors-800.webp 800w, assets/art/ambassadors-1200.webp 1200w, assets/art/ambassadors-1600.webp 1600w" sizes="(max-width: 760px) 45vw, clamp(186px, 19.0vw, 310px)" /><img src="assets/art/ambassadors.jpg" width="1800" height="1774" alt="" style="object-position: 50% 55%" /></picture></span><span class="card-tag">04<span class="ct-name"> &middot; AgentAlign</span></span></a></li>
         </ul>
 
         <div class="hero-doodle" aria-hidden="true">
@@ -209,16 +226,16 @@
           <p class="bracket bracket-dark">[ two live, two written up, one i open every night ]</p>
         </header>
         <ol class="index">
-          <li><a href="#brain" data-peek="assets/art/syndics.jpg" data-cursor="Open">
+          <li><a href="#brain" data-peek="assets/art/syndics-640.webp" data-cursor="Open">
             <span class="ix-num">01</span><span class="ix-name">NODUS</span><span class="ix-field">Knowledge graphs, AI agents</span><span class="ix-status"><i class="dot dot-done"></i>Live</span>
           </a></li>
-          <li><a href="#cover" data-peek="assets/art/musicians.jpg" data-cursor="Open">
+          <li><a href="#cover" data-peek="assets/art/musicians-640.webp" data-cursor="Open">
             <span class="ix-num">02</span><span class="ix-name">Cover Song Retrieval</span><span class="ix-field">Machine learning, retrieval</span><span class="ix-status"><i class="dot dot-done"></i>Written up</span>
           </a></li>
-          <li><a href="#coil" data-peek="assets/art/moneylender.jpg" data-cursor="Open">
+          <li><a href="#coil" data-peek="assets/art/moneylender-640.webp" data-cursor="Open">
             <span class="ix-num">03</span><span class="ix-name">Coil</span><span class="ix-field">Data analysis, swing trading</span><span class="ix-status"><i class="dot dot-done"></i>Live, in daily use</span>
           </a></li>
-          <li><a href="#agentalign" data-peek="assets/art/ambassadors.jpg" data-cursor="Open">
+          <li><a href="#agentalign" data-peek="assets/art/ambassadors-640.webp" data-cursor="Open">
             <span class="ix-num">04</span><span class="ix-name">AgentAlign</span><span class="ix-field">Preference learning, LLM agents</span><span class="ix-status"><i class="dot dot-done"></i>Written up</span>
           </a></li>
         </ol>
@@ -230,7 +247,7 @@
               <p class="wall-note">different words &rarr; same shape</p>
               <svg class="wall-arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 44 C30 8 78 6 108 30" /><path d="M96 22 L109 31 L94 36" /></svg>
               <figure class="plate plate-art">
-                <span class="frame"><img src="assets/scraps/nodus-hero.png" alt="A dithered stone gateway on a hill. In its doorway: LEARN from the MISTAKES you never MADE." style="object-position: 50% 40%" loading="lazy" /></span>
+                <span class="frame"><picture><source type="image/webp" srcset="assets/scraps/nodus-hero-480.webp 480w, assets/scraps/nodus-hero.webp 1600w" sizes="(max-width: 760px) 48vw, (max-width: 1099px) 89vw, 49vw" /><img src="assets/scraps/nodus-hero.png" width="1600" height="860" alt="A dithered stone gateway on a hill. In its doorway: LEARN from the MISTAKES you never MADE." style="object-position: 50% 40%" loading="lazy" /></picture></span>
                 <figcaption><b>The gateway</b><span>NODUS home page &middot; original dithered art</span></figcaption>
               </figure>
             </div>
@@ -266,11 +283,11 @@
               <p class="wall-note">one song, many players &rarr; one song, two recordings</p>
               <svg class="wall-arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 44 C30 8 78 6 108 30" /><path d="M96 22 L109 31 L94 36" /></svg>
               <figure class="plate plate-art">
-                <span class="frame"><img src="assets/art/musicians.jpg" alt="" style="object-position: 40% 35%" loading="lazy" /></span>
+                <span class="frame"><picture><source type="image/webp" srcset="assets/art/musicians-480.webp 480w, assets/art/musicians-640.webp 640w, assets/art/musicians-800.webp 800w, assets/art/musicians-1200.webp 1200w, assets/art/musicians-1600.webp 1600w" sizes="(max-width: 760px) 38vw, (max-width: 1099px) 60vw, 27.3vw" /><img src="assets/art/musicians.jpg" width="2000" height="1521" alt="" style="object-position: 40% 35%" loading="lazy" /></picture></span>
                 <figcaption><b>The Musicians</b><span>Caravaggio, c. 1595 &middot; oil on canvas</span></figcaption>
               </figure>
               <figure class="plate plate-data">
-                <span class="frame"><img src="assets/scraps/cover-og.jpg" alt="Chroma of two recordings of the same song with lines joining the frames that dynamic time warping matched." loading="lazy" /></span>
+                <span class="frame"><picture><source type="image/webp" srcset="assets/scraps/cover-og-480.webp 480w, assets/scraps/cover-og-800.webp 800w" sizes="(max-width: 760px) 26vw, (max-width: 1099px) 28vw, 12.8vw" /><img src="assets/scraps/cover-og.jpg" width="1200" height="630" alt="Chroma of two recordings of the same song with lines joining the frames that dynamic time warping matched." loading="lazy" /></picture></span>
                 <figcaption><b>One song, two recordings</b><span>Cover Song Retrieval &middot; chroma, aligned by DTW</span></figcaption>
               </figure>
             </div>
@@ -308,11 +325,11 @@
               <p class="wall-note">weighing coins, 1514 &rarr; weighing stocks, 2026</p>
               <svg class="wall-arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 44 C30 8 78 6 108 30" /><path d="M96 22 L109 31 L94 36" /></svg>
               <figure class="plate plate-art">
-                <span class="frame"><img src="assets/art/moneylender.jpg" alt="" style="object-position: 55% 50%" loading="lazy" /></span>
+                <span class="frame"><picture><source type="image/webp" srcset="assets/art/moneylender-480.webp 480w, assets/art/moneylender-640.webp 640w, assets/art/moneylender-800.webp 800w, assets/art/moneylender-1200.webp 1200w, assets/art/moneylender-1600.webp 1600w" sizes="(max-width: 760px) 31vw, (max-width: 1099px) 48.2vw, 26.5vw" /><img src="assets/art/moneylender.jpg" width="1680" height="1581" alt="" style="object-position: 55% 50%" loading="lazy" /></picture></span>
                 <figcaption><b>The Moneylender and His Wife</b><span>Quentin Massys, 1514 &middot; oil on panel</span></figcaption>
               </figure>
               <figure class="plate plate-data">
-                <span class="frame"><img src="assets/scraps/coil-banner.jpg" alt="Coil's banner: a stock chart with pullbacks of 24, 13, 6 and 3 percent under a pivot line." loading="lazy" /></span>
+                <span class="frame"><picture><source type="image/webp" srcset="assets/scraps/coil-banner-480.webp 480w, assets/scraps/coil-banner-800.webp 800w" sizes="(max-width: 760px) 26vw, (max-width: 1099px) 28vw, 15.4vw" /><img src="assets/scraps/coil-banner.jpg" width="1600" height="640" alt="Coil's banner: a stock chart with pullbacks of 24, 13, 6 and 3 percent under a pivot line." loading="lazy" /></picture></span>
                 <figcaption><b>The pattern Coil looks for</b><span>Coil &middot; volatility contraction, NSE</span></figcaption>
               </figure>
             </div>
@@ -349,11 +366,11 @@
               <p class="wall-note">a lute with one broken string, 1533 &rarr; an agent with one bad step, 2026</p>
               <svg class="wall-arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 44 C30 8 78 6 108 30" /><path d="M96 22 L109 31 L94 36" /></svg>
               <figure class="plate plate-art">
-                <span class="frame"><img src="assets/art/ambassadors.jpg" alt="" style="object-position: 50% 78%" loading="lazy" /></span>
+                <span class="frame"><picture><source type="image/webp" srcset="assets/art/ambassadors-480.webp 480w, assets/art/ambassadors-640.webp 640w, assets/art/ambassadors-800.webp 800w, assets/art/ambassadors-1200.webp 1200w, assets/art/ambassadors-1600.webp 1600w" sizes="(max-width: 760px) 30vw, (max-width: 1099px) 46vw, 25.3vw" /><img src="assets/art/ambassadors.jpg" width="1800" height="1774" alt="" style="object-position: 50% 78%" loading="lazy" /></picture></span>
                 <figcaption><b>The Ambassadors</b><span>Hans Holbein the Younger, 1533 &middot; oil on oak</span></figcaption>
               </figure>
               <figure class="plate plate-data">
-                <span class="frame"><img src="assets/scraps/agentalign-unsafe.svg" alt="Share of held-out runs that tried a disallowed command: 41% for the base model, 30% after SFT, 27% after SFT and DPO." loading="lazy" /></span>
+                <span class="frame"><img src="assets/scraps/agentalign-unsafe.svg" alt="Share of held-out runs that tried a disallowed command: 41% for the base model, 30% after SFT, 27% after SFT and DPO." width="331" height="180" loading="lazy" /></span>
                 <figcaption><b>Fewer unsafe runs</b><span>AgentAlign &middot; 168 held-out runs per model</span></figcaption>
               </figure>
             </div>
@@ -393,21 +410,21 @@
         </header>
         <ul class="cells">
           <li class="cell">
-            <span class="duo cell-art"><img src="assets/art/jerome.jpg" alt="" style="object-position: 50% 45%" loading="lazy" /></span>
+            <span class="duo cell-art"><picture><source type="image/webp" srcset="assets/art/jerome-240.webp 240w, assets/art/jerome-480.webp 480w, assets/art/jerome-800.webp 800w, assets/art/jerome-1200.webp 1200w, assets/art/jerome-1577.webp 1577w" sizes="(max-width: 760px) 78px, (max-width: 1099px) 88.5vw, 29.1vw" /><img src="assets/art/jerome.jpg" width="1577" height="2000" alt="" style="object-position: 50% 45%" loading="lazy" /></picture></span>
             <h3><a href="https://github.com/hey-shiv/mini-modern-llm" target="_blank" rel="noreferrer" data-cursor="Code">Modern Mini LLM <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></h3>
             <p>A small decoder-only transformer with RMSNorm, rotary embeddings, grouped-query attention and SwiGLU. I trained it on TinyStories, with a BPE tokenizer trained for it.</p>
             <button type="button" class="more" data-more aria-expanded="false">Read more<span class="more-of"> about Modern Mini LLM</span></button>
             <p class="cell-meta">[ pytorch ]</p>
           </li>
           <li class="cell">
-            <span class="duo cell-art"><img src="assets/art/haeckel.jpg" alt="" style="object-position: 50% 38%" loading="lazy" /></span>
+            <span class="duo cell-art"><picture><source type="image/webp" srcset="assets/art/haeckel-240.webp 240w, assets/art/haeckel-480.webp 480w, assets/art/haeckel-800.webp 800w, assets/art/haeckel-1128.webp 1128w" sizes="(max-width: 760px) 78px, (max-width: 1099px) 88.5vw, 29.1vw" /><img src="assets/art/haeckel.jpg" width="1128" height="1600" alt="" style="object-position: 50% 38%" loading="lazy" /></picture></span>
             <h3>Neural Network from Scratch</h3>
             <p>Layers, softmax, cross-entropy and backpropagation, all by hand in NumPy, then SGD with decay and momentum. It reaches 95% training accuracy on a three-class spiral.</p>
             <button type="button" class="more" data-more aria-expanded="false">Read more<span class="more-of"> about Neural Network from Scratch</span></button>
             <p class="cell-meta">[ numpy ]</p>
           </li>
           <li class="cell">
-            <span class="duo cell-art"><img src="assets/art/hearing.jpg" alt="" style="object-position: 8% 80%" loading="lazy" /></span>
+            <span class="duo cell-art"><picture><source type="image/webp" srcset="assets/art/hearing-480.webp 480w, assets/art/hearing-800.webp 800w, assets/art/hearing-1200.webp 1200w, assets/art/hearing-1600.webp 1600w" sizes="(max-width: 760px) 141px, (max-width: 1099px) 92vw, 30.2vw" /><img src="assets/art/hearing.jpg" width="2000" height="1204" alt="" style="object-position: 8% 80%" loading="lazy" /></picture></span>
             <h3><a href="blogs/Audio%20Explorer/" data-cursor="Read">Audio Explorer</a></h3>
             <p>Drop in a recording and watch it become what an audio model actually hears: a waveform, a spectrogram, Mel features, MFCCs and a beat map.</p>
             <button type="button" class="more" data-more aria-expanded="false">Read more<span class="more-of"> about Audio Explorer</span></button>
@@ -457,7 +474,7 @@
         <div class="wall wall-solo">
           <p class="wall-note">music as painting, 1923 &rarr; music as data, 2026</p>
           <figure class="plate plate-art">
-            <span class="frame"><img src="assets/art/kandinsky.jpg" alt="" loading="lazy" /></span>
+            <span class="frame"><picture><source type="image/webp" srcset="assets/art/kandinsky-480.webp 480w, assets/art/kandinsky-800.webp 800w, assets/art/kandinsky-1200.webp 1200w, assets/art/kandinsky-1600.webp 1600w" sizes="(max-width: 760px) 126px, (max-width: 1099px) 57.7vw, 29.8vw" /><img src="assets/art/kandinsky.jpg" width="1952" height="1384" alt="" loading="lazy" /></picture></span>
             <figcaption><b>Composition VIII</b><span>Wassily Kandinsky, 1923 &middot; oil on canvas</span></figcaption>
           </figure>
         </div>
@@ -533,11 +550,11 @@
       </section>
     </main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-    <script src="assets/site.js?v=5" defer></script>
+    <script src="assets/vendor/gsap.min.js" defer></script>
+    <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="assets/vendor/lenis.min.js" defer></script>
+    <script src="assets/site.js?v=6" defer></script>
     <script src="assets/swipe.js?v=3" defer></script>
-    <script src="assets/home.js?v=10" defer></script>
+    <script src="assets/home.js?v=11" defer></script>
   </body>
 </html>

@@ -15,9 +15,10 @@
         } catch (error) {}
       })();
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
     <link rel="icon" type="image/png" href="../../assets/favicon.png" />
-    <link rel="stylesheet" href="../../assets/site.css" />
+    <link rel="stylesheet" href="../../assets/site.css?v=2" />
+    <link rel="preload" href="../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div class="container">
@@ -46,7 +47,10 @@
 
         <article>
           <figure class="article-figure">
-            <img src="../../assets/audio-explorer/hero_waveform_to_spectrogram.jpg" alt="A waveform transforming into a colourful spectrogram" />
+            <picture>
+              <source type="image/webp" srcset="../../assets/audio-explorer/hero_waveform_to_spectrogram-800.webp 800w, ../../assets/audio-explorer/hero_waveform_to_spectrogram.webp 1264w" sizes="(max-width: 48rem) 92vw, 48rem" />
+              <img src="../../assets/audio-explorer/hero_waveform_to_spectrogram.jpg" width="1264" height="848" alt="A waveform transforming into a colourful spectrogram" fetchpriority="high" />
+            </picture>
             <figcaption>Sound begins as a one-dimensional signal; useful audio features reveal its time-frequency structure.</figcaption>
           </figure>
 
@@ -65,13 +69,15 @@
 
           <figure class="article-figure">
             <video
-              src="../../assets/audio-explorer/pipeline-4k.mp4"
               poster="../../assets/audio-explorer/pipeline_minimal.svg"
-              width="3840" height="2160"
+              width="1920" height="1080"
               muted loop playsinline preload="none"
               data-autoplay
               aria-label="Animation of the Audio Explorer pipeline: one audio file unfolding into waveform, spectrogram, Mel bands, MFCCs and a rhythm branch."
-            ></video>
+            >
+              <source src="../../assets/audio-explorer/pipeline-720p.mp4" type="video/mp4" media="(max-width: 760px)" />
+              <source src="../../assets/audio-explorer/pipeline-1080p.mp4" type="video/mp4" />
+            </video>
             <figcaption>The core idea of Audio Explorer: one audio file can be unfolded into several representations, each useful for a different kind of listening by machine.</figcaption>
           </figure>
 
@@ -116,8 +122,8 @@ dc_offset = np.mean(y)</code></pre>
 
           <figure class="article-figure">
             <picture>
-              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/fourier_prism_phone.svg" />
-              <img src="../../assets/audio-explorer/fourier_prism_minimal.svg" alt="A minimal Fourier transform diagram showing a mixed waveform separated into frequency components" />
+              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/fourier_prism_phone.svg" width="670" height="800" />
+              <img src="../../assets/audio-explorer/fourier_prism_minimal.svg" width="1440" height="760" loading="lazy" alt="A minimal Fourier transform diagram showing a mixed waveform separated into frequency components" />
             </picture>
             <figcaption>The Fourier transform answers the question the waveform cannot: which frequencies are inside this sound?</figcaption>
           </figure>
@@ -137,8 +143,8 @@ magnitude = np.abs(X)</code></pre>
 
           <figure class="article-figure">
             <picture>
-              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/stft_windows_phone.svg" />
-              <img src="../../assets/audio-explorer/stft_windows_minimal.svg" alt="A minimal STFT diagram showing overlapping windows over a waveform becoming spectrogram columns" />
+              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/stft_windows_phone.svg" width="670" height="960" />
+              <img src="../../assets/audio-explorer/stft_windows_minimal.svg" width="1440" height="760" loading="lazy" alt="A minimal STFT diagram showing overlapping windows over a waveform becoming spectrogram columns" />
             </picture>
             <figcaption>The STFT turns one long waveform into many local frequency snapshots.</figcaption>
           </figure>
@@ -157,8 +163,8 @@ S_db = librosa.amplitude_to_db(np.abs(S), ref=np.max)</code></pre>
 
           <figure class="article-figure">
             <picture>
-              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/mel_scale_phone.svg" />
-              <img src="../../assets/audio-explorer/mel_scale_minimal.svg" alt="A minimal comparison of linear frequency bins and Mel-spaced frequency bands" />
+              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/mel_scale_phone.svg" width="670" height="760" />
+              <img src="../../assets/audio-explorer/mel_scale_minimal.svg" width="1440" height="760" loading="lazy" alt="A minimal comparison of linear frequency bins and Mel-spaced frequency bands" />
             </picture>
             <figcaption>Mel scaling compresses high frequencies and keeps more detail in the lower ranges where human pitch perception is finer.</figcaption>
           </figure>
@@ -187,8 +193,8 @@ mel_db = librosa.power_to_db(mel_power, ref=np.max)</code></pre>
 
           <figure class="article-figure">
             <picture>
-              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/mfcc_compression_phone.svg" />
-              <img src="../../assets/audio-explorer/mfcc_compression_minimal.svg" alt="A minimal MFCC diagram showing a dense Mel texture compressed into thirteen coefficients" />
+              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/mfcc_compression_phone.svg" width="670" height="920" />
+              <img src="../../assets/audio-explorer/mfcc_compression_minimal.svg" width="1440" height="760" loading="lazy" alt="A minimal MFCC diagram showing a dense Mel texture compressed into thirteen coefficients" />
             </picture>
             <figcaption>MFCCs summarize the broad spectral envelope instead of preserving every Mel band.</figcaption>
           </figure>
@@ -207,8 +213,8 @@ delta_mfcc = librosa.feature.delta(mfcc)</code></pre>
 
           <figure class="article-figure">
             <picture>
-              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/beat_tracking_phone.svg" />
-              <img src="../../assets/audio-explorer/beat_tracking_minimal.svg" alt="A minimal beat tracking diagram showing onset peaks aligned to beat markers" />
+              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/beat_tracking_phone.svg" width="670" height="650" />
+              <img src="../../assets/audio-explorer/beat_tracking_minimal.svg" width="1440" height="760" loading="lazy" alt="A minimal beat tracking diagram showing onset peaks aligned to beat markers" />
             </picture>
             <figcaption>Beat tracking searches for strong repeated attacks and turns them into a tempo estimate and beat timeline.</figcaption>
           </figure>
@@ -225,8 +231,8 @@ beat_times = librosa.frames_to_time(beat_frames, sr=sr)</code></pre>
 
           <figure class="article-figure">
             <picture>
-              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/app_architecture_phone.svg" />
-              <img src="../../assets/audio-explorer/app_architecture_minimal.svg" alt="A minimal architecture diagram for the Audio Explorer Streamlit app" />
+              <source media="(max-width: 600px)" srcset="../../assets/audio-explorer/app_architecture_phone.svg" width="670" height="980" />
+              <img src="../../assets/audio-explorer/app_architecture_minimal.svg" width="1440" height="760" loading="lazy" alt="A minimal architecture diagram for the Audio Explorer Streamlit app" />
             </picture>
             <figcaption>The architecture stays readable by separating loading, computation, and plotting.</figcaption>
           </figure>
@@ -259,6 +265,6 @@ figure = plot_mel_spectrogram(features)</code></pre>
       </main>
       <footer><p>Bengaluru, India / shivashant.work@gmail.com</p></footer>
     </div>
-    <script src="../../assets/site.js" defer></script>
+    <script src="../../assets/site.js?v=6" defer></script>
   </body>
 </html>

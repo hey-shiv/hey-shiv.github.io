@@ -18,12 +18,10 @@
         } catch (error) {}
       })();
     </script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist+Mono:wght@400;500&amp;display=swap"
-      rel="stylesheet"
-    />
     <link rel="icon" type="image/png" href="../../assets/favicon.png" />
-    <link rel="stylesheet" href="../../assets/site.css" />
+    <link rel="stylesheet" href="../../assets/site.css?v=2" />
+    <link rel="preload" href="../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div class="container">
@@ -85,7 +83,7 @@
             FalkorDB. Without the graph there is nothing left to match.
           </p>
           <figure class="project-figure">
-            <img src="../../assets/scraps/nodus-hero.png" alt="A dithered stone gateway on a hill. In its doorway: LEARN from the MISTAKES you never MADE." loading="lazy" />
+            <picture><source type="image/webp" srcset="../../assets/scraps/nodus-hero.webp" /><img src="../../assets/scraps/nodus-hero.png" width="1600" height="860" alt="A dithered stone gateway on a hill. In its doorway: LEARN from the MISTAKES you never MADE." loading="lazy" /></picture>
             <figcaption>The NODUS home page. Original dithered art.</figcaption>
           </figure>
         </section>
@@ -177,7 +175,7 @@
         <p>Bengaluru, India / shivashant.work@gmail.com</p>
       </footer>
     </div>
-    <script src="../../assets/instrument.js" defer></script>
-    <script src="../../assets/site.js" defer></script>
+    <script src="../../assets/instrument.js?v=6" defer></script>
+    <script src="../../assets/site.js?v=6" defer></script>
   </body>
 </html>

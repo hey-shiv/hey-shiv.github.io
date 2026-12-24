@@ -57,6 +57,24 @@
   });
 })();
 
+/* ------------------------------------------------------------ next page --- */
+/* The next page starts to load while the pointer rests on its link, or the
+   moment a finger lands on it. Browsers that don't know this skip it. */
+(function () {
+  if (!HTMLScriptElement.supports || !HTMLScriptElement.supports("speculationrules")) return;
+  var rules = document.createElement("script");
+  rules.type = "speculationrules";
+  rules.textContent = JSON.stringify({ prefetch: [{
+    where: { and: [
+      { href_matches: "/*" },
+      { not: { href_matches: "/*.pdf" } },
+      { not: { selector_matches: "[download], [target=_blank]" } }
+    ] },
+    eagerness: "moderate"
+  }] });
+  document.head.appendChild(rules);
+})();
+
 /* --------------------------------------------------------------- motion --- */
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

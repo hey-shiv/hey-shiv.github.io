@@ -2,9 +2,10 @@
    home.js — interaction and motion for the homepage.
    --------------------------------------------------------------------------
    Progressive: the page is complete without this file. Helpers that do not
-   need libraries run first (loader, cursor, index preview, skills
-   constellation, dashboards); the scroll choreography needs GSAP and Lenis.
-   Reduced motion skips the loader and all choreography.
+   need libraries run first (opening, cursor, index preview, skills
+   constellation, dashboards); the scroll choreography needs GSAP, and Lenis
+   smooths the wheel where there is a mouse. Reduced motion skips the opening
+   and all choreography.
    ========================================================================== */
 
 (function () {
@@ -12,44 +13,39 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* ---- loader: the figure draws, notes are written, then the sheet lifts -- */
-  var loaderCount = document.querySelector("[data-count]");
-  if (!reduced) {
-    root.classList.add("js-motion");
-    // The counter reaches 100 only when everything is in: every image
-    // (including ones that would normally wait for scroll), the fonts, and
-    // the window load event, which covers scripts and stylesheets.
-    var imgs = Array.prototype.slice.call(document.images).filter(function (im) { return im.getAttribute("src"); });
-    imgs.forEach(function (im) { if (im.loading === "lazy") im.loading = "eager"; });
-    var fontsDone = !(document.fonts && document.fonts.ready);
-    if (!fontsDone) document.fonts.ready.then(function () { fontsDone = true; });
-    var pageDone = document.readyState === "complete";
-    window.addEventListener("load", function () { pageDone = true; });
-    var shown = 0, t0 = performance.now(), done = false;
-    var finish = function () {
-      if (root.classList.contains("is-ready")) return;
-      root.classList.add("is-ready");
-      document.dispatchEvent(new CustomEvent("site:ready"));
-    };
-    var progress = function () {
-      // A broken image still counts as settled, so one failure cannot hang the page.
-      var loaded = imgs.filter(function (im) { return im.complete; }).length;
-      return (loaded + (fontsDone ? 1 : 0) + (pageDone ? 1 : 0)) / (imgs.length + 2);
-    };
+  /* ---- opening: the figure draws, notes are written, then the sheet lifts -- */
+  // The head of the page has already decided whether the sheet plays and shown
+  // it with the first paint. Here the counter runs and the sheet lifts: once
+  // the drawing is finished and the first screen is in, and after 2.2 seconds
+  // at the latest. Pictures further down load as you get near them.
+  var opening = root.classList.contains("is-opening") && !root.classList.contains("is-ready");
+  if (!reduced) root.classList.add("js-motion");
+  if (opening) {
+    var DRAWN = 1040, LATEST = 2200;                     // ms after the first paint
+    var loaderCount = document.querySelector("[data-count]");
+    var hero = Array.prototype.slice.call(document.querySelectorAll(".deck img"));
+    var fontsDone = !(document.fonts && document.fonts.load);
+    if (!fontsDone) {
+      Promise.all(['800 20px "Bricolage Grotesque"', '400 12px "Geist Mono"'].map(function (f) { return document.fonts.load(f); }))
+        .then(function () { fontsDone = true; }, function () { fontsDone = true; });
+    }
+    var mark0 = performance.getEntriesByName("opening")[0];
+    var begun = mark0 ? mark0.startTime : performance.now();
     var tick = function () {
-      var real = progress();
-      var timeCap = Math.min(1, (performance.now() - t0) / 3000);   // long enough to see the notes written
-      var target = Math.min(real, timeCap);
-      shown += (target - shown) * 0.12;
-      if (real < 1) shown = Math.min(shown, 0.99);                  // 100 means everything is loaded
-      else if (target >= 1 && shown > 0.995) shown = 1;
-      if (loaderCount) loaderCount.textContent = String(Math.round(shown * 100));
-      if (shown >= 1 && !done) { done = true; setTimeout(finish, 400); return; }
-      if (!done) setTimeout(tick, 16);   // a timer, not animation frames, so background tabs progress too
+      var age = performance.now() - begun;
+      // A broken picture still counts as settled.
+      var loaded = hero.filter(function (im) { return im.complete; }).length + (fontsDone ? 1 : 0);
+      var share = Math.min(loaded / (hero.length + 1), age / DRAWN);
+      if (age > LATEST) share = 1;
+      if (loaderCount) loaderCount.textContent = String(Math.round(Math.min(1, share) * 100));
+      if (share < 1) { setTimeout(tick, 16); return; }     // a timer, not frames, so background tabs open too
+      setTimeout(function () {
+        if (root.classList.contains("is-ready")) return;
+        root.classList.add("is-ready");
+        document.dispatchEvent(new CustomEvent("site:ready"));
+      }, 90);
     };
     tick();
-    // Safety net for a very slow or stalled connection: show the page anyway.
-    setTimeout(function () { if (!done) { done = true; finish(); } }, 20000);
   }
 
   var mouse = { x: -9999, y: -9999 };
@@ -86,7 +82,7 @@
       el.setAttribute("width", size); el.setAttribute("height", size);
       if (k % 3 === 1) el.classList.add("is-coral");
       layer.appendChild(el);
-      bits.push({ el: el, size: size, ax: 0, ay: 0, side: 1, speed: rnd(-0.14, 0.14), rot0: rnd(-25, 25), spin: rnd(-0.05, 0.05), phase: rnd(0, 6.28), px: 0, py: 0, enter: 0 });
+      bits.push({ el: el, size: size, ax: 0, ay: 0, side: 1, speed: rnd(-0.14, 0.14), rot0: rnd(-25, 25), spin: rnd(-0.05, 0.05), phase: rnd(0, 6.28), hidden: true });
     }
 
     // Everything the notes must stay clear of, in page coordinates.
@@ -116,6 +112,8 @@
       var used = [];
       bits.forEach(function (b, i) {
         var half = b.size / 2 + 8, best = null;
+        // A note that still has a clear spot stays where it is.
+        if (!b.hidden && b.ay < bottom && free(b.ax, b.ay, half)) { used.push({ x: b.ax, y: b.ay }); return; }
         // Walk the page in bands, trying spots from the borders inward.
         var band0 = top + (bottom - top) * (i / bits.length), band1 = top + (bottom - top) * ((i + 1) / bits.length);
         var leftFirst = i % 2 === 0;
@@ -129,6 +127,7 @@
           best = { x: x, y: y };
         }
         b.hidden = !best;
+        b.off = false;
         b.el.style.display = best ? "" : "none";
         if (best) { b.ax = best.x; b.ay = best.y; b.side = best.x < W / 2 ? -1 : 1; used.push(best); }
       });
@@ -182,8 +181,8 @@
       else awake = false;
     }
 
-    // Keep the map of readable content fresh: images load lazily and the page
-    // reflows, so measure again on size changes and when a scroll has ended.
+    // Keep the map of readable content fresh: the page can reflow, so measure
+    // again on size changes and when a scroll has ended.
     function measureText() {
       var sy = window.scrollY;
       textRects = Array.prototype.map.call(document.querySelectorAll(avoidSel), function (n) {
@@ -197,17 +196,16 @@
       clearTimeout(settled);
       settled = setTimeout(function () { measureText(); lastY = -1; wake(); }, 260);
     }, { passive: true });
-    if ("ResizeObserver" in window) {
-      var ro, main = document.querySelector("main");
-      new ResizeObserver(function () { clearTimeout(ro); ro = setTimeout(placeAll, 150); }).observe(main);
-    }
-
-    placeAll();
-    var rp;
-    window.addEventListener("resize", function () { clearTimeout(rp); rp = setTimeout(placeAll, 200); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeAll);
-    window.addEventListener("load", placeAll);
-    document.addEventListener("site:ready", function () { setTimeout(placeAll, 50); });
+    // One measurement for a burst of changes, and none before the page is open.
+    // A phone's address bar sliding away changes the height only: nothing moves.
+    var soon, lastW = 0;
+    function placeSoon() { clearTimeout(soon); soon = setTimeout(function () { if (root.classList.contains("is-ready")) placeAll(); }, 120); }
+    if ("ResizeObserver" in window) new ResizeObserver(placeSoon).observe(document.querySelector("main"));
+    window.addEventListener("resize", function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; placeSoon(); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeSoon);
+    window.addEventListener("load", placeSoon);
+    document.addEventListener("site:ready", placeSoon);
+    placeSoon();
   }
 
   /* ---- cursor that grows over links --------------------------------------- */
@@ -301,16 +299,18 @@
       return l;
     });
 
-    function centre(it, box) {
-      var r = it.btn.getBoundingClientRect();
-      return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
-    }
+    var wide = window.matchMedia("(min-width: 761px)");
     function drawLines() {
+      if (!wide.matches) return;                         // phones list the skills without lines
       var box = sky.getBoundingClientRect();
+      items.forEach(function (it) {
+        var r = it.btn.getBoundingClientRect();
+        it.x = r.left + r.width / 2 - box.left;
+        it.y = r.top + r.height / 2 - box.top;
+      });
       edges.forEach(function (e, i) {
-        var a = centre(e.a, box), b = centre(e.b, box);
-        lines[i].setAttribute("x1", a.x); lines[i].setAttribute("y1", a.y);
-        lines[i].setAttribute("x2", b.x); lines[i].setAttribute("y2", b.y);
+        lines[i].setAttribute("x1", e.a.x); lines[i].setAttribute("y1", e.a.y);
+        lines[i].setAttribute("x2", e.b.x); lines[i].setAttribute("y2", e.b.y);
       });
     }
 
@@ -349,7 +349,6 @@
     sky.addEventListener("focusout", function (e) { if (!sky.contains(e.relatedTarget)) reset(); });
 
     // Gentle depth: heavier skills drift less than light ones as the cursor moves.
-    var wide = window.matchMedia("(min-width: 761px)");
     if (fine && !reduced) {
       var tx = 0, ty = 0, sx = 0, sy = 0;
       sky.addEventListener("pointermove", function (e) {
@@ -374,8 +373,8 @@
 
     drawLines();
     window.addEventListener("resize", drawLines);
-    window.addEventListener("scroll", function () { requestAnimationFrame(drawLines); }, { passive: true });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLines);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) drawLines(); }, { rootMargin: "50%" }).observe(sky);
   }
 
   /* ---- contact: copy the address, and show the time in Bengaluru ------- */
@@ -462,9 +461,14 @@
   var gsap = window.gsap, ST = window.ScrollTrigger;
   if (reduced || !gsap || !ST) return;
   gsap.registerPlugin(ST);
+  setTimeout(choreograph, 0);                            // its own turn, so a tap is never kept waiting
 
-  if (window.Lenis) {
-    var lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
+  function choreograph() {
+
+  // For the mouse wheel only. Lenis also listens to every touch, and a phone
+  // would have to ask it before each scroll.
+  if (window.Lenis && fine) {
+    var lenis = new window.Lenis({ lerp: 0.12, smoothWheel: true });
     lenis.on("scroll", ST.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -474,30 +478,30 @@
         var target = id.length > 1 && document.querySelector(id);
         if (!target) return;
         ev.preventDefault();
-        lenis.scrollTo(target, { offset: -70, duration: 1.5 });
+        lenis.scrollTo(target, { offset: -70, duration: 1.1 });
       });
     });
   }
 
-  /* ---- hero entrance, after the loader lifts ------------------------------ */
-  var mark = document.querySelector(".claim mark");
-  if (mark) mark.style.setProperty("--mark", "0%");
-  gsap.set(".name .line > span", { yPercent: 110 });
-  gsap.set(".hero .bracket, .hero-intro, .hero-actions, .hero-doodle", { y: 20, opacity: 0 });
-  // The cards' fan lives in CSS on .card, so the entrance moves the link
-  // inside each card. Tweening .card itself would overwrite the fan and the
-  // cards would jump into place when the tween ends.
-  gsap.set(".deck .card > a", { y: 120, opacity: 0 });
-
-  function heroIn() {
-    var tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    tl.to(".name .line > span", { yPercent: 0, duration: 1.4, stagger: 0.1 })
-      .to(".hero .bracket, .hero-intro, .hero-actions, .hero-doodle", { y: 0, opacity: 1, duration: 1.1, stagger: 0.08 }, 0.3)
-      .to(".deck .card > a", { y: 0, opacity: 1, duration: 1.3, stagger: 0.09, clearProps: "transform,opacity" }, 0.2)
-      .add(function () { if (mark) mark.style.setProperty("--mark", "100%"); }, 0.7);
+  /* ---- hero entrance, as the opening lifts --------------------------------- */
+  // Only then: on every other visit the hero is simply there from the start.
+  if (opening && !root.classList.contains("is-ready")) {
+    var mark = document.querySelector(".claim mark");
+    if (mark) mark.style.setProperty("--mark", "0%");
+    gsap.set(".name .line > span", { yPercent: 110 });
+    gsap.set(".hero .bracket, .hero-intro, .hero-actions, .hero-doodle", { y: 20, opacity: 0 });
+    // The cards' fan lives in CSS on .card, so the entrance moves the link
+    // inside each card. Tweening .card itself would overwrite the fan and the
+    // cards would jump into place when the tween ends.
+    gsap.set(".deck .card > a", { y: 120, opacity: 0 });
+    document.addEventListener("site:ready", function () {
+      var tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+      tl.to(".name .line > span", { yPercent: 0, duration: 1.1, stagger: 0.08 })
+        .to(".hero .bracket, .hero-intro, .hero-actions, .hero-doodle", { y: 0, opacity: 1, duration: 0.9, stagger: 0.05 }, 0.1)
+        .to(".deck .card > a", { y: 0, opacity: 1, duration: 1.1, stagger: 0.07, clearProps: "transform,opacity" }, 0.05)
+        .add(function () { if (mark) mark.style.setProperty("--mark", "100%"); }, 0.45);
+    }, { once: true });
   }
-  if (root.classList.contains("is-ready")) heroIn();
-  else document.addEventListener("site:ready", heroIn, { once: true });
 
   /* ---- manifesto: words fill in as you read ------------------------------- */
   document.querySelectorAll(".fill-text").forEach(function (p) {
@@ -526,6 +530,10 @@
     gsap.from(h, { y: 60, opacity: 0, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 85%" } });
   });
 
+  // While the scroll scales a card, the card gets a layer of its own, so the
+  // browser moves a finished picture instead of drawing it anew at every step.
+  function lift(el, what) { return function (self) { el.style.willChange = self.isActive ? what : "auto"; }; }
+
   /* ---- stacked cases: each card recedes as the next one arrives ----------- */
   var mm = gsap.matchMedia();
   mm.add("(min-width: 1100px) and (min-height: 860px)", function () {
@@ -536,7 +544,7 @@
       // Explicit start values: tweening a filter from "none" starts at 0.
       gsap.fromTo(c, { scale: 1, filter: "brightness(1)" }, {
         scale: 0.93, filter: "brightness(0.82)", ease: "none",
-        scrollTrigger: { trigger: next, start: "top bottom", end: "top 20%", scrub: true }
+        scrollTrigger: { trigger: next, start: "top bottom", end: "top 20%", scrub: true, onToggle: lift(c, "transform, filter") }
       });
     });
   });
@@ -563,12 +571,17 @@
   /* ---- below the desktop stack: cases rise into place, paintings drift ---- */
   // On phones the cards are one deck (swipe.js), so it rises as a whole.
   var phones = "(max-width: 760px)", rise = function (el, end) {
+    var layer = lift(el, "transform, opacity");
     gsap.fromTo(el, { y: 70, scale: 0.94, opacity: 0.5 }, {
       y: 0, scale: 1, opacity: 1, ease: "none",
-      scrollTrigger: { trigger: el, start: "top bottom", end: end, scrub: 0.5 }
+      scrollTrigger: {
+        trigger: el, start: "top bottom", end: end, scrub: 0.5,
+        onToggle: function (self) { if (self.isActive) layer(self); },
+        onScrubComplete: layer                             // it still catches up for half a second
+      }
     });
   };
-  mm.add(phones, function () { rise(".stack", "top 84%"); });
+  mm.add(phones, function () { rise(document.querySelector(".stack"), "top 84%"); });
   mm.add("(min-width: 761px) and (max-width: 1099px), (min-width: 761px) and (max-height: 859px)", function () {
     gsap.utils.toArray(".case").forEach(function (c) { rise(c, "top 55%"); });
     gsap.utils.toArray(".wall .plate").forEach(function (f, i) {
@@ -579,13 +592,19 @@
     });
   });
 
-  /* ---- painting parallax inside the case art ------------------------------ */
-  gsap.utils.toArray(".about-art > img").forEach(function (img) {
-    gsap.fromTo(img, { yPercent: -6, scale: 1.12 }, {
-      yPercent: 6, ease: "none",
-      scrollTrigger: { trigger: img.parentNode, start: "top bottom", end: "bottom top", scrub: true }
-    });
-  });
-
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
+  }
 })();
+
+/* The first screen has priority. When everything it needs is in and the
+   browser has a moment, the pictures further down follow, so that nothing
+   pops in while scrolling. A visitor who saves data gets them on the way. */
+window.addEventListener("load", function () {
+  if (navigator.connection && navigator.connection.saveData) return;
+  var idle = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
+  setTimeout(function () {
+    idle(function () {
+      document.querySelectorAll('img[loading="lazy"]').forEach(function (im) { im.loading = "eager"; });
+    });
+  }, 700);
+});
