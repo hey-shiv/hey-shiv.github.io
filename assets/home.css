@@ -1138,8 +1138,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .case .wall-note { grid-area: note; position: static; margin-top: 0.65rem; font-size: 1.12rem; letter-spacing: -0.01em; text-align: left; text-wrap: balance; }
   .case-q { grid-area: ask; margin-top: 0.4rem; font-size: 1rem; line-height: 1.28; text-wrap: pretty; }
   .case-body > p:not([class]) { grid-area: text; margin-top: 0.4rem; font-size: 0.92rem; }
-  .case-data { grid-area: data; margin-top: 0.65rem; }
-  .case .actions { grid-area: links; gap: 0.3rem; margin-top: 0.65rem; }
+  .case-data { grid-area: data; margin-top: calc(0.65rem + var(--spare, 0px) / 2); }
+  .case .actions { grid-area: links; gap: 0.3rem; margin-top: calc(0.65rem + var(--spare, 0px) / 2); }
   .actions a { min-height: 2.75rem; padding: 0 clamp(0.5rem, 2.7vw, 0.95rem); font-size: clamp(0.78rem, 3.5vw, 0.86rem); }
 
   /* Project text starts at two lines. Read more sits at the end of the second,
@@ -1147,11 +1147,11 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .case-body { --row: 1.38rem; }
   .cell { --row: 1.28rem; }
   :is(.case-body, .cell) > p:not([class]) { line-height: var(--row); }
-  .js :is(.case-body, .cell):not(.is-open) > p:not([class]) {
+  .js :is(.case-body, .cell):not(.is-open, .is-whole) > p:not([class]) {
     --fade: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--row)) no-repeat, linear-gradient(90deg, #000 calc(100% - 7.2rem), transparent calc(100% - 5rem)) 0 100% / 100% var(--row) no-repeat;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: var(--lines, 2);
     overflow: hidden;
     -webkit-mask: var(--fade);
     mask: var(--fade);
@@ -1159,6 +1159,35 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .js .is-open > p:not([class]) { padding-bottom: var(--row); }
   .js .more { grid-area: text; position: relative; z-index: 1; display: inline-block; align-self: end; justify-self: end; padding: 0.8rem; margin: -0.8rem; border: 0; background: none; color: inherit; font: inherit; font-size: 0.86rem; font-weight: 600; line-height: var(--row); text-decoration: underline; text-underline-offset: 0.25em; scroll-margin: 5rem; }
   .more-of { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .js .is-whole > .more { display: none; }
+
+  /* The deck: with swipe.js running, the four cards share one place and move
+     sideways. The next one shows its edge. The shadow belongs to the place, so
+     it stays while a card goes out. */
+  .work { overflow-x: hidden; overflow-x: clip; }
+  .is-swipe { position: relative; display: block; isolation: isolate; touch-action: pan-y; touch-action: pan-y pinch-zoom; }
+  .is-swipe::before { content: ""; position: absolute; inset: 0; border-radius: var(--radius); box-shadow: 0 30px 60px -40px rgba(42, 26, 23, 0.3); }
+  .is-swipe::after { content: ""; position: absolute; inset: 0 calc(-1 * var(--pad)); z-index: -1; }
+  .is-swipe > .case { position: absolute; inset: 0 0 auto; min-height: var(--tall); box-shadow: none; visibility: hidden; transition: box-shadow 0.5s; }
+  .is-swipe > .is-here { position: relative; }
+  .is-swipe > :is(.is-here, .is-near, .is-in, .is-after) { visibility: visible; }
+  .is-swipe > :is(.is-here, .is-near) { will-change: transform; }
+  .is-swipe > .is-near { transform: translateX(calc(100% + 10px)); }
+  .is-swipe > .is-in { z-index: 2; box-shadow: calc(var(--from) * -10px) 0 34px -12px rgba(42, 26, 23, 0.32); }
+  .is-held { -webkit-user-select: none; user-select: none; }
+  .js-motion .is-swipe .case:not(.is-lit) :is(.bar, .hbar) i { transform: scaleX(0); }
+  .swipe-pixels { position: absolute; top: -1px; left: -1px; z-index: 1; max-width: none; pointer-events: none; }
+
+  /* Under it: back, the four projects, on. */
+  .swipe-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 0.9rem; }
+  .swipe-bar button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; }
+  .swipe-bar .swipe-go { border: 1px solid var(--line); background: var(--paper-2); transition: opacity 0.4s, transform 0.4s var(--ease); }
+  .swipe-go:active { transform: scale(0.92); }
+  .swipe-go[aria-disabled="true"] { opacity: 0.35; }
+  .swipe-go svg { width: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .swipe-dot i { width: 0.7rem; height: 0.7rem; background: currentColor; opacity: 0.3; transform: scale(0.6); transition: transform 0.5s var(--ease), opacity 0.4s, background-color 0.4s; }
+  .swipe-dot[aria-current] i { background: var(--accent); opacity: 1; transform: none; }
 
   /* About: its painting hangs on one strip, with the note and label beside it. */
   .wall.wall-solo { display: grid; grid-template: "art note" 1fr "art label" auto / 9rem minmax(0, 1fr); align-items: center; gap: 0.5rem 1.1rem; padding: 0.9rem 1rem; }

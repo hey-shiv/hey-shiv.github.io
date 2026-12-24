@@ -548,14 +548,16 @@
   });
 
   /* ---- below the desktop stack: cases rise into place, paintings drift ---- */
-  mm.add("(max-width: 1099px), (max-height: 859px)", function () {
-    gsap.utils.toArray(".case").forEach(function (c) {
-      gsap.fromTo(c, { y: 70, scale: 0.94, opacity: 0.5 }, {
-        y: 0, scale: 1, opacity: 1, ease: "none",
-        // Cards are short on phones, so there they settle almost at once.
-        scrollTrigger: { trigger: c, start: "top bottom", end: function () { return window.innerWidth <= 760 ? "top 84%" : "top 55%"; }, scrub: 0.5 }
-      });
+  // On phones the cards are one deck (swipe.js), so it rises as a whole.
+  var phones = "(max-width: 760px)", rise = function (el, end) {
+    gsap.fromTo(el, { y: 70, scale: 0.94, opacity: 0.5 }, {
+      y: 0, scale: 1, opacity: 1, ease: "none",
+      scrollTrigger: { trigger: el, start: "top bottom", end: end, scrub: 0.5 }
     });
+  };
+  mm.add(phones, function () { rise(".stack", "top 84%"); });
+  mm.add("(min-width: 761px) and (max-width: 1099px), (min-width: 761px) and (max-height: 859px)", function () {
+    gsap.utils.toArray(".case").forEach(function (c) { rise(c, "top 55%"); });
     gsap.utils.toArray(".wall .plate").forEach(function (f, i) {
       gsap.fromTo(f, { yPercent: i % 2 ? 14 : 8 }, {
         yPercent: i % 2 ? -8 : -4, ease: "none",
