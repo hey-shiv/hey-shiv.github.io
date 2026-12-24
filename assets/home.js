@@ -472,6 +472,13 @@
     return;
   }
   gsap.registerPlugin(ST);
+  // To measure, a refresh jumps to the top of the page and back in one go. Where
+  // the page scrolls smoothly (phones) that jump came too late, and every
+  // position was read wrong. So the jump is made a sudden one first.
+  ST.addEventListener("refreshInit", function () {
+    root.style.scrollBehavior = "auto";
+    root.offsetHeight;                                   // takes effect now, not with the next frame
+  });
 
   /* ---- a link into the page, such as #work from a case study --------------- */
   // To measure, a refresh takes the page to the top and back. While the page is
