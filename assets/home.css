@@ -870,14 +870,19 @@ button { font: inherit; color: inherit; }
   border-bottom: 1px solid rgba(27, 42, 74, 0.1);
 }
 .ping {
-  display: flex;
-  align-items: baseline;
+  display: grid;
   font-size: clamp(3.4rem, 9vw, 9rem);
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.06em;
   color: var(--navy);
 }
+/* The words type themselves. An invisible copy of the whole line holds its
+   place, so the figure and the links under it never move while that happens. */
+.ping::before { content: attr(aria-label); padding-right: 0.15em; visibility: hidden; }   /* 0.15em for the caret */
+.ping::before, .ping-line { grid-area: 1 / 1; }
+.ping-line { display: flex; align-items: baseline; }
+.ping-text:empty::before { content: "\200b"; }   /* an empty line is as tall as a written one */
 .caret {
   display: inline-block;
   width: 0.07em;
