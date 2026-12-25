@@ -1,4 +1,4 @@
-/* Section pages and below: Satoshi only. The landing page keeps the site font. */
+/* The list keeps the site font. A piece inside this folder is Satoshi only. */
 .w:not(.landing), .w:not(.landing) * { font-family: "Satoshi", sans-serif !important; }
 .w.landing, .w.landing * { font-family: var(--font-display); }
 .w.landing h1 { font-weight: 700; letter-spacing: -0.04em; }
@@ -9,25 +9,21 @@
 .w .list { list-style: none; margin: 0; padding: 0; }
 .w .list li { margin: 0; padding: 0; }
 .w .list li::before { content: none; }
-.w .sections { display: flex; flex-direction: column; max-width: 640px; }
-.w .sections a, .w .list a {
+.w .list a {
   display: flex; justify-content: space-between; gap: 24px; padding: 20px 0;
   border-top: 1px solid var(--border); color: var(--text); text-decoration: none;
   font-size: 22px; font-weight: 500; letter-spacing: -0.01em;
 }
-.w .sections a:last-child, .w .list li:last-child a { border-bottom: 1px solid var(--border); }
-.w .sections a:hover, .w .list a:hover { opacity: .6; }
+.w .list li:last-child a { border-bottom: 1px solid var(--border); }
+.w .list a:hover { opacity: .6; }
+.w .list a > span { text-wrap: balance; }
+.w .list .whole { white-space: nowrap; }               /* a word that must not split at its hyphen */
 .w .list time { color: var(--text-muted); font-size: 15px; font-weight: 400; }
 .w .list { max-width: 640px; }
 .w .list time { flex: none; padding-top: 0.3em; }
-.w .aside { margin: 28px 0 0; color: var(--text-muted); font-size: 17px; line-height: 1.5; }
-.w .aside a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.w .aside a:hover { opacity: .6; }
-.w .list:has(li) + .if-empty { display: none; }        /* gone once the section has its first piece */
 
 /* Phones: the way back is a full-size target. */
 @media screen and (max-width: 760px) {
   .w .back { padding: 0.7rem 0; margin: -0.7rem 0 calc(40px - 0.7rem); }
   .w .list a { flex-direction: column; gap: 6px; }
-  .w .aside a { display: inline-block; padding: 0.7rem 0; margin: -0.7rem 0; }
 }

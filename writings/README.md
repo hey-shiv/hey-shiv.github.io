@@ -1,6 +1,5 @@
 # Writings
 
-Three sections: `thoughts/`, `blogs/`, `research-notes/`. Each piece is its own folder inside one, e.g. `thoughts/<slug>/index.html`.
-Add a line for it in that section's `index.html` (commented template is there).
-Satoshi only, styled by `writings.css`.
-An empty section shows "Nothing here yet"; that line goes away by itself once the list has an entry.
+One list, no sections. Each piece is its own folder, e.g. `writings/<slug>/index.html`, or a page that already lives elsewhere on the site.
+Add a line for it in `index.html`, newest first (commented template is there).
+The list keeps the site font. A piece inside this folder is Satoshi only (from Fontshare), styled by `writings.css`.
