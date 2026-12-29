@@ -1391,9 +1391,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .dash-scale { --lab: inherit; --val: inherit; }
   .dash-head, .dash-foot { flex-wrap: wrap; gap: 0 0.8rem; font-size: 0.75rem; letter-spacing: -0.03em; line-height: 1.35; }
   .dash-foot span > .only-phone { color: inherit; }
-  /* These headings are too long to share a line, so they run on instead. */
-  :is(#cover, #agentalign, #pitch) .dash-head { display: block; text-wrap: balance; }
-  :is(#cover, #agentalign, #pitch) .dash-head span:first-child { padding-right: 0.8rem; }
+  /* Two headings are too long to share a line, so they run on instead. */
+  :is(#cover, #agentalign) .dash-head { display: block; text-wrap: balance; }
+  :is(#cover, #agentalign) .dash-head span:first-child { padding-right: 0.8rem; }
   .case-data .dash-bars, .dash-pairs { display: grid; gap: 0; height: auto; padding: 0; }
   .bar, .hbar { display: grid; grid-template: "label bar value" 1.2rem / var(--lab) minmax(0, 1fr) var(--val); align-items: center; gap: 0 var(--col); height: auto; }
   .bar span, .hbar span { grid-area: label; position: static; color: rgba(234, 232, 224, 0.8); font-size: 0.75rem; letter-spacing: -0.03em; line-height: 1; text-align: left; white-space: nowrap; }
