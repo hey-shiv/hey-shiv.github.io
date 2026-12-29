@@ -51,9 +51,6 @@
   --touch-rgb: 14 14 12;                                 /* hover */
   --dash-rgb: 234 232 224;                               /* words on the dark panels */
   --on-dark-rgb: 251 238 233;                            /* words on the dark cards */
-  --staff-rgb: 27 42 74;                                 /* contact: lines, light, caret */
-  --sky-rgb: 120 170 255;
-  --caret: #5b9bff;
 
   --on-light: var(--ink);                                /* words on coral, on chips and on light keys */
   --on-accent: var(--ink);
@@ -135,7 +132,6 @@
     --shade-rgb: 10 5 4;
     --shade-2-rgb: 10 5 4;
     --touch-rgb: 255 240 234;
-    --staff-rgb: 255 240 234;
 
     --on-light: #2a1a17;
     --on-accent: #2a1a17;
@@ -211,7 +207,7 @@ button { font: inherit; color: inherit; }
 
 ::selection { background: var(--accent); color: var(--on-accent); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
-.case-dark :focus-visible, .contact :focus-visible { outline-color: var(--cream); }
+.case-dark :focus-visible { outline-color: var(--cream); }
 
 .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 300; padding: 0.5rem 1rem; background: var(--ink); color: var(--paper); }
 .skip-link:focus { top: 1rem; }
@@ -1010,184 +1006,122 @@ html:not(.js) .piano-sound { display: none; }
 .about-body > p a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 
 /* ------------------------------------------------------------- contact --- */
-/* The closing band: soft blue light behind frosted glass, black type. */
-.contact {
-  --sky: #eaf2ff;
-  --navy: #111111;
-  --navy-soft: rgba(17, 17, 17, 0.62);
-  --glass-t: rgba(255, 255, 255, 0.38);
-  --glass-line: rgb(var(--staff-rgb) / 0.1);
+/* The last page is a letter. The sheet lists where to find me, the airmail
+   envelope opens the mail app. The stamps are real ones, cut out along their own
+   perforations. Paper and stamps keep their colours in the evening, like
+   everything else that lies in the room. */
+@font-face { font-family: "Garamond Letter"; src: url("fonts/garamond-letter.woff2") format("woff2"); font-style: italic; font-weight: 500; font-display: swap; }
+.contact { overflow: hidden; color: var(--ink); }
+.contact .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.letter {
   position: relative;
-  padding: 3.6rem 0 0;
-  border-radius: var(--radius) var(--radius) 0 0;
-  background: transparent;
-  color: var(--navy);
-  overflow: hidden;
-  isolation: isolate;
+  max-width: calc(27rem + 2 * var(--pad));
+  margin-inline: auto;
+  padding: 1rem var(--pad) 2rem;
+  color: var(--on-light);
 }
-/* One barely-there blue light, kept clear of the edges:
-   30% on each side and 18% at the bottom. */
-.contact::before {
-  content: "";
-  position: absolute;
-  /* Smaller than the 30% / 18% margins so its drift never crosses them. */
-  top: 8%;
-  right: 35%;
-  bottom: 24%;
-  left: 35%;
-  z-index: -1;
-  /* Fades to zero exactly at its own edge, so no light spills. */
-  background: radial-gradient(closest-side, rgb(var(--sky-rgb) / 0.16), rgb(var(--sky-rgb) / 0.07) 55%, rgb(var(--sky-rgb) / 0) 100%);
-  pointer-events: none;
-  animation: float-light 26s ease-in-out infinite;
+.letter .serif { font: italic 500 1.2rem/1.2 "Garamond Letter", Georgia, serif; }
+.sheet {
+  position: relative;
+  width: 88%;
+  margin-inline: auto;
+  padding: 1.6rem 1.35rem 5.4rem;
+  border-radius: 4px;
+  background: linear-gradient(#fffdf9, #fbf1e6);
+  box-shadow: 0 14px 34px -14px rgb(30 12 6 / 0.45);
+  translate: 0 calc(var(--tuck, 0) * 9rem);             /* 1: still in the envelope, 0: out of it (home.js) */
 }
-@keyframes float-light {
-  0%   { transform: translate(0, 0) scale(1); }
-  25%  { transform: translate(15%, -6%) scale(1.04); }
-  50%  { transform: translate(-6%, 7%) scale(0.97); }
-  75%  { transform: translate(-15%, -4%) scale(1.03); }
-  100% { transform: translate(0, 0) scale(1); }
-}
-.contact :focus-visible { outline-color: var(--navy); }
-.contact .bracket { color: var(--navy-soft); }
+.sheet h2 { font-size: clamp(2.2rem, 12.4vw, 3.3rem); font-weight: 700; line-height: 0.88; letter-spacing: -0.065em; }
+.sheet > .serif { margin: 0.8rem 0 0.7rem; }
+.sheet-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.sheet-links a { display: grid; align-content: center; min-height: 3rem; border-top: 1px solid rgb(42 26 23 / 0.16); font-weight: 600; line-height: 1.15; }
+.sheet-links small { color: #5c4a45; font-family: var(--mono); font-size: 0.75rem; font-weight: 400; letter-spacing: -0.02em; }
 
-.contact-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 0 var(--pad) 2rem;
-  border-bottom: 1px solid rgb(var(--staff-rgb) / 0.1);
-}
-.ping {
-  display: grid;
-  font-size: clamp(3.4rem, 9vw, 9rem);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.06em;
-  color: var(--navy);
-}
-/* The words type themselves. An invisible copy of the whole line holds its
-   place, so the figure and the links under it never move while that happens. */
-.ping::before { content: attr(aria-label); padding-right: 0.15em; visibility: hidden; }   /* 0.15em for the caret */
-.ping::before, .ping-line { grid-area: 1 / 1; }
-.ping-line { display: flex; align-items: baseline; }
-.ping-text:empty::before { content: "\200b"; }   /* an empty line is as tall as a written one */
-.caret {
-  display: inline-block;
-  width: 0.07em;
-  height: 0.76em;
-  margin-left: 0.08em;
-  border-radius: 2px;
-  background: var(--caret);
-  animation: blink 1s steps(1) infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
-
-.contact-doodle { display: flex; align-items: flex-end; gap: 1rem; pointer-events: none; }
-.contact-doodle .ink-figure { width: clamp(64px, 6vw, 92px); }
-.contact-doodle .hand { margin-bottom: 0.6rem; font-size: clamp(1.8rem, 2.4vw, 2.6rem); color: var(--navy); transform: rotate(-4deg); }
-.contact .ink-figure .ink * { stroke: var(--navy); }
-.contact .ink-figure .shirt { fill: rgba(255, 255, 255, 0.7); }
-.contact .ink-figure .pants, .contact .ink-figure .shoe { fill: var(--navy); }
-
-/* The ways to reach me, written as notes on a staff. */
-.staff-wrap { position: relative; padding: 4.5rem var(--pad) 0; }
-.sound-toggle {
-  position: absolute;
-  top: 1.4rem;
-  left: calc(var(--pad) + 5.5rem);                      /* where a score has its tempo mark, clear of the stems */
-  padding: 0.3rem 0.7rem;
-  border: 1px solid rgb(var(--staff-rgb) / 0.16);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.4);
-  color: var(--navy-soft);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  cursor: pointer;
-}
-.sound-toggle[aria-pressed="true"] { background: var(--navy); color: #fff; }
-.staff { position: relative; height: 8rem; margin: 0 0 9.5rem 5.5rem; }
-.staff-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.staff-lines path { fill: none; stroke: rgb(var(--staff-rgb) / 0.3); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.staff-clef { position: absolute; left: -5.4rem; top: -2.4rem; width: 4.6rem; height: 12.8rem; fill: none; stroke: var(--navy); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-.note {
-  position: absolute;
-  left: var(--x);
-  top: calc(100% - var(--step) * 12.5%);
-  transform: translateY(-50%);
-}
-.note-hit { position: relative; display: block; color: var(--navy); }
-.head {
+.envelope { position: relative; z-index: 1; margin-top: -4rem; }
+.env {
+  position: relative;
   display: block;
-  width: 2.3rem;
-  height: 1.6rem;
-  border-radius: 50%;
-  background: var(--navy);
-  transform: rotate(-20deg);
-  transition: transform 0.45s var(--ease), background-color 0.3s;
+  height: calc(12.6rem + 24px);
+  border: 12px solid transparent;
+  border-radius: 7px;
+  background:
+    linear-gradient(26deg, rgb(120 80 40 / 0.1) 49.8%, transparent 50%) padding-box,
+    linear-gradient(-26deg, rgb(120 80 40 / 0.1) 49.8%, transparent 50%) padding-box,
+    linear-gradient(160deg, #fdf3e4, #f0dcc3) padding-box,
+    repeating-linear-gradient(-45deg, #ff6f61 0 11px, #fbeedd 11px 22px, #24406e 22px 33px, #fbeedd 33px 44px) border-box;
+  box-shadow: 0 18px 36px -14px rgb(30 12 6 / 0.55);
+  transition: transform 0.35s var(--ease);
 }
-.stem {
-  position: absolute;
-  left: calc(2.3rem - 3px);
-  bottom: 0.7rem;
-  width: 2px;
-  height: 5.4rem;
-  background: var(--navy);
-  transform-origin: bottom;
-  transition: transform 0.45s var(--ease), background-color 0.3s;
-}
-.note-label {
-  position: absolute;
-  left: 0;
-  top: calc(var(--step) * 1rem + 2.4rem);
-  display: grid;
-  gap: 0.3rem;
-  white-space: nowrap;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-.note-label small { color: var(--navy-soft); font-family: var(--mono); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.02em; }
-.note-big { font-size: clamp(1.4rem, 2.3vw, 2.2rem); font-weight: 700; letter-spacing: -0.045em; }
-.note-mail .copy { position: absolute; left: 0; top: calc(var(--step) * 1rem + 6.6rem); white-space: nowrap; }
-.note-txt { display: inline-flex; align-items: center; gap: 0.3rem; }
-.note-hit:hover .head, .note-hit:focus-visible .head, .note.is-playing .head { background: var(--accent); transform: rotate(-20deg) translateY(-6px) scale(1.12); }
-.note-hit:hover .stem, .note-hit:focus-visible .stem, .note.is-playing .stem { background: var(--accent); transform: translateY(-6px) scaleY(1.15); }
-.note-hit:focus-visible { outline: none; }
-.note-hit:focus-visible .note-label { text-decoration: underline; text-underline-offset: 0.2em; }
-
+.addr { position: absolute; left: 1rem; bottom: 0.95rem; display: grid; gap: 0.16rem; }
+.addr .serif { font-size: 1.28rem; }
+.addr b { font-size: clamp(0.98rem, 4.55vw, 1.12rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.04em; }
+.stamps { position: absolute; top: 0.8rem; right: 0.8rem; display: flex; align-items: flex-start; }
+.stamp { width: auto; height: 4.9rem; filter: drop-shadow(0 1px 1px rgb(60 30 10 / 0.5)); }
+.stamp-low { height: 4.15rem; }                         /* printed wider than high */
+.stamp + .stamp { margin-left: 0.15rem; transform: rotate(3deg); }
+.postmark { position: absolute; top: -0.7rem; right: calc(100% - 2.65rem); width: 10.4rem; height: 6.6rem; color: #2a1a17; opacity: 0.8; mix-blend-mode: multiply; }
+.postmark text { fill: currentColor; font: 600 8.4px var(--mono); }
+.postmark .postmark-time { font-size: 9.8px; }
+.postmark .postmark-day { font-size: 7px; }
+.contact :focus-visible { outline-color: var(--ink); }
+.copy:focus-visible, .sheet :focus-visible { outline-color: #2a1a17; }
+/* a small rubber stamp in the corner; the invisible rim makes it easy to hit */
 .copy {
-  align-self: flex-start;
-  padding: 0.45rem 0.95rem;
-  border: 1px solid rgb(var(--staff-rgb) / 0.18);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.5);
-  color: var(--navy);
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  position: absolute;
+  right: 1.75rem;
+  bottom: 1.85rem;
+  padding: 0.22rem 0.5rem 0.28rem;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: none;
+  color: #24406e;
+  font: 600 0.78rem/1 var(--mono);
+  letter-spacing: -0.02em;
+  rotate: -7deg;
   cursor: pointer;
-  transition: background-color 0.25s, color 0.25s;
+  transition: background-color 0.2s, color 0.2s;
 }
-.copy:hover, .copy.is-done { background: var(--navy); color: #fff; }
+.copy::after { content: ""; position: absolute; inset: -0.75rem -0.6rem; }
+.copy:hover, .copy.is-done { background: #24406e; color: #fbeedd; }
+@media (hover: hover) { .env:hover { transform: translateY(-5px) rotate(-0.6deg); } }
 
 /* -------------------------------------------------------------- footer --- */
 .site-footer {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 0.8rem 2rem;
-  padding: 1.1rem var(--pad) 1.3rem;
-  border-top: 1px solid rgb(var(--staff-rgb) / 0.1);
-  color: var(--navy-soft);
+  gap: 0.2rem 1rem;
+  margin: 0 var(--pad);
+  padding: 0.9rem 0 1.1rem;
+  border-top: 1px solid rgb(var(--ink-rgb) / 0.16);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.78rem;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
 }
-.site-footer ul { display: flex; gap: 1.2rem; }
-.site-footer a:hover { color: var(--navy); }
-.clock { display: flex; align-items: center; gap: 0.5rem; color: var(--navy); }
-.credit-line { margin-left: auto; }
-.to-top { padding: 0.35rem 0.85rem; border: 1px solid var(--glass-line); border-radius: 999px; background: var(--glass-t); color: var(--navy); }
+.credit-line { grid-column: 1 / -1; display: grid; color: var(--ink-soft); font-size: 0.75rem; letter-spacing: -0.03em; }
+.credit-line a { white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.to-top { grid-area: 1 / 2; display: inline-flex; align-items: center; min-height: 2.75rem; }
+.site-footer a:hover { color: var(--accent-text, var(--ink)); }
+
+@media screen and (min-width: 900px) {
+  .letter { display: grid; grid-template-columns: 1fr 1.15fr; align-items: end; max-width: calc(74rem + 2 * var(--pad)); padding-block: 2.4rem 3rem; }
+  .sheet { width: 100%; padding: 2.6rem 5rem 2.8rem 2.6rem; transform: rotate(-1.6deg); translate: calc(var(--tuck, 0) * 42%) 0; }
+  .sheet h2 { font-size: clamp(2.8rem, 5.3vw, 5rem); }
+  .envelope { margin: 0 0 1.6rem -4rem; transform: rotate(1.2deg); }
+  .env { height: calc(21rem + 36px); border-width: 18px; }
+  .addr { left: 2rem; bottom: 1.8rem; }
+  .addr .serif { font-size: 1.8rem; }
+  .addr b { font-size: clamp(1.3rem, 2.05vw, 1.75rem); }
+  .stamps { top: 1.4rem; right: 1.4rem; }
+  .stamp { height: 8rem; }
+  .stamp-low { height: 6.8rem; }
+  .postmark { top: -1rem; right: calc(100% - 4.4rem); width: 16rem; height: 10rem; }
+  .copy { right: 3rem; bottom: 3.1rem; font-size: 0.9rem; }
+  .site-footer { grid-template-columns: 1fr auto 1fr; }
+  .credit-line { grid-area: 1 / 2; text-align: center; }
+  .to-top { grid-area: 1 / 3; justify-self: end; }
+}
 
 /* ---------------------------------------------------------- responsive --- */
 @media (min-width: 1240px) {
@@ -1267,28 +1201,9 @@ html:not(.js) .piano-sound { display: none; }
   .wall.wall-solo { min-height: 0; padding: 3rem 7% 2rem; }
   .deck { height: 21rem; margin-top: 0.5rem; }
   .hero-doodle { display: none; }
-  .contact-head { flex-wrap: wrap; }
-  .contact::before { top: 18%; right: 12%; bottom: 18%; left: 12%; }
-  /* One thin staff line threads the note heads together. */
-  .notes { position: relative; }
-  .notes::before { content: ""; position: absolute; left: 0.72rem; top: 1.4rem; bottom: 1.4rem; width: 1px; background: rgba(17, 17, 17, 0.18); }
-  .note-hit { position: relative; }
-  .note-label b, .note-label strong { overflow-wrap: anywhere; }
-  .staff { height: auto; margin: 0 0 2.5rem; }
-  .staff-lines, .staff-clef, .stem { display: none; }
-  .notes { display: grid; gap: 1.4rem; }
-  .note { position: static; transform: none; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.6rem 1rem; }
-  .note-hit { display: flex; align-items: flex-start; gap: 0.9rem; }
-  .head { flex: none; width: 1.5rem; height: 1.05rem; margin-top: 0.9rem; }
-  .note-label { position: static; white-space: normal; }
-  .note-mail .copy { position: static; margin-left: 2.4rem; }
-  .sound-toggle { display: none; }
-  .credit-line { margin-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .caret { animation: none; }
-  .contact::before { animation: none; }
   html:not(.lenis) { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
@@ -1337,26 +1252,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .rp-pro .rp-word { display: none; }
 }
 
-/* Tablets and small windows, 761 to 1279px. The staff is too short to set all
-   seven labels in one row, so the notes spread evenly along it and the address
-   takes the row below. */
-@media screen and (min-width: 760.02px) and (max-width: 1279.98px) {
-  .staff { margin-bottom: 12rem; }
-  .note:nth-child(1) { --x: 1% !important; }
-  .note:nth-child(2) { --x: 17% !important; }
-  .note:nth-child(3) { --x: 31% !important; }
-  .note:nth-child(4) { --x: 45% !important; }
-  .note:nth-child(5) { --x: 60% !important; }
-  .note:nth-child(6) { --x: 73% !important; }
-  .note:nth-child(7) { --x: 87% !important; }
-  .note-label { font-size: clamp(0.95rem, 0.55rem + 0.85vw, 1.15rem); }
-  .note-label small { letter-spacing: -0.02em; }
-  .note-mail .note-label { top: 6.6rem; }
-  .note-mail .copy { left: calc(clamp(1.4rem, 2.3vw, 2.2rem) * 12.9 + 1.2rem); top: 8rem; }    /* right after the address */
-}
-@media screen and (min-width: 1280px) and (max-width: 1439.98px) {
-  .note:not(.note-mail) .note-label { font-size: clamp(1.02rem, 1.28vw, 1.15rem); }
-}
 @media screen and (min-width: 1100.02px) and (max-width: 1274.98px) {
   .status { display: none; }
   .site-nav { margin-right: auto; }
@@ -1457,7 +1352,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .dash-steps { gap: 0.3rem; font-size: 0.8rem; }
   .bracket, .credit-line { text-wrap: balance; }
   .plate figcaption b { font-size: 0.86rem; }
-  .plate figcaption span, .note-label small, .site-footer { font-size: 0.75rem; }
+  .plate figcaption span { font-size: 0.75rem; }
 
   /* The keyboard: names run up the keys, small pictures sit where a thumb lands. */
   .piano { padding: 0.85rem 0.7rem 0.2rem; }
@@ -1612,25 +1507,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .about-body { gap: 0.8rem; }
   .about-body > p:not([class]) { font-size: 1rem; line-height: 1.55; }
 
-  /* Contact: each way to reach me is one line, and the footer is two. */
-  .contact { padding-top: 2.6rem; }
-  .contact-head { gap: 0.4rem 1rem; padding-bottom: 1rem; }
-  .contact-doodle .ink-figure { width: 42px; }
-  .contact-doodle .hand { font-size: 1.6rem; }
-  .staff-wrap { padding-top: 1rem; }
-  .staff { margin-bottom: 1.4rem; }
-  .notes { gap: 0; }
-  .note { gap: 0.3rem 1rem; }
-  .note-hit { align-items: center; min-height: 2.75rem; }
-  .head { margin-top: 0; }
-  .note-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7rem; font-size: 1.1rem; }
-  .note-mail { margin-bottom: 0.4rem; }
-  .note-mail .note-label { display: grid; }
-  .note-big { font-size: clamp(1.1rem, 6vw, 1.4rem); }
-  .copy, .to-top { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; font-size: 0.78rem; }
-  .site-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.2rem 1rem; padding: 0.8rem var(--pad) 1rem; }
-  .credit-line { grid-column: 1 / -1; }
-  .to-top { grid-area: 1 / 2; }
 }
 
 @media screen and (min-width: 540px) and (max-width: 760px) {
@@ -1659,11 +1535,4 @@ a, button { -webkit-tap-highlight-color: transparent; }
   /* The drawn figure keeps a light shirt and dark trousers: only the pen is cream. */
   [data-theme="dark"] :is(.ink-figure, .loader-figure) .shirt { fill: #7d6157; }
   [data-theme="dark"] :is(.ink-figure, .loader-figure) :is(.pants, .shoe) { fill: #110a08; }
-  [data-theme="dark"] .contact { --navy: var(--ink); --navy-soft: rgb(255 240 234 / 0.74); --glass-t: rgb(255 240 234 / 0.07); --glass-line: rgb(255 240 234 / 0.14); }
-  [data-theme="dark"] .contact::before { display: none; }
-  [data-theme="dark"] .contact .ink-figure .shirt { fill: #7d6157; }
-  [data-theme="dark"] .contact .ink-figure :is(.pants, .shoe) { fill: #110a08; }
-  [data-theme="dark"] :is(.sound-toggle, .copy) { background: rgb(255 240 234 / 0.07); }
-  [data-theme="dark"] :is(.sound-toggle[aria-pressed="true"], .copy:hover, .copy.is-done) { background: var(--ink); color: var(--paper); }
-  [data-theme="dark"] .notes::before { background: rgb(255 240 234 / 0.2); }
 }

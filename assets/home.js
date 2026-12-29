@@ -304,67 +304,37 @@
     btn.addEventListener("click", function () {
       var text = btn.getAttribute("data-copy");
       var done = function () {
-        label.textContent = "Copied";
+        label.textContent = "copied";
+        btn.setAttribute("aria-label", "Address copied");
         btn.classList.add("is-done");
-        setTimeout(function () { label.textContent = "Copy address"; btn.classList.remove("is-done"); }, 1800);
+        setTimeout(function () { label.textContent = "copy"; btn.setAttribute("aria-label", "Copy the address"); btn.classList.remove("is-done"); }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { window.location.href = "mailto:" + text; });
       else window.location.href = "mailto:" + text;
     });
   });
-  var clock = document.querySelector("[data-clock]");
-  if (clock) {
+  // The postmark on the envelope and the footer both show the time in Bengaluru.
+  // They change right with the minute, and catch up when a visitor comes back.
+  var clocks = document.querySelectorAll("[data-clock]"), today = document.querySelector("[data-today]");
+  if (clocks.length) {
     var fmt = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
-    var tickClock = function () { clock.textContent = fmt.format(new Date()) + " IST"; };
-    tickClock();
-    setInterval(tickClock, 30000);
+    var day = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+    var showTime = function () {
+      var now = new Date();
+      clocks.forEach(function (c) { c.textContent = fmt.format(now).toLowerCase(); });
+      if (today) today.textContent = day.format(now).toUpperCase();
+    };
+    (function everyMinute() {
+      showTime();
+      setTimeout(everyMinute, 60020 - Date.now() % 60000);
+    })();
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) showTime(); });
+    window.addEventListener("pageshow", showTime);
   }
 
-  /* ---- "Ping me.." types itself when the closing band comes into view ---- */
-  var ping = document.querySelector("[data-type]");
-  if (ping && !reduced && "IntersectionObserver" in window) {
-    var full = ping.getAttribute("data-type");
-    ping.setAttribute("aria-hidden", "true");
-    ping.textContent = "";
-    var pio = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      pio.disconnect();
-      var n = 0;
-      (function typeNext() {
-        ping.textContent = full.slice(0, ++n);
-        if (n < full.length) setTimeout(typeNext, n === 4 ? 260 : 110 + Math.random() * 70);
-      })();
-    }, { threshold: 0.6 });
-    pio.observe(ping);
-  }
-
-  /* ---- optional sound: the keyboard and the contact staff ------------------ */
-  // Off by default, one switch in each place, and both always agree. When it is
-  // on, the keys play (keys.js), and hovering or focusing a note on the staff
-  // plays its pitch as a soft, short sine tone.
-  var switches = document.querySelectorAll("[data-sound]");
-  var audio = null, soundOn = false;
-  function playNote(li) {
-    if (!soundOn) return;
-    var f = parseFloat(li.getAttribute("data-freq"));
-    if (!f) return;
-    if (!audio) {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      audio = new AC();
-    }
-    var t = audio.currentTime, osc = audio.createOscillator(), gain = audio.createGain();
-    osc.type = "sine";
-    osc.frequency.value = f;
-    gain.gain.setValueAtTime(0, t);
-    gain.gain.linearRampToValueAtTime(0.08, t + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
-    osc.connect(gain).connect(audio.destination);
-    osc.start(t);
-    osc.stop(t + 0.95);
-    li.classList.add("is-playing");
-    setTimeout(function () { li.classList.remove("is-playing"); }, 450);
-  }
+  /* ---- optional sound for the keyboard ------------------------------------ */
+  // Off by default. When it is on, the keys play (keys.js).
+  var switches = document.querySelectorAll("[data-sound]"), soundOn = false;
   switches.forEach(function (btn) {
     btn.addEventListener("click", function () {
       soundOn = !soundOn;
@@ -373,14 +343,8 @@
         b.setAttribute("aria-pressed", soundOn ? "true" : "false");
         b.textContent = soundOn ? "[ sound: on ]" : "[ sound: off ]";
       });
-      if (soundOn && audio && audio.state === "suspended") audio.resume();
       document.dispatchEvent(new CustomEvent("site:sound", { detail: { on: soundOn, from: btn } }));
     });
-  });
-  document.querySelectorAll(".notes .note").forEach(function (li) {
-    var hit = li.querySelector(".note-hit");
-    hit.addEventListener("pointerenter", function () { playNote(li); });
-    hit.addEventListener("focus", function () { playNote(li); });
   });
 
   /* ---- everything below needs GSAP ---------------------------------------- */
@@ -625,6 +589,15 @@
       });
     }
   });
+
+  /* ---- the letter comes out of its envelope as the last part scrolls in ---- */
+  var letter = document.querySelector(".letter");
+  if (letter) {
+    gsap.fromTo(letter.querySelector(".sheet"), { "--tuck": 1 }, {
+      "--tuck": 0, ease: "none",
+      scrollTrigger: { trigger: letter, start: "top 95%", end: "bottom bottom", scrub: 0.3 }
+    });
+  }
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
   }
