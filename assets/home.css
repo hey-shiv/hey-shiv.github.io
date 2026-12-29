@@ -1436,6 +1436,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .log-axis span { position: absolute; left: calc(var(--at) * 1%); transform: translateX(-50%); }
   .log-axis span:first-child { transform: none; }
   .scale-axis { margin: 0.1rem calc(var(--val) + var(--col)) 0 calc(var(--lab) + var(--col)); font-size: 0.75rem; letter-spacing: -0.04em; line-height: 1; }
+  .scale-axis .ax { display: none; }                   /* two words fit under a short bar, two sums do not */
 
   /* The three small builds: a slim row each, picture beside the words. */
   .cells { border-left: 0; }
