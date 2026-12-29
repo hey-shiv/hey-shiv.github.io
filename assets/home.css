@@ -433,6 +433,25 @@ button { font: inherit; color: inherit; }
   transition: background-size 1.1s var(--ease);
 }
 .hero-intro { max-width: 30rem; color: var(--ink-soft); }
+/* The opening line is a paper flyer. The strips are for taking, and the fifth
+   is already gone: the paper is cut there, so the page shows through. */
+.flyer { --strip: 2.3rem; justify-self: start; max-width: 100%; filter: drop-shadow(0 10px 11px rgba(42, 26, 23, 0.17)); }
+.flyer-paper {
+  padding: 0.9rem 1.1rem 0;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-2);
+  transform: rotate(-1.4deg);
+  transition: transform 0.6s var(--ease);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 71.4% 100%, 71.4% calc(100% - var(--strip) + 7px), 68.6% calc(100% - var(--strip) + 3px), 65.8% calc(100% - var(--strip) + 8px), 62.8% calc(100% - var(--strip) + 4px), 60% calc(100% - var(--strip) + 9px), 57.2% calc(100% - var(--strip) + 5px), 57.2% 100%, 0 100%);
+}
+.flyer:hover .flyer-paper { transform: rotate(0.6deg); }
+.flyer .claim { font-size: clamp(1.6rem, 2.5vw, 2.3rem); }
+.flyer .hero-intro { margin: 0.35rem 0 0.8rem; }
+.strips { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -1.1rem; border-top: 1.5px dashed var(--ink); }
+.strips i { display: grid; place-items: center; height: var(--strip); border-left: 1.5px dashed var(--ink); }
+.strips i:first-child { border-left: 0; }
+.strips svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.strips .f { fill: var(--ink); }
 .hero-actions, .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
 .btn-pill {
@@ -1037,6 +1056,7 @@ button { font: inherit; color: inherit; }
   .status { display: none; }
   .site-nav { margin-right: auto; }
   .hero { grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 0; padding-bottom: 3rem; }
+  .flyer .claim { font-size: clamp(1.15rem, 5.6vw, 1.9rem); }           /* one line down to the smallest phone */
   /* Touch and narrow screens: the deck fans out as you scroll (--spread 0 to 1, set by home.js). */
   .deck { height: 26rem; margin-top: 1rem; }
   .card {

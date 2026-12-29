@@ -480,7 +480,8 @@
     var mark = document.querySelector(".claim mark");
     if (mark) mark.style.setProperty("--mark", "0%");
     gsap.set(".name .line > span", { yPercent: 110 });
-    gsap.set(".hero .bracket, .hero-intro, .hero-actions, .hero-doodle", { y: 20, opacity: 0 });
+    gsap.set(".hero .bracket, .hero-actions, .hero-doodle", { y: 20, opacity: 0 });
+    gsap.set(".flyer", { y: 26, rotation: 6, opacity: 0 });
     // The cards' fan lives in CSS on .card, so the entrance moves the link
     // inside each card. Tweening .card itself would overwrite the fan and the
     // cards would jump into place when the tween ends.
@@ -488,9 +489,10 @@
     document.addEventListener("site:ready", function () {
       var tl = gsap.timeline({ defaults: { ease: "expo.out" } });
       tl.to(".name .line > span", { yPercent: 0, duration: 1.1, stagger: 0.08 })
-        .to(".hero .bracket, .hero-intro, .hero-actions, .hero-doodle", { y: 0, opacity: 1, duration: 0.9, stagger: 0.05 }, 0.1)
+        .to(".hero .bracket, .hero-actions, .hero-doodle", { y: 0, opacity: 1, duration: 0.9, stagger: 0.05 }, 0.1)
+        .to(".flyer", { y: 0, rotation: 0, opacity: 1, duration: 1.1, clearProps: "transform,opacity" }, 0.2)
         .to(".deck .card > a", { y: 0, opacity: 1, duration: 1.1, stagger: { each: 0.045, from: "end" }, clearProps: "transform,opacity" }, 0.05)
-        .add(function () { if (mark) mark.style.setProperty("--mark", "100%"); }, 0.45);
+        .add(function () { if (mark) mark.style.setProperty("--mark", "100%"); }, 0.6);
     }, { once: true });
   }
 
