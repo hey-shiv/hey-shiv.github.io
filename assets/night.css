@@ -1,0 +1,25 @@
+/* The front page at night: the same room, with the picture lights on. Not linked yet. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1b110f; --paper-2: #2b1d18; --glass: #2b1d18; --black: #35231d; --dash: #150d0b;
+  --ink: #fff0ea; --ink-soft: #e2cec6; --muted: #c6b1a9; --line: rgb(255 240 234 / 0.17); --glass-edge: rgb(255 240 234 / 0.14);
+  --accent: #ff7a6c; --cream: #ffb0a8; --cream-dim: rgb(255 176 168 / 0.3); --stone: #4e2c25; --stone-2: #33221d; --coral-card: #4a2822; --done: #5cc48a;
+  --ink-rgb: 255 240 234; --paper-rgb: 27 17 15; --accent-rgb: 255 122 108; --shade-rgb: 0 0 0; --shade-2-rgb: 0 0 0; --touch-rgb: 255 240 234; --staff-rgb: 255 240 234; --sky-rgb: 240 144 128; --caret: #ff7a6c;
+  --on-dark-muted: rgb(251 238 233 / 0.7); --on-light: #22110b; --on-accent: #22110b; --soft-on-wall: var(--ink-soft); --chip: rgb(250 242 232 / 0.94); --print: #f4e8dc; --pen: #ff7a6c;
+  --piano: #2b1d18; --wall-light: #3a2721; --wall-coral: #5a322b; --wall-dark: #241713;
+  --key: linear-gradient(#f6e9e0 55%, #dcc9bd); --key-hover: linear-gradient(#ffffff 55%, #ffc3b9); --key-on: linear-gradient(#ffc3b9, #ff9486); --key-lip: #a98f82; --key-on-lip: #c4574a;
+  --black-key: linear-gradient(#46302a, #120a08 88%); --black-key-hover: linear-gradient(#33211c, #46302a 88%); --black-key-on: linear-gradient(#7c2b22, #a93a2e); --black-key-lip: #33211c;
+  --book-white: #f4e8dc; --book-pink: #e9aea5; --book-yellow: #dcae28; --book-green: #2c6a58; --book-brick: #a5362b; --book-brown: #6b4a41; --book-black: #0f0807; --book-type: #fff6ea; --book-band: rgb(255 122 108 / 0.6);
+  --leaf: #2b1d18; --leaf-edge: #4e2c25;
+}
+html[data-theme="dark"] .contact { --navy: var(--ink); --navy-soft: rgb(255 240 234 / 0.84); --glass-t: rgb(255 255 255 / 0.07); --glass-line: rgb(255 240 234 / .16); }
+html[data-theme="dark"] .case-dark .wall { --label-soft: rgb(var(--wall-dark-rgb) / 0.7); }
+html[data-theme="dark"] .contact .ink-figure .shirt { fill: rgb(255 255 255 / .1); }
+html[data-theme="dark"] :is(.copy, .sound-toggle) { background: rgb(255 255 255 / .07); }
+html[data-theme="dark"] :is(.copy:hover, .copy.is-done, .sound-toggle[aria-pressed="true"]) { background: var(--ink); color: var(--paper); }
+html[data-theme="dark"] .notes::before { background: rgb(255 240 234 / .2); }
+html[data-theme="dark"] .is-swipe::before, html[data-theme="dark"] .case { box-shadow: 0 30px 60px -40px rgb(0 0 0 / .7); }
+
+/* a picture light over every painting: on the wall, never on the canvas */
+html[data-theme="dark"] .wall { background: radial-gradient(78% 74% at 46% 16%, rgb(255 196 160 / 0.2), rgb(255 196 160 / 0.08) 46%, transparent 78%), var(--wall); }
+@media (max-width: 760px) { html[data-theme="dark"] .case { background-image: radial-gradient(15rem 13rem at 22% 2.6rem, rgb(255 196 160 / 0.11), rgb(255 196 160 / 0.04) 46%, transparent 74%); } html[data-theme="dark"] .wall-solo { background: radial-gradient(12rem 11rem at 24% 20%, rgb(255 196 160 / 0.14), rgb(255 196 160 / 0.05) 46%, transparent 76%), var(--wall); } }
