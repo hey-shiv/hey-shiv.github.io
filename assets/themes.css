@@ -1,0 +1,104 @@
+html[data-theme="kyoto"] {
+  color-scheme: light;
+  --paper: #b1be75; --paper-2: #fffdf2; --glass: #fffdf2; --black: #1b2e51; --dash: #0f1d36;
+  --ink: #111d36; --ink-soft: #1a2740; --muted: #293750; --line: rgb(17 29 54 / 0.16); --glass-edge: rgb(17 29 54 / 0.1);
+  --accent: #d9391f; --cream: #d5df9a; --cream-dim: rgb(213 223 154 / 0.3); --stone: #fff6d6; --stone-2: #a0ad62; --coral-card: #dfe4b9; --done: #306324;
+  --ink-rgb: 17 29 54; --paper-rgb: 177 190 117; --accent-rgb: 217 57 31; --shade-rgb: 36 52 17; --shade-2-rgb: 36 52 17; --touch-rgb: 17 29 54; --staff-rgb: 17 29 54; --sky-rgb: 253 249 227; --caret: #d9391f;
+  --on-dark-muted: rgb(251 238 233 / 0.62); --on-light: var(--ink); --on-accent: #fffdf2; --soft-on-wall: var(--ink-soft); --chip: rgb(255 255 250 / 0.94); --print: #fffdf2; --pen: #af2b25;
+  --piano: var(--dash); --wall-light: #e1e3c1; --wall-coral: #c7d092; --wall-dark: #12213e;
+  --key: linear-gradient(#fffef6 55%, #eae9d3); --key-hover: linear-gradient(#ffffff 55%, #ced98c); --key-on: linear-gradient(#ced98c, #adbd5b); --key-lip: #c0c19c; --key-on-lip: #738330;
+  --black-key: linear-gradient(#2b3f65, #0a152a 88%); --black-key-hover: linear-gradient(#1d2d4c, #2b3f65 88%); --black-key-on: linear-gradient(#af2d18, #d54023); --black-key-lip: #1d2d4c;
+  --book-white: #fffdf2; --book-pink: #f5c9c9; --book-yellow: #f3c73c; --book-green: #596c2e; --book-brick: #862726; --book-brown: #815939; --book-black: #1b2e51; --book-type: #fff6ea; --book-band: rgb(217 57 31 / 0.6);
+  --leaf: #fffdf2; --leaf-edge: #a0ad62;
+}
+html[data-theme="kyoto"] .contact { --navy: var(--ink); --navy-soft: rgb(17 29 54 / 0.8); --glass-t: rgb(255 255 255 / 0.42); --glass-line: rgb(17 29 54 / .16); }
+
+html[data-theme="strawberry"] {
+  color-scheme: light;
+  --paper: #d7deb4; --paper-2: #fffdf8; --glass: #fffdf8; --black: #36441b; --dash: #20290c;
+  --ink: #341b19; --ink-soft: #553634; --muted: #6c4c47; --line: rgb(52 27 25 / 0.16); --glass-edge: rgb(52 27 25 / 0.1);
+  --accent: #d63053; --cream: #ffc4cc; --cream-dim: rgb(255 196 204 / 0.3); --stone: #fbc1ca; --stone-2: #fee1e5; --coral-card: #fcc6cc; --done: #3a732c;
+  --ink-rgb: 52 27 25; --paper-rgb: 215 222 180; --accent-rgb: 214 48 83; --shade-rgb: 69 44 23; --shade-2-rgb: 69 44 23; --touch-rgb: 52 27 25; --staff-rgb: 52 27 25; --sky-rgb: 255 232 234; --caret: #d63053;
+  --on-dark-muted: rgb(251 238 233 / 0.7); --on-light: var(--ink); --on-accent: #fffdf8; --soft-on-wall: var(--ink-soft); --chip: rgb(255 255 250 / 0.94); --print: #fffdf8; --pen: #af2b25;
+  --piano: var(--dash); --wall-light: #e8eece; --wall-coral: #f9a9b3; --wall-dark: #263110;
+  --key: linear-gradient(#fffefa 55%, #f3ece0); --key-hover: linear-gradient(#ffffff 55%, #ffc7cc); --key-on: linear-gradient(#ffc7cc, #fd94a0); --key-lip: #dac6b8; --key-on-lip: #d85164;
+  --black-key: linear-gradient(#643b35, #251311 88%); --black-key-hover: linear-gradient(#472a26, #643b35 88%); --black-key-on: linear-gradient(#a02d41, #ce3e57); --black-key-lip: #472a26;
+  --book-white: #fffdf8; --book-pink: #fbc1ca; --book-yellow: #f5d36a; --book-green: #60712e; --book-brick: #b63042; --book-brown: #855641; --book-black: #482725; --book-type: #fff6ea; --book-band: rgb(214 48 83 / 0.6);
+  --leaf: #fffdf8; --leaf-edge: #fee1e5;
+}
+html[data-theme="strawberry"] .contact { --navy: var(--ink); --navy-soft: rgb(52 27 25 / 0.8); --glass-t: rgb(255 255 255 / 0.42); --glass-line: rgb(52 27 25 / .16); }
+html[data-theme="strawberry"] .case-dark .wall { --label-soft: rgb(var(--wall-dark-rgb) / 0.7); }
+
+html[data-theme="teahouse"] {
+  color-scheme: dark;
+  --paper: #465125; --paper-2: #57632e; --glass: #57632e; --black: #202816; --dash: #14190d;
+  --ink: #f8f4de; --ink-soft: #e3dfc5; --muted: #e6e5ca; --line: rgb(248 244 222 / 0.17); --glass-edge: rgb(248 244 222 / 0.14);
+  --accent: #f1a93d; --cream: #ecce83; --cream-dim: rgb(236 206 131 / 0.3); --stone: #667334; --stone-2: #5d6a31; --coral-card: #6a2f2d; --done: #a4d76a;
+  --ink-rgb: 248 244 222; --paper-rgb: 70 81 37; --accent-rgb: 241 169 61; --shade-rgb: 10 15 3; --shade-2-rgb: 10 15 3; --touch-rgb: 248 244 222; --staff-rgb: 248 244 222; --sky-rgb: 225 183 92; --caret: #f1a93d;
+  --on-dark-muted: rgb(251 238 233 / 0.7); --on-light: #151c0d; --on-accent: #151c0d; --soft-on-wall: var(--ink-soft); --chip: rgb(250 242 232 / 0.94); --print: #f4e8dc; --pen: #f1a93d;
+  --piano: var(--dash); --wall-light: #455025; --wall-coral: #522220; --wall-dark: #171e0f;
+  --key: linear-gradient(#fff9e8 55%, #e9dfc2); --key-hover: linear-gradient(#ffffff 55%, #f6d480); --key-on: linear-gradient(#f6d480, #efae45); --key-lip: #beb08d; --key-on-lip: #b26f06;
+  --black-key: linear-gradient(#2f3923, #0d1108 88%); --black-key-hover: linear-gradient(#212a17, #2f3923 88%); --black-key-on: linear-gradient(#9d4616, #c46016); --black-key-lip: #212a17;
+  --book-white: #f4e8dc; --book-pink: #edab9f; --book-yellow: #f1bf4e; --book-green: #637431; --book-brick: #93332d; --book-brown: #7c5336; --book-black: #13180d; --book-type: #fff6ea; --book-band: rgb(241 169 61 / 0.6);
+  --leaf: #57632e; --leaf-edge: #667334;
+}
+html[data-theme="teahouse"] .contact { --navy: var(--ink); --navy-soft: rgb(248 244 222 / 0.84); --glass-t: rgb(255 255 255 / 0.07); --glass-line: rgb(248 244 222 / .16); }
+html[data-theme="teahouse"] .case-dark .wall { --label-soft: rgb(var(--wall-dark-rgb) / 0.7); }
+html[data-theme="teahouse"] .contact .ink-figure .shirt { fill: rgb(255 255 255 / .1); }
+html[data-theme="teahouse"] :is(.copy, .sound-toggle) { background: rgb(255 255 255 / .07); }
+html[data-theme="teahouse"] :is(.copy:hover, .copy.is-done, .sound-toggle[aria-pressed="true"]) { background: var(--ink); color: var(--paper); }
+html[data-theme="teahouse"] .notes::before { background: rgb(248 244 222 / .2); }
+html[data-theme="teahouse"] .is-swipe::before, html[data-theme="teahouse"] .case { box-shadow: 0 30px 60px -40px rgb(0 0 0 / .7); }
+
+html[data-theme="house"] {
+  color-scheme: light;
+  --paper: #cad195; --paper-2: #fff9ee; --glass: #fff9ee; --black: #2a1a17; --dash: #1f1411;
+  --ink: #2a1a17; --ink-soft: #442e26; --muted: #63493e; --line: rgb(42 26 23 / 0.16); --glass-edge: rgb(42 26 23 / 0.1);
+  --accent: #f04c31; --cream: #ffb0a8; --cream-dim: rgb(255 176 168 / 0.3); --stone: #fff1cf; --stone-2: #bec480; --coral-card: #fbeac2; --done: #2b641d;
+  --ink-rgb: 42 26 23; --paper-rgb: 202 209 149; --accent-rgb: 240 76 49; --shade-rgb: 56 44 12; --shade-2-rgb: 56 44 12; --touch-rgb: 42 26 23; --staff-rgb: 42 26 23; --sky-rgb: 255 246 210; --caret: #f04c31;
+  --on-dark-muted: rgb(251 238 233 / 0.62); --on-light: var(--ink); --on-accent: #2a1a17; --soft-on-wall: var(--ink-soft); --chip: rgb(255 255 250 / 0.94); --print: #fff9ee; --pen: #af2b25;
+  --piano: var(--dash); --wall-light: #dadfb4; --wall-coral: #f1d8a2; --wall-dark: #1f1411;
+  --key: linear-gradient(#fffaf0 55%, #f8ebd7); --key-hover: linear-gradient(#ffffff 55%, #ffd0c8); --key-on: linear-gradient(#ffd0c8, #ffa99d); --key-lip: #d9c4a8; --key-on-lip: #e06a5c;
+  --black-key: linear-gradient(#46302a, #180e0c 88%); --black-key-hover: linear-gradient(#3d2923, #46302a 88%); --black-key-on: linear-gradient(#7c2b22, #a93a2e); --black-key-lip: #3d2923;
+  --book-white: #fff9ee; --book-pink: #ffc9c1; --book-yellow: #f6c52e; --book-green: #50672f; --book-brick: #b5392d; --book-brown: #6b4a41; --book-black: #2a1a17; --book-type: #fff6ea; --book-band: rgb(240 76 49 / 0.6);
+  --leaf: #fff9ee; --leaf-edge: #bec480;
+}
+html[data-theme="house"] .contact { --navy: var(--ink); --navy-soft: rgb(42 26 23 / 0.8); --glass-t: rgb(255 255 255 / 0.42); --glass-line: rgb(42 26 23 / .16); }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1b110f; --paper-2: #2b1d18; --glass: #2b1d18; --black: #35231d; --dash: #150d0b;
+  --ink: #fff0ea; --ink-soft: #e2cec6; --muted: #c6b1a9; --line: rgb(255 240 234 / 0.17); --glass-edge: rgb(255 240 234 / 0.14);
+  --accent: #ff7a6c; --cream: #ffb0a8; --cream-dim: rgb(255 176 168 / 0.3); --stone: #4e2c25; --stone-2: #33221d; --coral-card: #4a2822; --done: #5cc48a;
+  --ink-rgb: 255 240 234; --paper-rgb: 27 17 15; --accent-rgb: 255 122 108; --shade-rgb: 0 0 0; --shade-2-rgb: 0 0 0; --touch-rgb: 255 240 234; --staff-rgb: 255 240 234; --sky-rgb: 240 144 128; --caret: #ff7a6c;
+  --on-dark-muted: rgb(251 238 233 / 0.7); --on-light: #22110b; --on-accent: #22110b; --soft-on-wall: var(--ink-soft); --chip: rgb(250 242 232 / 0.94); --print: #f4e8dc; --pen: #ff7a6c;
+  --piano: #2b1d18; --wall-light: #3a2721; --wall-coral: #5a322b; --wall-dark: #241713;
+  --key: linear-gradient(#f6e9e0 55%, #dcc9bd); --key-hover: linear-gradient(#ffffff 55%, #ffc3b9); --key-on: linear-gradient(#ffc3b9, #ff9486); --key-lip: #a98f82; --key-on-lip: #c4574a;
+  --black-key: linear-gradient(#46302a, #120a08 88%); --black-key-hover: linear-gradient(#33211c, #46302a 88%); --black-key-on: linear-gradient(#7c2b22, #a93a2e); --black-key-lip: #33211c;
+  --book-white: #f4e8dc; --book-pink: #e9aea5; --book-yellow: #dcae28; --book-green: #2c6a58; --book-brick: #a5362b; --book-brown: #6b4a41; --book-black: #0f0807; --book-type: #fff6ea; --book-band: rgb(255 122 108 / 0.6);
+  --leaf: #2b1d18; --leaf-edge: #4e2c25;
+}
+html[data-theme="dark"] .contact { --navy: var(--ink); --navy-soft: rgb(255 240 234 / 0.84); --glass-t: rgb(255 255 255 / 0.07); --glass-line: rgb(255 240 234 / .16); }
+html[data-theme="dark"] .case-dark .wall { --label-soft: rgb(var(--wall-dark-rgb) / 0.7); }
+html[data-theme="dark"] .contact .ink-figure .shirt { fill: rgb(255 255 255 / .1); }
+html[data-theme="dark"] :is(.copy, .sound-toggle) { background: rgb(255 255 255 / .07); }
+html[data-theme="dark"] :is(.copy:hover, .copy.is-done, .sound-toggle[aria-pressed="true"]) { background: var(--ink); color: var(--paper); }
+html[data-theme="dark"] .notes::before { background: rgb(255 240 234 / .2); }
+html[data-theme="dark"] .is-swipe::before, html[data-theme="dark"] .case { box-shadow: 0 30px 60px -40px rgb(0 0 0 / .7); }
+
+/* the page is the glass: matcha on top, a swirl of milk, strawberry at the bottom */
+html[data-theme="strawberry"] .contact { --up: min(15vh, 9rem); --down: 3.4rem; border-radius: 0; background: #faa4ad; overflow: visible; }
+html[data-theme="strawberry"] .contact::before { display: none; }
+html[data-theme="strawberry"] .contact::after { content: ""; position: absolute; top: calc(-1 * var(--up)); right: 0; left: 0; z-index: -1; height: calc(var(--up) + var(--down)); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath fill='%23fbf2e5' fill-opacity='0.35' d='M0 70C150 10 300 20 420 70S700 150 860 80 1100 10 1200 60V200H0Z'/%3E%3Cpath fill='%23fbf2e5' fill-opacity='0.6' d='M0 120C120 70 260 90 380 130S620 60 780 110 1040 170 1200 100V200H0Z'/%3E%3Cpath fill='%23fbf2e5' fill-opacity='1' d='M0 165C160 120 300 175 470 160S760 110 900 160 1110 190 1200 150V200H0Z'/%3E%3C/svg%3E") 0 0 / 100% calc(var(--up) + 1px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='%23fbf2e5' d='M0 0H1200V120H0Z'/%3E%3Cpath fill='%23faa4ad' fill-opacity='0.35' d='M0 40C200 80 330 10 520 36S860 90 1000 40 1140 20 1200 50V120H0Z'/%3E%3Cpath fill='%23faa4ad' fill-opacity='0.6' d='M0 76C140 40 320 90 500 70S800 40 960 78 1130 96 1200 70V120H0Z'/%3E%3Cpath fill='%23faa4ad' fill-opacity='1' d='M0 100C200 80 380 112 600 98S980 84 1200 102V120H0Z'/%3E%3C/svg%3E") 0 100% / 100% var(--down) no-repeat; pointer-events: none; }
+@media (max-width: 760px) { html[data-theme="strawberry"] .contact { --up: 3.35rem; --down: 2.5rem; } }
+
+/* the painter signs with a stamp */
+html[data-theme="kyoto"] .contact-doodle .hand::after { content: "SM"; content: "SM" / ""; display: inline-grid; place-items: center; width: 2.1em; height: 2.1em; margin-left: 0.75em; border-radius: 0.28em; background: var(--accent); box-shadow: inset 0 0 0 0.13em var(--accent), inset 0 0 0 0.22em #fffdf2; color: #fffdf2; font: 700 0.62em/1 var(--display); letter-spacing: -0.02em; vertical-align: middle; transform: rotate(4deg); }
+
+/* a picture light over every painting: on the wall, never on the canvas */
+html[data-theme="teahouse"] .wall { background: radial-gradient(78% 74% at 46% 16%, rgb(255 214 130 / 0.3), rgb(255 214 130 / 0.12) 46%, transparent 78%), var(--wall); }
+@media (max-width: 760px) { html[data-theme="teahouse"] .case { background-image: radial-gradient(15rem 13rem at 22% 2.6rem, rgb(255 214 130 / 0.17), rgb(255 214 130 / 0.05) 46%, transparent 74%); } html[data-theme="teahouse"] .wall-solo { background: radial-gradient(12rem 11rem at 24% 20%, rgb(255 214 130 / 0.21), rgb(255 214 130 / 0.07) 46%, transparent 76%), var(--wall); } }
+
+/* a picture light over every painting: on the wall, never on the canvas */
+html[data-theme="dark"] .wall { background: radial-gradient(78% 74% at 46% 16%, rgb(255 196 160 / 0.2), rgb(255 196 160 / 0.08) 46%, transparent 78%), var(--wall); }
+@media (max-width: 760px) { html[data-theme="dark"] .case { background-image: radial-gradient(15rem 13rem at 22% 2.6rem, rgb(255 196 160 / 0.11), rgb(255 196 160 / 0.04) 46%, transparent 74%); } html[data-theme="dark"] .wall-solo { background: radial-gradient(12rem 11rem at 24% 20%, rgb(255 196 160 / 0.14), rgb(255 196 160 / 0.05) 46%, transparent 76%), var(--wall); } }

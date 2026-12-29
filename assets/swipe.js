@@ -543,6 +543,8 @@
   }
   start();
   window.addEventListener("resize", again);
+  // Another colour theme: the edge of the waiting card wears the new colours too.
+  document.addEventListener("site:theme", function () { settle(); measure(); rest(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { again.fonts = true; again(); again.fonts = false; });
   if (!calm && "IntersectionObserver" in window) {
     var eye = new IntersectionObserver(function (e) {
