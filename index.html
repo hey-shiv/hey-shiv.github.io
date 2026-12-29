@@ -67,7 +67,7 @@
       })();
     </script>
     <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="stylesheet" href="assets/home.css?v=27" />
+    <link rel="stylesheet" href="assets/home.css?v=28" />
     <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin />
@@ -692,63 +692,43 @@
 
       <!-- ===================== CONTACT ===================== -->
       <section class="contact" id="contact" aria-labelledby="contact-h">
-        <div class="contact-head">
-          <h2 class="ping" id="contact-h" aria-label="Write to me."><span class="ping-line"><span class="ping-text" data-type="Write to me.">Write to me.</span><span class="caret" aria-hidden="true"></span></span></h2>
-          <div class="contact-doodle" aria-hidden="true"><svg class="ink-figure" viewBox="0 0 140 280">
-        <g class="ink">
-          <path pathLength="1" d="M52 30 C50 18 60 10 72 12 C84 13 92 22 90 36 C89 48 82 56 71 57 C60 57 53 49 52 38" />
-          <path pathLength="1" d="M50 30 C54 20 58 24 60 16 C64 22 68 12 72 18 C76 10 80 20 84 14 C86 22 92 18 92 28 C88 26 86 30 82 26" />
-          <circle pathLength="1" cx="64" cy="37" r="5" /><circle pathLength="1" cx="79" cy="37" r="5" /><path pathLength="1" d="M69 37 H74 M59 36 L53 34" />
-          <path pathLength="1" d="M66 49 C69 51 73 51 76 49" />
-          <path pathLength="1" d="M66 57 L65 66 M77 56 L78 66" />
-          <path pathLength="1" class="shirt" d="M40 72 C48 66 58 64 65 66 L78 66 C86 64 96 67 104 73 L112 96 L100 100 L96 88 L96 140 L46 140 L46 88 L42 100 L30 96 Z" />
-          <path pathLength="1" d="M31 97 L28 142 C28 147 33 148 35 144 L41 100" />
-          <path pathLength="1" class="laptop" d="M84 104 L122 116 L112 156 L74 144 Z" />
-          <path pathLength="1" class="wave" d="M86 124 C90 118 92 132 96 126 C99 120 101 134 105 128 C108 123 110 134 113 130" />
-          <path pathLength="1" d="M101 99 L108 118 C109 122 104 124 102 120" />
-          <path pathLength="1" class="pants" d="M47 140 L96 140 L98 214 L77 214 L72 162 L69 214 L46 214 Z" />
-          <path pathLength="1" class="shoe" d="M44 214 L69 214 L70 226 C62 229 50 229 42 226 C40 221 41 217 44 214 Z" />
-          <path pathLength="1" class="shoe" d="M77 214 L98 214 L102 224 C94 229 82 229 76 226 Z" />
-        </g>
-      </svg><p class="hand">thanks for reading</p></div>
-        </div>
-
-        <!-- The ways to reach me, written as notes on a staff. -->
-        <div class="staff-wrap">
-          <button type="button" class="sound-toggle" aria-pressed="false" data-sound>[ sound: off ]</button>
-          <div class="staff">
-            <svg class="staff-lines" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><path d="M0 0 H100 M0 25 H100 M0 50 H100 M0 75 H100 M0 100 H100" /></svg>
-            <svg class="staff-clef" viewBox="14 2 34 60" aria-hidden="true"><path d="M34 58 C26 60 24 50 32 50 C38 50 36 58 32 58 M32 58 L30 6 C38 8 40 18 30 26 C20 34 16 42 24 48 C32 54 44 48 40 38 C36 30 24 34 28 42" /></svg>
-            <ul class="notes">
-              <li class="note note-mail" style="--x: 6%; --step: 0" data-freq="329.63">
-                <a href="mailto:shivashant.work@gmail.com" class="note-hit" data-cursor="Email"><span class="head" aria-hidden="true"></span><span class="stem" aria-hidden="true"></span><span class="note-label"><small>[ email, fastest reply ]</small><span class="note-big">shivashant.work@gmail.com</span></span></a>
-                <button type="button" class="copy" data-copy="shivashant.work@gmail.com"><span data-copy-label>Copy address</span></button>
-              </li>
-              <li class="note" style="--x: 45%; --step: 1" data-freq="349.23">
-                <a href="https://linkedin.com/in/shivashant" target="_blank" rel="noreferrer" class="note-hit"><span class="head" aria-hidden="true"></span><span class="stem" aria-hidden="true"></span><span class="note-label"><small>[ linkedin ]</small><span class="note-txt">Connect <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></span></a>
-              </li>
-              <li class="note" style="--x: 54%; --step: 2" data-freq="392.00">
-                <a href="https://github.com/hey-shiv" target="_blank" rel="noreferrer" class="note-hit"><span class="head" aria-hidden="true"></span><span class="stem" aria-hidden="true"></span><span class="note-label"><small>[ github ]</small><span class="note-txt">Code <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></span></a>
-              </li>
-              <li class="note" style="--x: 63%; --step: 3" data-freq="440.00">
-                <a href="resume/" class="note-hit"><span class="head" aria-hidden="true"></span><span class="stem" aria-hidden="true"></span><span class="note-label"><small>[ r&eacute;sum&eacute; ]</small><span class="note-txt">One page <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></span></a>
-              </li>
-              <li class="note" style="--x: 72%; --step: 4" data-freq="493.88">
-                <a href="https://x.com/hey_shivv" target="_blank" rel="noreferrer" class="note-hit"><span class="head" aria-hidden="true"></span><span class="stem" aria-hidden="true"></span><span class="note-label"><small>[ x ]</small><span class="note-txt">Posts <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></span></a>
-              </li>
-              <li class="note" style="--x: 81%; --step: 5" data-freq="523.25">
-                <a href="https://medium.com/@shivashant.personal" target="_blank" rel="noreferrer" class="note-hit"><span class="head" aria-hidden="true"></span><span class="stem" aria-hidden="true"></span><span class="note-label"><small>[ medium ]</small><span class="note-txt">Essays <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></span></a>
-              </li>
-              <li class="note" style="--x: 90%; --step: 6" data-freq="587.33">
-                <a href="blogs/all/" class="note-hit"><span class="head" aria-hidden="true"></span><span class="stem" aria-hidden="true"></span><span class="note-label"><small>[ blog ]</small><span class="note-txt">Build notes</span></span></a>
-              </li>
+        <!-- A letter: the sheet lists where to find me, the envelope opens the mail app. -->
+        <div class="letter">
+          <div class="sheet">
+            <h2 id="contact-h">Write to me.</h2>
+            <p class="serif">or find me here:</p>
+            <ul class="sheet-links">
+              <li><a href="https://linkedin.com/in/shivashant" target="_blank" rel="noreferrer"><small>linkedin</small>Connect</a></li>
+              <li><a href="https://github.com/hey-shiv" target="_blank" rel="noreferrer"><small>github</small>Code</a></li>
+              <li><a href="resume/"><small>r&eacute;sum&eacute;</small>One page</a></li>
+              <li><a href="https://x.com/hey_shivv" target="_blank" rel="noreferrer"><small>x</small>Posts</a></li>
+              <li><a href="https://medium.com/@shivashant.personal" target="_blank" rel="noreferrer"><small>medium</small>Essays</a></li>
+              <li><a href="blogs/all/"><small>blog</small>Build notes</a></li>
             </ul>
+          </div>
+          <div class="envelope">
+            <a class="env" href="mailto:shivashant.work@gmail.com" data-cursor="Write">
+              <span class="visually-hidden">Write an email </span>
+              <span class="stamps" aria-hidden="true">
+                <img class="stamp" src="assets/stamps/purandaradasa-1964.webp" width="310" height="410" alt="" loading="lazy" decoding="async">
+                <img class="stamp" src="assets/stamps/tyagaraja-1961.webp" width="330" height="380" alt="" loading="lazy" decoding="async">
+                <svg class="postmark" viewBox="0 0 160 100">
+                  <path id="postmark-arc" d="M80 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1 -66 0" fill="none" />
+                  <g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="80" cy="50" r="41" /><circle cx="80" cy="50" r="28.5" /><path d="M118 34c8-5 14 5 22 0s14 5 22 0M121 44c8-5 14 5 22 0s14 5 20 0M121 55c8-5 14 5 22 0s14 5 20 0M118 66c8-5 14 5 22 0s14 5 22 0" /></g>
+                  <text><textPath href="#postmark-arc" startOffset="25%" text-anchor="middle">BENGALURU</textPath></text>
+                  <text class="postmark-time" x="80" y="48" text-anchor="middle" data-clock>AIR MAIL</text>
+                  <text class="postmark-day" x="80" y="59" text-anchor="middle" data-today>INDIA</text>
+                </svg>
+              </span>
+              <span class="addr"><span class="serif">to:</span><b>Shivashant Manohar</b><b>shivashant.work@gmail.com</b><span class="serif">Bengaluru, India</span></span>
+            </a>
+            <button type="button" class="copy" data-copy="shivashant.work@gmail.com" aria-label="Copy the address"><span data-copy-label>copy</span></button>
           </div>
         </div>
 
         <footer class="site-footer">
-          <p class="clock"><span class="status-dot" aria-hidden="true"></span>Bengaluru, <time data-clock>IST</time></p>
-          <p class="credit-line">[ paintings: public domain, via wikimedia commons ]</p>
+          <p>Bengaluru, <time data-clock>India</time></p>
+          <p class="credit-line"><span>[ paintings: public domain, via wikimedia commons ]</span> <span>[ stamps: <a href="https://commons.wikimedia.org/wiki/File:Stamp_of_India_-_1964_-_Colnect_371656_-_1_-_400th_Death_Anniversary_of_Purandaradasa.jpeg" target="_blank" rel="noreferrer">purandaradasa 1964</a>, <a href="https://commons.wikimedia.org/wiki/File:Tyagaraja_1961_stamp_of_India.jpg" target="_blank" rel="noreferrer">tyagaraja 1961</a> ]</span></p>
           <a class="to-top" href="#main">Back to top &uarr;</a>
         </footer>
       </section>
@@ -760,6 +740,6 @@
     <script src="assets/site.js?v=8" defer></script>
     <script src="assets/keys.js?v=2" defer></script>
     <script src="assets/swipe.js?v=7" defer></script>
-    <script src="assets/home.js?v=17" defer></script>
+    <script src="assets/home.js?v=18" defer></script>
   </body>
 </html>
