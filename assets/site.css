@@ -3326,12 +3326,6 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
 .score-chart b { color: var(--heading); font-family: var(--font-mono); font-size: 0.86rem; font-weight: 500; letter-spacing: -0.02em; text-align: right; white-space: nowrap; }
 .score-ends { display: flex; justify-content: space-between; margin: calc(-1 * var(--s5)) calc(7.4rem + var(--s5)) var(--s7) calc(11rem + var(--s5)); color: var(--text-muted); font-family: var(--font-mono); font-size: 0.75rem; }
 
-.glyph-table { width: 100%; max-width: 37rem; margin: var(--s7) 0; border-collapse: collapse; }
-.glyph-table th { padding: 0 var(--s5) var(--s3) 0; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; text-align: left; }
-.glyph-table td { padding: var(--s4) var(--s5) var(--s4) 0; border-top: 1px solid var(--border); vertical-align: middle; }
-.glyph-table [lang="kn"] { color: var(--heading); font-size: 1.7rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
-.glyph-table .is-same { color: var(--signal); }
-
 .squeeze { margin: var(--s7) 0; padding: var(--s6); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
 .squeeze svg { display: block; width: 100%; height: auto; overflow: visible; }
 .squeeze .key { stroke: var(--border-strong); stroke-width: 1.5; }
@@ -3364,8 +3358,5 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
   .score-chart .move { margin: 6px 7px; }
   .score-ends { margin: calc(-1 * var(--s5)) 0 var(--s7); font-size: 0.8rem; }
   .squeeze { padding: var(--s5); }
-  .squeeze-marks, .more-sound a span, .glyph-table th { font-size: 0.8rem; }
-  .glyph-table { font-size: 0.92rem; line-height: 1.35; }
-  .glyph-table [lang="kn"] { font-size: 1.2rem; }
-  .glyph-table :is(th, td) { padding-right: var(--s4); }
+  .squeeze-marks, .more-sound a span { font-size: 0.8rem; }
 }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="What Shivashant Manohar is working on now: a voice that lands one word on the right moment, whether music models keep the scale they hear, Kannada speech recognition, and a podcast transcription pipeline that runs on a laptop."
+      content="What Shivashant Manohar is working on now: a voice that lands one word on the right moment, whether music models keep the scale they hear, and a podcast transcription pipeline that runs on a laptop."
     />
     <title>Now — Shivashant Manohar</title>
     <script>
@@ -81,21 +81,13 @@
             <li>
               <span class="st-num">04</span>
               <div>
-                <h3><a href="projects/kannada-speech-recognition/">Kannada speech recognition</a></h3>
-                <p>Whisper-small, fine-tuned on 3.64 hours of Kannada: 11.3% of the characters wrong, 47.9% of the words, on 200 clips it had never heard. Still missing is a fair &ldquo;before&rdquo; to compare it with.</p>
-                <span class="status-state" data-state="done">First run done</span>
-              </div>
-            </li>
-            <li>
-              <span class="st-num">05</span>
-              <div>
                 <h3><a href="projects/podcast-speech-pipeline/">Podcasts, written down on my laptop</a></h3>
                 <p>A 68-minute episode at 6.3 times real time, with a time on every word and a name tag on every voice. 41 segments are marked for a second look.</p>
                 <span class="status-state" data-state="done">Works</span>
               </div>
             </li>
             <li>
-              <span class="st-num">06</span>
+              <span class="st-num">05</span>
               <div>
                 <h3><a href="https://github.com/hey-shiv/AgentAlign-Lab">AgentAlign, corrected</a></h3>
                 <p>On 25 December I took back my first numbers. Three test tasks passed even when the agent did nothing. Without them, the pass rate goes from 0.6% to 4.5%, a small and borderline gain. The models haven&rsquo;t been retrained on the fixed tasks.</p>
@@ -103,7 +95,7 @@
               </div>
             </li>
             <li>
-              <span class="st-num">07</span>
+              <span class="st-num">06</span>
               <div>
                 <h3><a href="projects/cover-song-retrieval/">Cover song identification on Da-TACOS</a></h3>
                 <p>Four runs on the full benchmark. The first lost to classical alignment by 4.5&times;, and the error analysis closed that to 1.11&times;. Published systems still score higher.</p>
@@ -117,7 +109,6 @@
           <p class="section-label" role="heading" aria-level="2" id="bottlenecks">Where it is stuck</p>
           <ul class="now-list">
             <li>Quarter tones: training on 300 clips made the tuning drift. The model didn&rsquo;t learn the steps between the notes.</li>
-            <li>Kannada: with greedy decoding the untuned model repeats one syllable until it runs out of room, so there is no fair starting point yet.</li>
             <li>Podcasts: no error rate yet. That takes a transcript checked by hand.</li>
             <li>Cover songs: only 13.6% of true covers reach the top 30, and that caps the whole system.</li>
             <li>Cover songs: aligning whole songs punishes covers that drop or reorder sections.</li>
@@ -130,16 +121,11 @@
           <ul class="pipeline-grid">
             <li>
               <span>01</span>
-              <strong>A fair Kannada baseline</strong>
-              <small>The untuned model with a repetition penalty or beam search, scored by the same rules.</small>
-            </li>
-            <li>
-              <span>02</span>
               <strong>Quarter tones that count</strong>
               <small>Judged by the steps between the notes, not by the tuning.</small>
             </li>
             <li>
-              <span>03</span>
+              <span>02</span>
               <strong>A stronger cover song baseline</strong>
               <small>MOVE or Re-MOVE on the CREMA-PCP features Da-TACOS ships, through the same error analysis.</small>
             </li>
@@ -163,9 +149,8 @@
         <section aria-labelledby="reading">
           <p class="section-label" role="heading" aria-level="2" id="reading">Papers behind this work</p>
           <ul class="now-list">
-            <li>Radford et al. 2022, Whisper: the speech model I fine-tune and build on.</li>
+            <li>Radford et al. 2022, Whisper: the speech model my podcast pipeline runs on.</li>
             <li>Hu et al. 2021, LoRA: how to train a small part of a big model.</li>
-            <li>Conneau et al. 2022, FLEURS: where the Kannada clips come from.</li>
             <li>Copet et al. 2023, MusicGen: the music model I&rsquo;m testing.</li>
             <li>D&eacute;fossez et al. 2022, EnCodec: the audio codec inside it.</li>
             <li>de Cheveign&eacute; &amp; Kawahara 2002, YIN: how I find the pitch of a note.</li>
@@ -187,11 +172,6 @@
               <span>Twelve by Default</span>
               <strong>Main experiment</strong>
               <small>Next: in January. The paper is aimed at ISMIR 2027.</small>
-            </li>
-            <li>
-              <span>Kannada Speech Recognition</span>
-              <strong>First fine-tune</strong>
-              <small>Done: 200 held-out clips, scored by rules that keep the vowels.</small>
             </li>
           </ul>
         </section>
