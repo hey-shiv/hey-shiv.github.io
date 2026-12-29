@@ -103,6 +103,59 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ------------------------------------------------------- the evening --- */
+/* Dark mode is the same room in the evening. The walls go dark, and the things
+   in it stay what they are: paintings, frames, books, paper labels, the keys.
+   Everything is warm brown, nothing is black, and nothing glows. */
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #1f1411;
+    --paper-2: #49372e;
+    --glass: #49372e;
+    --glass-edge: rgb(255 240 234 / 0.1);
+    --dash: #170e0c;
+    --ink: #fff0ea;
+    --ink-soft: #e4d1c8;
+    --muted: #cfbcb3;
+    --line: rgb(255 240 234 / 0.16);
+    --stone: #6d3229;
+    --stone-2: #47322a;
+    --coral-card: #6d3229;
+
+    /* By day the keyboard and the dark cards are black against cream. By lamplight
+       you see that they are wood. */
+    --black: #50321f;
+    --piano: linear-gradient(#5b3a27, #462a1c);
+    --on-dark-muted: rgb(255 240 234 / 0.66);
+    --done: #57c47f;
+
+    --ink-rgb: 255 240 234;
+    --paper-rgb: 31 20 17;
+    --shade-rgb: 10 5 4;
+    --shade-2-rgb: 10 5 4;
+    --touch-rgb: 255 240 234;
+    --staff-rgb: 255 240 234;
+
+    --on-light: #2a1a17;
+    --on-accent: #2a1a17;
+    --soft-on-wall: #ecd9d0;
+    --print: #f6ece4;
+
+    /* the walls the paintings hang on */
+    --wall-light: #5a4639;
+    --wall-coral: #83402f;
+    --wall-dark: #3b2316;
+
+    /* books are things: their covers stay, and an open page is paper */
+    --book-white: #f6ece4;
+    --book-black: #3b2923;
+    --book-type: #fff5ef;
+    --leaf: #f6ece4;
+    --leaf-edge: #dccabe;
+  }
+}                                                       /* on paper it is always day */
+
 /* --------------------------------------------------------- music layer --- */
 /* Ink notes and instruments placed in the empty margins of the page, after
    the floating notes and coins on Money in Check. home.js places and moves them. */
@@ -425,6 +478,9 @@ button { font: inherit; color: inherit; }
 .nav-social a { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; opacity: 0.8; transition: opacity 0.2s, background-color 0.2s; }
 .nav-social a:hover { opacity: 1; background: rgb(var(--touch-rgb) / 0.07); }
 .nav-social svg { width: 1.1rem; height: 1.1rem; }
+.theme-toggle { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; opacity: 0.8; cursor: pointer; transition: opacity 0.2s, background-color 0.2s; }
+.theme-toggle:hover { opacity: 1; background: rgb(var(--touch-rgb) / 0.07); }
+.theme-toggle svg { width: 1.3rem; height: 1.3rem; }
 .btn-resume { padding: 0.55rem 1.2rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; transition: transform 0.25s var(--ease); }
 .btn-resume:hover { transform: translateY(-1px); }
 
@@ -1191,7 +1247,7 @@ html:not(.js) .piano-sound { display: none; }
   .site-nav { display: none; }
   .site-header { gap: 0.5rem; padding: 0 0.75rem; justify-content: space-between; }
   .header-inner { gap: 0.2rem; }
-  .nav-social a { width: 1.9rem; height: 1.9rem; }
+  .nav-social a, .theme-toggle { width: 1.9rem; height: 1.9rem; }
   .nav-social svg { width: 0.95rem; height: 0.95rem; }
   .brand { font-size: 1.1rem; }
   /* Phones: the two résumés stack, professional above, creative below. */
@@ -1274,7 +1330,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .site-header { --air: clamp(0px, (100vw - 1350px) * 0.086, 12px); gap: calc(1.25rem + var(--air)); font-size: calc(0.95rem + var(--air) * 0.067); }
   .site-nav { gap: calc(1.1rem + var(--air) * 0.93); }
   .status { font-size: calc(0.8rem + var(--air) * 0.053); }
-  .nav-social a { width: calc(2.2rem + var(--air) * 0.4); height: calc(2.2rem + var(--air) * 0.4); }
+  .nav-social a, .theme-toggle { width: calc(2.2rem + var(--air) * 0.4); height: calc(2.2rem + var(--air) * 0.4); }
   .resume-pair a { padding-inline: calc(0.8rem + var(--air) * 0.27); }
 }
 @media screen and (min-width: 1275px) and (max-width: 1349.98px) {
@@ -1317,7 +1373,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
     inset: auto;
     top: calc(-1 * var(--strip-h));
     display: grid;
-    grid-template: "links social" var(--strip-h) "brand resumes" var(--nav-h) / auto minmax(0, 1fr);
+    grid-template: "links social toggle" var(--strip-h) "brand resumes resumes" var(--nav-h) / auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 0 1rem;
     height: auto;
@@ -1326,8 +1382,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .header-inner { display: contents; }
   .site-nav { grid-area: links; display: flex; margin: 0; }
   .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.95rem; opacity: 0.85; }
-  .nav-social { grid-area: social; justify-self: end; margin-right: -0.8rem; }
-  .nav-social a { width: 2.75rem; height: 2.75rem; }
+  .nav-social { grid-area: social; justify-self: end; }
+  .theme-toggle { grid-area: toggle; margin: 0 -0.8rem 0 -1rem; }
+  .nav-social a, .theme-toggle { width: 2.75rem; height: 2.75rem; }
   .nav-social svg { width: 1.1rem; height: 1.1rem; }
   .brand { grid-area: brand; line-height: 2.75rem; }
 
@@ -1365,6 +1422,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   /* Header on a phone: only Writings stays in the strip, since every other
      link points further down this same page. */
   .site-header { gap: 0 0.5rem; }
+  .theme-toggle { margin-left: -0.5rem; }
   .site-nav a { display: none; }
   .site-nav .nav-writings { display: inline-flex; }
   .brand { font-size: 1.15rem; }
@@ -1583,9 +1641,29 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* The smallest phones: a tighter header, and room for the log axis. */
 @media screen and (max-width: 345px) {
   .site-header { padding: 0 0.75rem; }
-  .nav-social { margin-right: -0.7rem; }
+  .nav-social a, .theme-toggle { width: 2.4rem; }
+  .theme-toggle { margin-right: -0.7rem; }
   .brand { font-size: 1.05rem; }
   .resume-pair a, .resume-pair a:hover { padding: 0 0.6rem; font-size: 0.78rem; }
   #coil .dash { --val: 2.5rem; --col: 0.45rem; }
   .log-axis span:last-child { transform: translateX(-38%); }
+}
+
+
+/* ------------------------------------- the evening, thing by thing --- */
+@media screen {
+  [data-theme="dark"] .leaf { color: var(--on-light); }
+  [data-theme="dark"] .leaf small { color: #6b5853; }
+  [data-theme="dark"] .pile { border-bottom-color: #8b6a5c; }
+  [data-theme="dark"] .case-dark .wall { --label-soft: rgb(var(--wall-dark-rgb) / 0.68); }
+  /* The drawn figure keeps a light shirt and dark trousers: only the pen is cream. */
+  [data-theme="dark"] :is(.ink-figure, .loader-figure) .shirt { fill: #7d6157; }
+  [data-theme="dark"] :is(.ink-figure, .loader-figure) :is(.pants, .shoe) { fill: #110a08; }
+  [data-theme="dark"] .contact { --navy: var(--ink); --navy-soft: rgb(255 240 234 / 0.74); --glass-t: rgb(255 240 234 / 0.07); --glass-line: rgb(255 240 234 / 0.14); }
+  [data-theme="dark"] .contact::before { display: none; }
+  [data-theme="dark"] .contact .ink-figure .shirt { fill: #7d6157; }
+  [data-theme="dark"] .contact .ink-figure :is(.pants, .shoe) { fill: #110a08; }
+  [data-theme="dark"] :is(.sound-toggle, .copy) { background: rgb(255 240 234 / 0.07); }
+  [data-theme="dark"] :is(.sound-toggle[aria-pressed="true"], .copy:hover, .copy.is-done) { background: var(--ink); color: var(--paper); }
+  [data-theme="dark"] .notes::before { background: rgb(255 240 234 / 0.2); }
 }

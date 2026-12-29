@@ -33,9 +33,11 @@
   toggle.className = "theme-toggle";
   toggle.setAttribute("data-theme-toggle", "");
 
+  var bar = document.querySelector('meta[name="theme-color"]');
   function applyTheme(theme) {
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
+    if (bar) bar.content = theme === "dark" ? "#1f1411" : "#fff5ef";
     toggle.innerHTML = theme === "light"
       ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
       : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>';
@@ -45,16 +47,32 @@
     toggle.setAttribute("title", label);
   }
 
-  (document.querySelector(".header-inner") || document.querySelector(".site-header") || document.body).appendChild(toggle);
+  // On the front page it stands right after the social links, as everywhere else.
+  var links = document.querySelector(".header-inner > .nav-social");
+  if (links) links.after(toggle);
+  else (document.querySelector(".header-inner") || document.querySelector(".site-header") || document.body).appendChild(toggle);
   applyTheme(root.dataset.theme || getTheme());
 
+  // The lights go down gently, or at once for whoever wants less motion.
+  function change(theme) {
+    if (theme === root.dataset.theme) return;
+    var now = function () {
+      applyTheme(theme);
+      document.dispatchEvent(new CustomEvent("site:theme", { detail: theme }));
+    };
+    if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(now);
+    else now();
+  }
   toggle.addEventListener("click", function () {
     var next = root.dataset.theme === "light" ? "dark" : "light";
     try {
       localStorage.setItem(storageKey, next);
     } catch (error) {}
-    applyTheme(next);
+    change(next);
   });
+  // Back to a page that was left open, or in another tab: the choice is the same.
+  window.addEventListener("pageshow", function (e) { if (e.persisted) change(getTheme()); });
+  window.addEventListener("storage", function (e) { if (e.key === storageKey) change(getTheme()); });
 })();
 
 /* ------------------------------------------------------------ next page --- */

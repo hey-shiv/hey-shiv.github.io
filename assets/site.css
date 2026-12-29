@@ -41,23 +41,23 @@
   --border: #3a2a25;
   --border-strong: #4f3a33;
 
-  /* The one accent: coral on dark, deep coral on cream (contrast-safe). Decorative/state only — never
+  /* The one accent: the site's coral on dark, deep coral on cream (contrast-safe). Decorative/state only — never
      run as body-text color, so contrast stays honest in both modes. */
-  --signal: #ff8f84;
-  --signal-dim: #d9736a;
+  --signal: #ff6f61;
+  --signal-dim: #d95f52;
   --signal-wash: rgba(255, 111, 97, 0.12);
   --on-signal: #1f1411;
 
   /* Readable accent for links/interactive text: bright enough on dark. */
-  --accent: #ff8f84;
-  --accent-hover: #ffb0a8;
-  --accent-soft: #e37c71;
+  --accent: #ff6f61;
+  --accent-hover: #ff9a8f;
+  --accent-soft: #e0685b;
   --accent-wash: var(--signal-wash);
   --on-accent: #1f1411;
 
   /* Semantic status, deliberately separate from the accent. */
   --done: #57c47f;
-  --progress: #ff8f84;
+  --progress: #ff6f61;
   --negative: #b29d96;
 
   --code-bg: #180f0d;
@@ -753,8 +753,9 @@ main section:first-of-type { padding-top: 0; border-top: 0; }
 .project-links a:hover, .project-links a:focus-visible { border-color: var(--text); color: var(--text); }
 
 .project-figure { margin: var(--s6) 0 0; padding: var(--s5); border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-sunk); }
-.project-figure img { width: 100%; height: auto; mix-blend-mode: normal; filter: invert(1) hue-rotate(180deg); opacity: 0.86; }
-html[data-theme="light"] .project-figure img { mix-blend-mode: multiply; filter: none; opacity: 1; }
+/* In the dark a picture hangs on its own sheet of paper, in its true colours. */
+.project-figure img { width: 100%; height: auto; padding: 0.7rem; border-radius: var(--radius); background: #fff5ef; }
+html[data-theme="light"] .project-figure img { padding: 0; border-radius: 0; background: none; mix-blend-mode: multiply; }
 .project-figure figcaption { margin-top: var(--s4); color: var(--text-muted); font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1.5; }
 
 /* --------------------------------------------------------------------------
