@@ -396,8 +396,10 @@
     if (to < 0) { wake(); return; }
     var a = trail[0], b = trail[trail.length - 1];
     var speed = a && b.t > a.t && e.timeStamp - b.t < 90 ? -side * (b.x - a.x) / (b.t - a.t) * 1000 : 0;
-    release(speed > step * 0.75 || (d > step * 0.3 && speed > step * -0.4), speed);
-    if (caught >= 0 && speed > step * 0.75) show(caught + side);          // one more flick before the last had landed
+    // A flick, or a pull of a third of a phone. On a wide screen that is enough too.
+    var flick = Math.min(step * 0.75, 340), far = Math.min(step * 0.3, 130);
+    release(speed > flick || (d > far && speed > Math.max(step * -0.4, -240)), speed);
+    if (caught >= 0 && speed > flick) show(caught + side);          // one more flick before the last had landed
   }
   stack.addEventListener("dragstart", function (e) { if (e.target.closest(".wall")) e.preventDefault(); });
 
