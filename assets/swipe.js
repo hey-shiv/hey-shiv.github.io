@@ -1,7 +1,7 @@
 /* ==========================================================================
    swipe.js — on phones the project cards are one deck.
    --------------------------------------------------------------------------
-   One card at a time, moved sideways with a thumb, the arrows or the dots.
+   One card at a time, moved sideways with a thumb or with the keys (keys.js).
    The next card pours in over the one you hold, like a liquid with a coral
    rim. Its edge bulges out to the thumb and stays with it, up and down too.
    Let go and it lands in a quarter of a second; pull it back and it flows out.
@@ -43,24 +43,13 @@
   var W = 0, H = 0, step = 0, edge = 0;
   var running = false, last = 0;
 
-  /* ---- the bar under the deck ---------------------------------------------- */
   var NS = "http://www.w3.org/2000/svg";
   function icon(d) {
     var s = document.createElementNS(NS, "svg"), t = document.createElementNS(NS, "path");
-    s.setAttribute("viewBox", "0 0 24 24");
     s.setAttribute("aria-hidden", "true");
     t.setAttribute("d", d);
     s.appendChild(t);
     return s;
-  }
-  function button(cls, label, inside, run) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = cls;
-    b.setAttribute("aria-label", label);
-    b.appendChild(inside);
-    b.addEventListener("click", run);
-    return b;
   }
   function box(cls) {
     var b = document.createElement("div");
@@ -68,17 +57,6 @@
     return b;
   }
   var names = cards.map(function (c) { return c.querySelector(".case-title").textContent.trim(); });
-  var bar = box("swipe-bar");
-  bar.setAttribute("role", "group");
-  bar.setAttribute("aria-label", "Choose a project");
-  var prev = button("swipe-go", "Previous project", icon("M19.5 12h-15M11 5.5 4.5 12l6.5 6.5"), function () { turn(-1); });
-  var next = button("swipe-go", "Next project", icon("M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"), function () { turn(1); });
-  var dots = names.map(function (n, i) {
-    return button("swipe-dot", n + ", " + (i + 1) + " of " + names.length, document.createElement("i"), function () { show(i); });
-  });
-  bar.appendChild(prev);
-  dots.forEach(function (b) { bar.appendChild(b); });
-  bar.appendChild(next);
   var says = document.createElement("p");
   says.className = "sr-only";
   says.setAttribute("aria-live", "polite");
@@ -89,7 +67,6 @@
   var view = box("swipe-view"), tab = box("swipe-tab"), looks = [];
   var rims = cards.map(function () {
     var r = icon("");
-    r.removeAttribute("viewBox");
     r.setAttribute("class", "swipe-rim");
     return r;
   });
@@ -154,13 +131,9 @@
     if (look) { tab.style.backgroundColor = look[0]; tab.style.borderColor = look[1]; }
     mark(at);
   }
-  function mark(i) {
-    dots.forEach(function (b, k) { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-    prev.setAttribute("aria-disabled", i === 0 ? "true" : "false");
-    next.setAttribute("aria-disabled", i === cards.length - 1 ? "true" : "false");
-  }
+  function mark(i) { stack.dispatchEvent(new CustomEvent("turn", { detail: i })); }      // the key goes down
   var said = 0;
-  function say(i) { said = i; says.textContent = names[i] + ", project " + (i + 1) + " of " + cards.length; }
+  function say(i) { said = i; says.textContent = names[i]; }
   // A card that is put away shows its short text again next time.
   function close(card) {
     var b = card.querySelector(".is-open > [data-more]");
@@ -291,6 +264,7 @@
       mark(at);
     } else {                           // one at a time: first this card, only faster
       hint = 0;
+      if (goal <= 0) goal = -20;       // the hint only leans towards 0 and would never arrive
       later = i;
       mark(i);
     }
@@ -435,14 +409,15 @@
     cards[at].style.transform = move(-side * 26 * p1);
   }
 
-  /* ---- links to a card: the list above, the fan in the hero, the address --- */
+  /* ---- the keys above, and links to a card: the fan in the hero, the address --- */
+  stack.addEventListener("play", function (e) { if (on) show(e.detail); });
   function find(hash) {
     for (var i = 0; i < cards.length; i++) if (hash === "#" + cards[i].id) return i;
     return -1;
   }
   function goTo(smooth) {
-    // Its place in the layout: on the screen it may still be rising into view.
-    for (var y = -74, el = stack; el; el = el.offsetParent) y += el.offsetTop;
+    // Its place in the layout: whatever is still moving on the screen does not count.
+    for (var y = -(stack.room ? stack.room(cards[heading()]) : 74), el = stack; el; el = el.offsetParent) y += el.offsetTop;
     window.scrollTo({ top: y, left: 0, behavior: smooth && !calm ? "smooth" : "instant" });
   }
   function jump(i) {
@@ -455,7 +430,7 @@
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'), i = a ? find(a.getAttribute("href")) : -1;
-    if (!on || i < 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!on || i < 0 || (stack.room && a.closest(".keys")) || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     e.stopPropagation();
     var r = stack.getBoundingClientRect();
@@ -470,13 +445,13 @@
   /* ---- on and off ---------------------------------------------------------- */
   function start() {
     on = true;
+    cards.forEach(function (c, i) { if (c.classList.contains("is-on")) at = i; });      // the card that was open on the wide page
     stack.classList.add("is-swipe");
     stack.classList.toggle("is-calm", calm);
     cards.forEach(function (c, i) { panes[i].insertBefore(c, rims[i]); });
     stack.appendChild(view);
     stack.appendChild(tab);
-    stack.parentNode.insertBefore(bar, stack.nextSibling);
-    stack.parentNode.insertBefore(says, bar.nextSibling);
+    stack.parentNode.insertBefore(says, stack.nextSibling);
     measure();
     rest();
   }
@@ -496,7 +471,7 @@
       stack.appendChild(c);
     });
     stack.classList.remove("is-swipe", "is-calm", "is-moving");
-    [view, tab, bar, says].forEach(function (n) { n.remove(); });
+    [view, tab, says].forEach(function (n) { n.remove(); });
   }
   function again() {
     if (!on || (W === stack.offsetWidth && !again.fonts)) return;

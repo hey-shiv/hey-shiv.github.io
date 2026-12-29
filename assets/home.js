@@ -86,8 +86,8 @@
     }
 
     // Everything the notes must stay clear of, in page coordinates.
-    var avoidSel = ".site-header, .hero-copy, .deck, .hero-doodle, .manifesto, .stack, .pile, .contact, " +
-      "main h1, main h2, main h3, main p, main li, main a, main button, main figure, main dl, .case, .wall, .index, .cells";
+    var avoidSel = ".site-header, .hero-copy, .deck, .hero-doodle, .manifesto, .piano, .stack, .pile, .contact, " +
+      "main h1, main h2, main h3, main p, main li, main a, main button, main figure, main dl, .case, .wall";
     var textRects = [];   // page-coordinate boxes of everything readable, for the per-frame check
     function placeAll() {
       var W = document.documentElement.clientWidth;
@@ -223,33 +223,9 @@
     document.addEventListener("pointerenter", function () { cursor.classList.remove("is-hidden"); });
     document.addEventListener("pointerover", function (e) {
       var t = e.target.closest("a, button");
-      if (!t || t.closest(".pile")) { cursor.classList.remove("is-big"); return; }
+      if (!t || t.closest(".pile, .piano")) { cursor.classList.remove("is-big"); return; }
       label.textContent = t.getAttribute("data-cursor") || (t.target === "_blank" ? "Open" : "Go");
       cursor.classList.add("is-big");
-    });
-  }
-
-  /* ---- work index: a painting follows the cursor over each row ------------ */
-  var peek = document.querySelector(".peek");
-  if (peek && fine && !reduced) {
-    var peekImg = peek.querySelector("img");
-    var px = 0, py = 0, peekOn = false;
-    var hold = function () { peek.style.transform = "translate3d(" + px + "px," + py + "px,0) rotate(" + ((mouse.x - px) * 0.04).toFixed(2) + "deg)"; };
-    var rows = document.querySelectorAll("[data-peek]"), fetched = false;
-    rows.forEach(function (a) {
-      a.addEventListener("pointerenter", function (e) {
-        mouse.x = e.clientX; mouse.y = e.clientY;
-        if (Math.abs(mouse.x + 28 - px) > 300) { px = mouse.x + 28; py = mouse.y - 90; }
-        hold();
-        peekImg.src = a.getAttribute("data-peek"); peek.classList.add("is-on"); peekOn = true;
-        if (!fetched) { fetched = true; rows.forEach(function (r) { new Image().src = r.getAttribute("data-peek"); }); }
-      });
-      a.addEventListener("pointerleave", function () { peek.classList.remove("is-on"); peekOn = false; });
-    });
-    loop(function () {
-      px += (mouse.x + 28 - px) * 0.14; py += (mouse.y - 90 - py) * 0.14;
-      if (peekOn) hold();
-      return Math.abs(mouse.x + 28 - px) + Math.abs(mouse.y - 90 - py) > 0.1;
     });
   }
 
@@ -362,10 +338,11 @@
     pio.observe(ping);
   }
 
-  /* ---- contact staff: optional sound -------------------------------------- */
-  // Off by default. When switched on, hovering or focusing a note plays its
-  // pitch as a soft, short sine tone.
-  var soundBtn = document.querySelector("[data-sound]");
+  /* ---- optional sound: the keyboard and the contact staff ------------------ */
+  // Off by default, one switch in each place, and both always agree. When it is
+  // on, the keys play (keys.js), and hovering or focusing a note on the staff
+  // plays its pitch as a soft, short sine tone.
+  var switches = document.querySelectorAll("[data-sound]");
   var audio = null, soundOn = false;
   function playNote(li) {
     if (!soundOn) return;
@@ -388,14 +365,18 @@
     li.classList.add("is-playing");
     setTimeout(function () { li.classList.remove("is-playing"); }, 450);
   }
-  if (soundBtn) {
-    soundBtn.addEventListener("click", function () {
+  switches.forEach(function (btn) {
+    btn.addEventListener("click", function () {
       soundOn = !soundOn;
-      soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
-      soundBtn.textContent = soundOn ? "[ sound: on ]" : "[ sound: off ]";
+      root.setAttribute("data-sound-on", soundOn ? "true" : "false");
+      switches.forEach(function (b) {
+        b.setAttribute("aria-pressed", soundOn ? "true" : "false");
+        b.textContent = soundOn ? "[ sound: on ]" : "[ sound: off ]";
+      });
       if (soundOn && audio && audio.state === "suspended") audio.resume();
+      document.dispatchEvent(new CustomEvent("site:sound", { detail: { on: soundOn, from: btn } }));
     });
-  }
+  });
   document.querySelectorAll(".notes .note").forEach(function (li) {
     var hit = li.querySelector(".note-hit");
     hit.addEventListener("pointerenter", function () { playNote(li); });
@@ -437,6 +418,7 @@
         window.scrollTo({ top: 0, behavior: "instant" });
         // Its place in the layout: on the screen it may still be rising into view.
         place = -edge;
+        if (goal.matches(".stack .case")) place = -goal.closest(".stack").room(goal);
         for (var el = goal; el; el = el.offsetParent) place += el.offsetTop;
       }
       window.scrollTo({ top: place, behavior: "instant" });
@@ -461,13 +443,15 @@
   if (window.Lenis && fine) {
     var lenis = new window.Lenis({ lerp: 0.12, smoothWheel: true });
     lenis.on("scroll", ST.update);
+    var stage = document.querySelector(".stack");
+    if (stage) stage.go = function (y, smooth) { lenis.scrollTo(y, smooth ? { duration: 1.1 } : { immediate: true, force: true }); };
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
       a.addEventListener("click", function (ev) {
         var id = a.getAttribute("href");
         var target = id.length > 1 && document.querySelector(id);
-        if (!target) return;
+        if (!target || a.closest(".keys")) return;
         ev.preventDefault();
         lenis.scrollTo(target, { offset: -70, duration: 1.1 });
       });
@@ -617,34 +601,13 @@
     return function () { ST.removeEventListener("refresh", fit); manifesto.classList.remove("is-live"); cut.innerHTML = asWritten; };
   });
 
-  /* ---- index rows, cells and headings slide in ---------------------------- */
-  gsap.utils.toArray(".index li, .cells .cell").forEach(function (el) {
-    gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%" } });
-  });
+  /* ---- headings slide in -------------------------------------------------- */
   gsap.utils.toArray(".work-head h2, .skills-head h2, .about h2").forEach(function (h) {
     gsap.from(h, { y: 60, opacity: 0, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 85%" } });
   });
 
-  // While the scroll scales a card, the card gets a layer of its own, so the
-  // browser moves a finished picture instead of drawing it anew at every step.
-  function lift(el, what) { return function (self) { el.style.willChange = self.isActive ? what : "auto"; }; }
-
-  /* ---- stacked cases: each card recedes as the next one arrives ----------- */
-  var mm = gsap.matchMedia();
-  mm.add("(min-width: 1240px) and (min-height: 860px)", function () {
-    var cases = gsap.utils.toArray(".case");
-    cases.forEach(function (c, i) {
-      var next = cases[i + 1];
-      if (!next) return;
-      // Explicit start values: tweening a filter from "none" starts at 0.
-      gsap.fromTo(c, { scale: 1, filter: "brightness(1)" }, {
-        scale: 0.93, filter: "brightness(0.82)", ease: "none",
-        scrollTrigger: { trigger: next, start: "top bottom", end: "top 20%", scrub: true, onToggle: lift(c, "transform, filter") }
-      });
-    });
-  });
-
   /* ---- touch and narrow screens: the deck fans out as you scroll ---------- */
+  var mm = gsap.matchMedia();
   mm.add("(max-width: 1100px), (hover: none)", function () {
     var deck = document.querySelector(".deck");
     if (deck) {
@@ -661,30 +624,6 @@
         }
       });
     }
-  });
-
-  /* ---- below the desktop stack: cases rise into place, paintings drift ---- */
-  // On phones the cards are one deck (swipe.js), so it rises as a whole.
-  var phones = "(max-width: 760px)", rise = function (el, end) {
-    var layer = lift(el, "transform, opacity");
-    gsap.fromTo(el, { y: 70, scale: 0.94, opacity: 0.5 }, {
-      y: 0, scale: 1, opacity: 1, ease: "none",
-      scrollTrigger: {
-        trigger: el, start: "top bottom", end: end, scrub: 0.5,
-        onToggle: function (self) { if (self.isActive) layer(self); },
-        onScrubComplete: layer                             // it still catches up for half a second
-      }
-    });
-  };
-  mm.add(phones, function () { rise(document.querySelector(".stack"), "top 84%"); });
-  mm.add("(min-width: 761px) and (max-width: 1239.98px), (min-width: 761px) and (max-height: 859.98px)", function () {
-    gsap.utils.toArray(".case").forEach(function (c) { rise(c, "top 55%"); });
-    gsap.utils.toArray(".wall .plate").forEach(function (f, i) {
-      gsap.fromTo(f, { yPercent: i % 2 ? 14 : 8 }, {
-        yPercent: i % 2 ? -8 : -4, ease: "none",
-        scrollTrigger: { trigger: f, start: "top bottom", end: "bottom top", scrub: true }
-      });
-    });
   });
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });

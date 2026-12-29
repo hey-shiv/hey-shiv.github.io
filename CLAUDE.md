@@ -5,4 +5,5 @@
 - **Any other new painting has to belong next to those:** deep, warm oil paintings with several people and something happening. No single sitters (Saraswati is the exception), no pale or flat pictures.
 - Paintings are public domain, sharp, and named on their label.
 - The opening line is plain text, with no design around it: "Music lessons for machines." and "No ears needed."
+- **The projects are a keyboard,** picked by the owner to keep the page short. White keys are projects, black keys are small builds, and two black keys are still free: they open an empty frame. A new project takes a free key. Sound stays off until the visitor switches it on.
 - Nothing goes on `main` before its owner has seen a preview and said yes.

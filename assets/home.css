@@ -139,7 +139,7 @@ button { font: inherit; color: inherit; }
   mix-blend-mode: multiply;
   transition: filter 0.8s var(--ease), transform 1.2s var(--ease);
 }
-.card:hover .duo img, .card a:focus-visible .duo img, .cell:hover .duo img {
+.card:hover .duo img, .card a:focus-visible .duo img {
   filter: none;
   mix-blend-mode: normal;
   transform: scale(1.03);
@@ -581,48 +581,76 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------------------------------------------------------- work index --- */
-.work, .also { padding: 0 var(--pad) 14vh; }
+.work { padding: 0 var(--pad) 14vh; }
 .work-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2.4rem; }
 .work-head h2, .skills-head h2, .about h2 { font-size: clamp(2.8rem, 7vw, 7.4rem); font-weight: 700; line-height: 0.88; letter-spacing: -0.06em; }
 
-.index { border-top: 1px solid var(--ink); }
-.index a {
+/* ------------------------------------------------------------ keyboard --- */
+/* Two words above the keys; the font holds only their letters. */
+@font-face { font-family: "Garamond Keys"; src: url("fonts/garamond-keys.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+.piano { padding: 1.2rem 1.3rem 0.4rem; border-radius: var(--radius); background: var(--dash); color: #fbeee9; -webkit-user-select: none; user-select: none; }
+.piano-who { display: grid; grid-template-columns: 4fr 3fr; gap: 4px; padding-bottom: 0.55rem; color: rgba(251, 238, 233, 0.88); font: 500 1.5rem/1.1 "Garamond Keys", Georgia, serif; text-align: center; }
+.piano-who span { position: relative; padding-bottom: 0.65rem; }
+.piano-who span::after { content: ""; position: absolute; right: 8px; bottom: 0; left: 8px; height: 0.4rem; border: 1.5px solid rgba(251, 238, 233, 0.4); border-bottom: 0; border-radius: 7px 7px 0 0; }
+.keys { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; height: 14.6rem; border-top: 7px solid var(--accent); touch-action: pan-y; }     /* the felt */
+.keys a { cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-drag: none; }
+.wk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-bottom: 1.15rem;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(#fffaf6 55%, #f6e9e0);
+  box-shadow: inset 0 -8px 0 #dcc6b9;
+  color: var(--ink);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.wk-name { font-size: clamp(0.95rem, 1.35vw, 1.3rem); font-weight: 600; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.wk img { flex: none; width: 3.7rem; height: 4.6rem; border-radius: 6px; box-shadow: 0 0 0 2px #fff, 0 3px 6px rgba(42, 26, 23, 0.4); object-fit: cover; }
+.wk:active, .wk[aria-selected="true"] { box-shadow: inset 0 -2px 0 #dcc6b9, inset 0 7px 9px -5px rgba(42, 26, 23, 0.4); transform: translateY(5px); }
+.wk[aria-selected="true"] { background: linear-gradient(#ffd0c8, #ffa99d); box-shadow: inset 0 -1px 0 #e06a5c, inset 0 7px 9px -5px rgba(42, 26, 23, 0.45); }
+.bk {
+  position: absolute;
+  top: 0;
+  left: calc(var(--at) * (100% + 4px) / 7 - 2px);
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1.4fr) minmax(0, 1fr) 13rem;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 1.3rem 0.4rem;
-  border-bottom: 1px solid var(--line);
-  transition: background-color 0.3s, padding 0.5s var(--ease);
+  place-items: end center;
+  width: 8.4%;
+  height: 47%;
+  padding-bottom: 1rem;
+  border-radius: 0 0 9px 9px;
+  background: linear-gradient(#46302a, #180e0c 88%);
+  box-shadow: inset 0 -5px 0 #3d2923, 0 5px 9px rgba(0, 0, 0, 0.45);
+  color: #fbeee9;
+  font-size: clamp(0.75rem, 1vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1.05;
+  text-align: center;
+  transform: translateX(-50%);
+  transition: height 0.12s;
 }
-.index a:hover, .index a:focus-visible { background: var(--stone-2); padding-left: 1.2rem; }
-.ix-num, .ix-field, .ix-status { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
-.ix-status { display: flex; align-items: center; gap: 0.5rem; justify-content: flex-end; }
-.ix-name { font-size: clamp(1.6rem, 3.2vw, 3.2rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
-
-.peek { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .js-motion .peek {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 40;
-    display: block;
-    width: clamp(220px, 20vw, 320px);
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border-radius: 14px;
-    opacity: 0;
-    pointer-events: none;
-    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
-    transition: opacity 0.3s;
-  }
-  .js-motion .peek.is-on { opacity: 1; }
-  .peek img { width: 100%; height: 100%; object-fit: cover; }
+.bk:active, .bk[aria-selected="true"] { height: 45%; box-shadow: inset 0 -1px 0 #3d2923, 0 2px 4px rgba(0, 0, 0, 0.45); }
+.bk[aria-selected="true"] { background: linear-gradient(#7c2b22, #a93a2e); }
+.is-wave a { animation: dip 0.42s calc(var(--k) * 70ms) ease-in-out; }
+@keyframes dip { 45% { translate: 0 7px; } }
+.keys a:focus-visible { z-index: 2; outline: 3px solid var(--accent); outline-offset: -5px; }
+.wk:focus-visible { outline-color: #b8362a !important; }
+.piano-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; color: rgba(251, 238, 233, 0.76); font-size: 0.85rem; line-height: 1.2; }
+.piano-sound { flex: none; min-height: 2.75rem; padding: 0 0.2rem; border: 0; background: none; color: inherit; font-family: var(--mono); font-size: 0.8rem; cursor: pointer; }
+html:not(.js) .piano-sound { display: none; }
+@media (hover: hover) {
+  .wk:not([aria-selected="true"]):hover { background: linear-gradient(#fff 55%, #ffe3dc); }
+  .bk:not([aria-selected="true"]):hover { background: linear-gradient(#5b3f37, #2b1a16 88%); }
 }
 
-/* ---------------------------------------------------------- case stack --- */
-.stack { display: grid; gap: 10vh; margin-top: 12vh; }
+/* ------------------------------------------------------- the cards --- */
+/* With keys.js one card is open; without it they follow each other. */
+.stack { display: grid; gap: 4vh; margin-top: 1.4rem; }
+.stack.is-one > .case:not(.is-on) { display: none; }
+.case.is-new { animation: card-in 0.5s var(--ease); }
+@keyframes card-in { from { opacity: 0; transform: translateY(16px); } }
 .case {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
@@ -633,7 +661,6 @@ button { font: inherit; color: inherit; }
   background: var(--glass);
   border-color: var(--glass-edge);
   box-shadow: 0 30px 60px -40px rgba(42, 26, 23, 0.3);
-  transform-origin: 50% 0;
 }
 .case-dark {
   background:
@@ -733,13 +760,13 @@ button { font: inherit; color: inherit; }
 .case-data .dash-bars { height: 8.5rem; }
 
 
-/* ------------------------------------------------------------ also built --- */
-.cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--line); }
-.cell { display: flex; flex-direction: column; gap: 0.8rem; padding: 1.2rem 1.2rem 1.4rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.cell-art { aspect-ratio: 16 / 10; border-radius: 12px; margin-bottom: 0.6rem; }
-.cell h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; }
-.cell > p:not([class]) { color: var(--ink-soft); font-size: 0.95rem; }
-.cell-meta { margin-top: auto; color: var(--muted); font-family: var(--mono); font-size: 0.7rem; }
+/* ----------------------------------------- small builds and the free key --- */
+/* A small build hangs one picture. The free key hangs an empty frame. */
+.case-mini .case-side { align-content: start; padding-top: 2.4rem; }
+.case-mini .plate-art { width: min(54%, 21rem); }
+#explorer .plate-art { width: 84%; }
+#explorer .plate-art .frame img { aspect-ratio: 5 / 3; }
+.frame-empty { display: block; width: 100%; aspect-ratio: 4 / 5; background: linear-gradient(115deg, #ece3d8, #f7f1e8 45%, #e9dfd3); box-shadow: inset 0 0 14px rgba(42, 26, 23, 0.14); }
 
 /* -------------------------------------------------------------- skills --- */
 .skills { padding: 6vh var(--pad) 16vh; }
@@ -1015,21 +1042,16 @@ button { font: inherit; color: inherit; }
 .to-top { padding: 0.35rem 0.85rem; border: 1px solid var(--glass-line); border-radius: 999px; background: var(--glass-t); color: var(--navy); }
 
 /* ---------------------------------------------------------- responsive --- */
-/* Stacking only where a whole card fits the screen. */
-@media (min-width: 1240px) and (min-height: 860px) {
-  .case {
-    position: sticky;
-    top: calc(var(--nav-h) + 1rem + var(--n) * 0.55rem);
-    height: min(44rem, calc(100vh - var(--nav-h) - 3rem - var(--n) * 0.55rem));
-    grid-template-rows: minmax(0, 1fr);                  /* the panel ends with the card, never below it */
-  }
-  /* The card's height is fixed, so on big screens the pictures stop growing
-     before they cover the handwritten note above them. */
-  .wall .plate-art { width: min(57%, 25.25rem); }
-  .wall .plate-data { width: min(43%, 19rem); }
+@media (min-width: 1240px) {
+  .case { min-height: 36rem; }
+  /* On big screens the pictures stop growing before they cover the handwritten
+     note above them. */
+  .wall .plate-art { width: min(57%, 22rem); }
+  .wall .plate-data { width: min(43%, 17.5rem); }
+  .case-mini .plate-art { width: min(54%, 21rem); }
 }
 /* Below 1500px the text wraps onto more lines and needs the whole height. */
-@media (min-width: 1240px) and (max-width: 1500px) and (min-height: 860px) {
+@media (min-width: 1240px) and (max-width: 1500px) {
   .case-side, .case-flip .case-side { padding-block: 0; gap: 1.2rem; }
 }
 
@@ -1048,27 +1070,30 @@ button { font: inherit; color: inherit; }
       rotate(calc(var(--off) * (3deg - var(--spread, 0) * 0.4deg)))
       scale(calc(0.94 + var(--spread, 0) * 0.08));
   }
-  .case { grid-template-columns: minmax(0, 1fr); }
-  .case-flip .wall { order: 0; }
   .plate { transition: none; }
-  .case-flip .case-side { padding: 1rem 0; }
   .card-tag { top: 0.5rem; left: 0.5rem; padding: 0.12rem 0.34rem; }
   .card:not(:first-child) .card-tag { opacity: var(--spread, 0); }     /* the labels show as the fan opens */
   html:not(.js-motion) .deck { --spread: 1; }                         /* without motion it is simply open */
   .about { grid-template-columns: minmax(0, 1fr); }
 }
+/* Tablets: picture and words stay side by side, so the name is there as soon as
+   a key goes down. The two pictures hang one above the other. */
+@media (min-width: 760.02px) and (max-width: 1100px) {
+  .case { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem; }
+  .case-side, .case-mini .case-side { align-content: start; padding: 1.2rem 0.6rem 1rem 0; }
+  .case-flip .case-side { padding: 1.2rem 0 1rem 0.6rem; }
+  .wall:not(.wall-solo) { flex-direction: column; align-items: center; justify-content: flex-start; gap: 1.5rem; padding: 1.5rem 8% 1.8rem; }
+  .wall:not(.wall-solo) .wall-note { position: static; }
+  .wall:not(.wall-solo) .plate-art, .case-mini .plate-art, #explorer .plate-art { width: min(100%, 19rem); }
+  .wall:not(.wall-solo) .plate-data { width: min(100%, 19rem); margin: 0; }
+  .wall-arrow, .scale-axis .ax { display: none; }
+}
 @media (min-width: 860.02px) and (max-width: 1100px) {
   .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-bottom: 9rem; }   /* room for the walker */
   .deck { --fan: 3.3vw; margin-top: 0; }                /* beside the name there is less room to open */
 }
-@media (max-width: 860px) {
-  .index a { grid-template-columns: 2.5rem minmax(0, 1fr); }
-  .ix-field, .ix-status { grid-column: 2; justify-content: flex-start; }
-}
-
 @media (max-width: 760px) {
   :root { --pad: 1.25rem; --radius: 22px; }
-  .cells { grid-template-columns: minmax(0, 1fr); }
   .site-nav { display: none; }
   .site-header { gap: 0.5rem; padding: 0 0.75rem; justify-content: space-between; }
   .header-inner { gap: 0.2rem; }
@@ -1259,7 +1284,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .skills-head h2, .about h2 { font-size: clamp(1.6rem, 7.6vw, 2.4rem); line-height: 1.02; }
   .work-head { gap: 0.5rem; margin-bottom: 1.1rem; }
   .skills-head { gap: 0.7rem; margin-bottom: 0.9rem; }
-  .work, .also, .skills { padding-top: 0; padding-bottom: 3.2rem; }
+  .work, .skills { padding-top: 0; padding-bottom: 3.2rem; }
   .manifesto { padding: 2.2rem var(--pad) 3.2rem; }
   .cut { gap: 1rem; }
   .draft { font-size: 7.5vw; line-height: 1.6; }
@@ -1276,21 +1301,30 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .ct-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
   /* Labels: nothing under 12px. */
-  .bracket, .ix-num, .ix-field, .ix-status { font-size: 0.78rem; }
+  .bracket { font-size: 0.78rem; }
   .bracket, .credit-line { text-wrap: balance; }
   .plate figcaption b { font-size: 0.86rem; }
-  .plate figcaption span, .cell-meta, .note-label small, .site-footer { font-size: 0.75rem; }
+  .plate figcaption span, .note-label small, .site-footer { font-size: 0.75rem; }
 
-  /* Index: name and status on a line, the field under it. */
-  .index a { grid-template-columns: 1.6rem minmax(0, 1fr) auto; gap: 0.15rem 0.5rem; padding: 0.7rem 0; }
-  .ix-name { font-size: 1.2rem; line-height: 1.2; }
-  .ix-status { grid-area: 1 / 3; }
-  .ix-field { grid-area: 2 / 2 / auto / -1; }
+  /* The keyboard: names run up the keys, small pictures sit where a thumb lands. */
+  .piano { padding: 0.85rem 0.7rem 0.2rem; }
+  .piano-who { gap: 2px; padding-bottom: 0.4rem; font-size: 1.16rem; }
+  .piano-who span { padding-bottom: 0.55rem; }
+  .piano-who span::after { right: 5px; left: 5px; height: 0.35rem; }
+  .keys { gap: 2px; height: 15.2rem; border-top-width: 5px; }
+  .wk { gap: 0.5rem; padding-bottom: 0.85rem; border-radius: 0 0 8px 8px; box-shadow: inset 0 -6px 0 #dcc6b9; }
+  .wk-name { font-size: 0.88rem; }
+  .wk-name, .bk span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+  .wk img { width: 2.15rem; height: 2.7rem; border-radius: 4px; }
+  .bk { left: calc(var(--at) * (100% + 2px) / 7 - 1px); width: 9.4%; height: 53%; padding-bottom: 0.75rem; border-radius: 0 0 6px 6px; font-size: 0.75rem; }
+  .bk:active, .bk[aria-selected="true"] { height: 51%; }
+  .piano-foot { gap: 0.6rem; font-size: 0.8rem; }
+  .piano-sound { font-size: 0.75rem; }
 
   /* Flagship cards: every part of the desktop card, at a smaller size. The two
      pictures hang together with the name and their labels beside them. Under
      that the note, the question, the text, the chart and the links. */
-  .stack { gap: 1rem; margin-top: 1.4rem; }
+  .stack { gap: 1rem; margin-top: 0.8rem; }
   .case {
     --art: clamp(6.2rem, 31.5vw, 9rem);
     grid-template: "art tag" auto "art name" auto "art label" auto "art second" 1fr "note note" auto "ask ask" auto "text text" auto "data data" auto "links links" auto / var(--art) minmax(0, 1fr);
@@ -1312,6 +1346,11 @@ a, button { -webkit-tap-highlight-color: transparent; }
   /* NODUS hangs one picture. */
   #brain { --art: clamp(4.8rem, 24vw, 7rem); }
   #brain .frame { width: 100%; margin-bottom: 0; }
+  /* The small builds and the empty frame: the picture on top, across the card. */
+  .case-mini { grid-template: "art" auto "tag" auto "name" auto "label" auto "note" auto "ask" auto "text" auto "links" 1fr / minmax(0, 1fr); }
+  .case.case-mini .plate-art .frame { width: 100%; margin: 0 0 0.9rem; transform: rotate(-0.5deg); }
+  .case.case-mini .plate-art .frame img, .frame-empty { aspect-ratio: 4 / 3; }
+  .case-mini .actions { align-self: end; }
   .case .wall-note { grid-area: note; position: static; margin-top: 0.65rem; font-size: 1.12rem; letter-spacing: -0.01em; text-align: left; text-wrap: balance; }
   .case-q { grid-area: ask; margin-top: 0.4rem; font-size: 1rem; line-height: 1.28; text-wrap: pretty; }
   .case-body > p:not([class]) { grid-area: text; margin-top: 0.4rem; font-size: 0.92rem; }
@@ -1322,9 +1361,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
   /* Project text starts at two lines. Read more sits at the end of the second,
      where the text fades out. It looks small and taps at 44px. */
   .case-body { --row: 1.38rem; }
-  .cell { --row: 1.28rem; }
-  :is(.case-body, .cell) > p:not([class]) { line-height: var(--row); }
-  .js :is(.case-body, .cell):not(.is-open, .is-whole) > p:not([class]) {
+  .case-body > p:not([class]) { line-height: var(--row); }
+  .js .case-body:not(.is-open, .is-whole) > p:not([class]) {
     --fade: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--row)) no-repeat, linear-gradient(90deg, #000 calc(100% - 7.2rem), transparent calc(100% - 5rem)) 0 100% / 100% var(--row) no-repeat;
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -1364,23 +1402,13 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .is-swipe .case :is(.bar, .hbar):nth-child(n + 4) i { transition-delay: 0.12s; }
   .js-motion .is-swipe .case:not(.is-lit) :is(.bar, .hbar) i { transform: scaleX(0); }
 
-  /* Under it: back, one dot per project, on. */
-  .swipe-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 0.9rem; }
-  .swipe-bar button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; }
-  .swipe-bar .swipe-go { border: 1px solid var(--line); background: var(--paper-2); transition: opacity 0.25s, transform 0.25s var(--ease); }
-  .swipe-go:active { transform: scale(0.92); }
-  .swipe-go[aria-disabled="true"] { opacity: 0.35; }
-  .swipe-go svg { width: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .swipe-dot i { width: 0.7rem; height: 0.7rem; background: currentColor; opacity: 0.3; transform: scale(0.6); transition: transform 0.35s var(--ease), opacity 0.25s; }
-  .swipe-dot[aria-current] i { background: var(--accent); opacity: 1; transform: none; }
-
   /* About: its painting hangs on one strip, with the note and label beside it. */
   .wall.wall-solo { display: grid; grid-template: "art note" 1fr "art label" auto / 9rem minmax(0, 1fr); align-items: center; gap: 0.5rem 1.1rem; padding: 0.9rem 1rem; }
   .wall-solo .plate { display: contents; }
   .wall-solo .frame { grid-area: art; padding: 5px; border-width: 4px; box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.55); transform: rotate(-1.2deg); }
   .wall-solo .wall-note { grid-area: note; position: static; font-size: 1.3rem; text-align: left; text-wrap: balance; }
   .wall-solo figcaption { grid-area: label; }
-  .case-title a, .cell h3 a { display: inline-block; min-width: 2.75rem; padding: 0.75rem 0; margin: -0.75rem 0; }
+  .case-title a { display: inline-block; min-width: 2.75rem; padding: 0.75rem 0; margin: -0.75rem 0; }
 
   /* Charts: one line per number. Its name, its bar, its value. */
   .dash { --lab: 2.5rem; --val: 2.8rem; --col: 0.6rem; gap: 0.45rem; padding: 0.7rem 0.85rem 0.65rem; border-radius: 14px; }
@@ -1438,15 +1466,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .scale-axis { margin: 0.1rem calc(var(--val) + var(--col)) 0 calc(var(--lab) + var(--col)); font-size: 0.75rem; letter-spacing: -0.04em; line-height: 1; }
   .scale-axis .ax { display: none; }                   /* two words fit under a short bar, two sums do not */
 
-  /* The three small builds: a slim row each, picture beside the words. */
-  .cells { border-left: 0; }
-  .cell { display: grid; grid-template: "art name" auto "art text" auto "art meta" 1fr / 4.9rem minmax(0, 1fr); gap: 0 0.95rem; padding: 0.7rem 0; border-right: 0; }
-  .cell-art { grid-area: art; align-self: start; aspect-ratio: 1 / 1.08; margin: 0; border-radius: 10px; }
-  .cell h3 { grid-area: name; font-size: 1.08rem; }
-  .cell h3 a { padding: 0.85rem 0; margin: -0.85rem 0; }
-  .cell > p:not([class]) { grid-area: text; margin-top: 0.25rem; font-size: 0.88rem; }
-  .cell-meta { grid-area: meta; align-self: end; margin: 0.3rem 0 0; }
-
   /* Skills: straighter books, so that every title has room on its spine. */
   .book { --in: 1rem; }
   .book:nth-child(2n) { --in: 1.4rem; }
@@ -1478,12 +1497,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .to-top { grid-area: 1 / 2; }
 }
 
-/* Big phones: the small builds have room for their whole text. */
 @media screen and (min-width: 540px) and (max-width: 760px) {
   .draft { font-size: 5.2vw; line-height: 1.52; }
   .final { font-size: 10.9vw; }
-  .js .cell:not(.is-open) > p:not([class]) { display: block; -webkit-mask: none; mask: none; }
-  .js .cell .more { display: none; }
 }
 
 /* The smallest phones: a tighter header, and room for the log axis. */
