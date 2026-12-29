@@ -669,7 +669,7 @@ html:not(.js) .piano-sound { display: none; }
 .swipe-pane > .case { position: relative; }
 .swipe-rim { position: absolute; top: 0; left: 0; fill: var(--accent); }
 .swipe-pane.is-here { position: relative; z-index: 1; clip-path: none; pointer-events: auto; }
-.is-here::before, .is-here > .swipe-rim, .is-calm :is(.swipe-pane::before, .swipe-rim) { display: none; }
+.is-here::before, .is-here > .swipe-rim, .is-calm .swipe-pane::before, .is-calm .swipe-rim { display: none; }
 .is-calm .swipe-pane { clip-path: none; }
 .swipe-tab { position: absolute; top: 0; left: calc(100% + 10px); width: calc(var(--pad) + var(--radius)); height: var(--tall); border: 1px solid; border-right: 0; border-radius: var(--radius) 0 0 var(--radius); pointer-events: none; }
 @media (hover: hover) and (pointer: fine) {
