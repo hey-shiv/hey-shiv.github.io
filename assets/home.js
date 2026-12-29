@@ -489,7 +489,7 @@
       var tl = gsap.timeline({ defaults: { ease: "expo.out" } });
       tl.to(".name .line > span", { yPercent: 0, duration: 1.1, stagger: 0.08 })
         .to(".hero .bracket, .hero-intro, .hero-actions, .hero-doodle", { y: 0, opacity: 1, duration: 0.9, stagger: 0.05 }, 0.1)
-        .to(".deck .card > a", { y: 0, opacity: 1, duration: 1.1, stagger: 0.07, clearProps: "transform,opacity" }, 0.05)
+        .to(".deck .card > a", { y: 0, opacity: 1, duration: 1.1, stagger: { each: 0.045, from: "end" }, clearProps: "transform,opacity" }, 0.05)
         .add(function () { if (mark) mark.style.setProperty("--mark", "100%"); }, 0.45);
     }, { once: true });
   }

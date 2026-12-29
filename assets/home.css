@@ -467,21 +467,24 @@ button { font: inherit; color: inherit; }
 /* The fanned deck of chapter cards. */
 .deck { position: relative; height: min(70vh, 38rem); }
 .card {
-  --off: calc(var(--i) - 1.5);
+  --off: calc(var(--i) - 3);         /* seven cards: -3 at the back, 3 on top */
+  z-index: var(--i);
   position: absolute;
   top: 50%;
   left: 50%;
   width: clamp(150px, 15vw, 240px);
   aspect-ratio: 3 / 4;
-  /* At rest the fan is already open enough to show all four paintings. */
-  transform: translate(-50%, -50%) translateX(calc(var(--off) * 5.4vw)) translateY(calc(var(--off) * var(--off) * 0.9vw)) rotate(calc(var(--off) * 6deg));
+  /* At rest the fan is already open enough to show every painting. */
+  transform: translate(-50%, -50%) translateX(calc(var(--off) * 2.9vw)) translateY(calc(var(--off) * var(--off) * 0.24vw)) rotate(calc(var(--off) * 3.2deg));
   transition: transform 0.8s var(--ease);
 }
 @media (hover: hover) and (min-width: 1101px) {
   .deck:hover .card, .deck:focus-within .card {
-    transform: translate(-50%, -50%) translateX(calc(var(--off) * 8vw)) translateY(calc(var(--off) * var(--off) * 1.4vw)) rotate(calc(var(--off) * 4.5deg));
+    transform: translate(-50%, -50%) translateX(calc(var(--off) * 3.2vw + var(--part, 0vw))) translateY(calc(var(--off) * var(--off) * 0.28vw)) rotate(calc(var(--off) * 2.8deg));
   }
-  .deck .card:hover { z-index: 5; }
+  /* Reach for one and it slides up, and the cards that lie on it move aside. */
+  .card:has(~ .card:hover) { --part: 3.6vw; }
+  .card:hover ~ .card { --part: -1.6vw; }
 }
 /* Each card is a small print: the painting sits in a white mount. */
 .card a {
@@ -499,10 +502,10 @@ button { font: inherit; color: inherit; }
 }
 .card .duo { width: 100%; height: 100%; border-radius: 10px; background: var(--stone-2); }
 .card-tag {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  padding: 0.3rem 0.7rem;
+  position: absolute;                /* in the corner, as on a playing card: that is what a fan shows */
+  top: 0.65rem;
+  left: 0.65rem;
+  padding: 0.25rem 0.5rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
   box-shadow: 0 4px 12px -6px rgba(42, 26, 23, 0.4);
@@ -511,16 +514,16 @@ button { font: inherit; color: inherit; }
   font-size: 0.6875rem;
   white-space: nowrap;
 }
-/* At rest three of the four cards are half covered, so they show a number only
+/* At rest all but the first are covered, so they show a number only
    and the name slides out of it when you reach for the card. */
 @media (min-width: 761px) {
   .ct-name { display: inline-block; max-width: 0; overflow: hidden; vertical-align: top; white-space: pre; transition: max-width 0.45s var(--ease); }
-  .card:last-child .ct-name, .card:hover .ct-name, .card a:focus-visible .ct-name { max-width: 9rem; }
-  .deck:has(.card:not(:last-child):hover) .card:last-child .ct-name { max-width: 0; }
+  .card:first-child .ct-name, .card:hover .ct-name, .card a:focus-visible .ct-name { max-width: 9rem; }
+  .deck:has(.card:not(:first-child):hover) .card:first-child .ct-name { max-width: 0; }
 }
 @media (hover: hover) {
   .deck .card:hover > a, .deck .card > a:focus-visible {
-    transform: translateY(-12px);
+    transform: translateY(-18%);
     box-shadow:
       0 0 0 1px var(--glass-edge),
       0 4px 8px rgba(42, 26, 23, 0.08),
@@ -1038,24 +1041,25 @@ button { font: inherit; color: inherit; }
   .deck { height: 26rem; margin-top: 1rem; }
   .card {
     transition: none;
-    will-change: transform;                             /* four finished prints to move, not to redraw */
+    will-change: transform;                             /* finished prints to move, not to redraw */
     transform: translate(-50%, -50%)
-      translateX(calc(var(--off) * (max(3vw, 2.15rem) * (1 - var(--spread, 0)) + var(--spread, 0) * var(--fan, 16vw))))
-      translateY(calc(var(--off) * var(--off) * var(--spread, 0) * 2.2vw - var(--spread, 0) * 1.5rem))
-      rotate(calc(var(--off) * (6deg - var(--spread, 0) * 1deg)))
+      translateX(calc(var(--off) * (max(1.5vw, 1.075rem) * (1 - var(--spread, 0)) + var(--spread, 0) * var(--fan, 8vw))))
+      translateY(calc(var(--off) * var(--off) * var(--spread, 0) * 0.55vw - var(--spread, 0) * 1rem))
+      rotate(calc(var(--off) * (3deg - var(--spread, 0) * 0.4deg)))
       scale(calc(0.94 + var(--spread, 0) * 0.08));
   }
   .case { grid-template-columns: minmax(0, 1fr); }
   .case-flip .wall { order: 0; }
   .plate { transition: none; }
   .case-flip .case-side { padding: 1rem 0; }
-  .card:not(:last-child) .card-tag { opacity: var(--spread, 0); }     /* the labels show as the fan opens */
+  .card-tag { top: 0.5rem; left: 0.5rem; padding: 0.12rem 0.34rem; }
+  .card:not(:first-child) .card-tag { opacity: var(--spread, 0); }     /* the labels show as the fan opens */
   html:not(.js-motion) .deck { --spread: 1; }                         /* without motion it is simply open */
   .about { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 860.02px) and (max-width: 1100px) {
   .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-bottom: 9rem; }   /* room for the walker */
-  .deck { --fan: 6.6vw; margin-top: 0; }                /* beside the name there is less room to open */
+  .deck { --fan: 3.3vw; margin-top: 0; }                /* beside the name there is less room to open */
 }
 @media (max-width: 860px) {
   .index a { grid-template-columns: 2.5rem minmax(0, 1fr); }
@@ -1267,7 +1271,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .hero-actions { gap: 0.3rem; }
   .hero-actions a { min-height: 2.75rem; padding: 0 clamp(0.6rem, 3vw, 1.1rem); font-size: clamp(0.8rem, 3.5vw, 0.9rem); }
   .deck { height: calc(48vw + 2.4rem); margin-top: 0; }
-  .card-tag { left: 0.8rem; bottom: 0.8rem; padding: 0.25rem 0.6rem; font-size: 0.75rem; line-height: 1.3; }
+  .card-tag { font-size: 0.75rem; line-height: 1.3; }
   .keep { white-space: nowrap; }
   .ct-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
