@@ -1205,7 +1205,9 @@ html:not(.js) .piano-sound { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html:not(.lenis) { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  /* None at all, not a very short one: even that made every change wait a frame,
+     and the project cards then measured their old height. */
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 /* About: one abstract painting hung alone on its own wall. */
