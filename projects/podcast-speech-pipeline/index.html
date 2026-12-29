@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A speech-to-text pipeline with speaker labels that runs fully on a laptop: a 68-minute podcast at 6.3 times real time, 11,161 timed words, two speakers."
+    />
+    <meta property="og:title" content="Podcast Speech Pipeline — Shivashant Manohar" />
+    <meta property="og:description" content="A speech-to-text pipeline with speaker labels that runs fully on a laptop: a 68-minute podcast at 6.3 times real time, 11,161 timed words, two speakers." />
+    <meta property="og:image" content="https://hey-shiv.github.io/assets/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Podcast Speech Pipeline — Shivashant Manohar</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("site-theme-v2");
+          var theme = saved || "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {}
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="../../assets/favicon.png" />
+    <link rel="stylesheet" href="../../assets/site.css?v=4" />
+    <link rel="preload" href="../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div class="container">
+      <header class="site-header">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../../index.html" class="nav-logo" aria-label="Shivashant, home">Shivashant</a>
+          <a href="../../index.html#work" class="nav-work" aria-current="true">Work</a>
+          <a href="../../resume/">Professional<span class="nav-word"> r&eacute;sum&eacute;</span></a>
+          <a href="../../writings/" class="nav-writings">Writings</a>
+          <a href="../../creative-resume/" class="nav-creative">&#10022; Creative<span class="nav-word"> r&eacute;sum&eacute;</span></a>
+        </nav>
+        <ul class="nav-social" aria-label="Social links">
+          <li><a href="https://github.com/hey-shiv" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
+          <li><a href="https://linkedin.com/in/shivashant" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S.02 4.88.02 3.5 1.13 1 2.5 1s2.48 1.12 2.48 2.5zM.4 8h4.2v14H.4V8zm7.2 0h4v1.9h.06c.56-1.06 1.93-2.18 3.97-2.18 4.25 0 5.03 2.8 5.03 6.43V22h-4.2v-6.93c0-1.65-.03-3.78-2.3-3.78-2.3 0-2.66 1.8-2.66 3.66V22H7.6V8z"/></svg></a></li>
+          <li><a href="https://x.com/hey_shivv" target="_blank" rel="noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
+          <li><a href="https://medium.com/@shivashant.personal" target="_blank" rel="noreferrer" aria-label="Medium" title="Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="currentColor" cx="6.8" cy="12" r="6.6"/><ellipse fill="currentColor" cx="17.4" cy="12" rx="3.3" ry="6.2"/><ellipse fill="currentColor" cx="22.6" cy="12" rx="1.2" ry="5.6"/></svg></a></li>
+          <li><a href="mailto:shivashant.work@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.6 6.4 8.4 6.4 8.4-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a></li>
+        </ul>
+      </header>
+
+      <main>
+        <div class="back-links">
+          <a href="../../index.html">Work</a> / <a href="../../index.html#podcast">Podcast Speech Pipeline</a>
+        </div>
+
+        <section class="hero detail-hero">
+          <p class="eyebrow">Project / Podcast Speech Pipeline</p>
+          <h1>Sixty-eight minutes, two voices. Who said what?</h1>
+          <p class="statement">
+            A podcast goes in. Out comes every word with its time, split between the people who said it. It runs fully on my laptop. A 68-minute English episode became 11,161 timed words at 6.3 times real time.
+          </p>
+          <ul class="detail-meta" aria-label="Project metadata">
+            <li>Speech-to-text</li>
+            <li>Speaker labels</li>
+            <li>Runs on a laptop</li>
+            <li>December 2026</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="result">
+          <p class="section-label" role="heading" aria-level="2" id="result">Result</p>
+          <div class="metric-strip metric-strip-large" role="group" aria-label="Podcast pipeline results">
+            <span><strong>6.3&times;</strong> real time</span>
+            <span><strong>11,161</strong> timed words</span>
+            <span><strong>2</strong> speakers told apart</span>
+            <span><strong>41</strong> segments marked for a second look</span>
+          </div>
+          <p>
+            At 6.3 times real time, 68 minutes of talk takes about 11 minutes to write down. The 41 marked segments are the ones it wasn&rsquo;t sure about, so I know where to look.
+          </p>
+        </section>
+
+        <section aria-labelledby="how">
+          <p class="section-label" role="heading" aria-level="2" id="how">How it works</p>
+          <figure class="system-map" aria-label="Podcast pipeline diagram">
+            <div class="system-map-title">
+              <strong>From sound to script</strong>
+              <span>cut -&gt; write -&gt; who</span>
+            </div>
+            <div class="diagram-lanes">
+              <div class="diagram-lane">
+                <p class="diagram-lane-label">Cut</p>
+                <ol class="diagram-flow">
+                  <li><strong>Silero VAD</strong><small>finds the natural pauses</small></li>
+                  <li><strong>Chunks</strong><small>up to 28 seconds, cut only at a pause</small></li>
+                </ol>
+              </div>
+              <div class="diagram-lane">
+                <p class="diagram-lane-label">Write</p>
+                <ol class="diagram-flow">
+                  <li><strong>Language check</strong><small>Hindi or English, for each episode</small></li>
+                  <li><strong>Whisper large-v3</strong><small>a fresh start for every chunk</small></li>
+                  <li><strong>Timed words</strong><small>and a mark on what sounds unsure</small></li>
+                </ol>
+              </div>
+              <div class="diagram-lane">
+                <p class="diagram-lane-label">Who</p>
+                <ol class="diagram-flow">
+                  <li><strong>pyannote segmentation</strong><small>who speaks when</small></li>
+                  <li><strong>CAM++ embeddings</strong><small>a fingerprint for each voice</small></li>
+                  <li><strong>Speaker labels</strong><small>one for every segment</small></li>
+                </ol>
+              </div>
+            </div>
+          </figure>
+        </section>
+
+        <section aria-labelledby="why">
+          <p class="section-label" role="heading" aria-level="2" id="why">Why it starts fresh</p>
+          <p>
+            My first version ran on a Hindi episode, got stuck in a loop and invented text. Whisper can carry what it just wrote into the next piece, so one bad guess can feed the next. Now every chunk is cut at a natural pause and written down with a clean memory.
+          </p>
+        </section>
+
+        <section aria-labelledby="limits">
+          <p class="section-label" role="heading" aria-level="2" id="limits">What I don&rsquo;t claim</p>
+          <p>
+            An error rate. I haven&rsquo;t measured one, so there isn&rsquo;t a number for it here.
+          </p>
+        </section>
+
+        <section aria-labelledby="tools">
+          <p class="section-label" role="heading" aria-level="2" id="tools">Tools</p>
+          <p>
+            Python, Whisper, Silero VAD, speaker diarization, MLX and sherpa-onnx.
+          </p>
+        </section>
+
+        <section aria-labelledby="more">
+          <p class="section-label" role="heading" aria-level="2" id="more">Also about sound</p>
+          <ul class="more-sound">
+            <li><a href="../kannada-speech-recognition/">Kannada Speech Recognition<span>Whisper, LoRA</span></a></li>
+            <li><a href="../pitch-fidelity-study/">Pitch Fidelity Study<span>MusicGen, microtonal scales</span></a></li>
+            <li><a href="../cover-song-retrieval/">Cover Song Retrieval<span>chroma, alignment</span></a></li>
+          </ul>
+        </section>
+
+      </main>
+
+      <footer>
+        <p>Bengaluru, India / shivashant.work@gmail.com</p>
+      </footer>
+    </div>
+    <script src="../../assets/site.js?v=7" defer></script>
+  </body>
+</html>

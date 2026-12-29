@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Now page for Shivashant Manohar's music information retrieval lab: current focus, experiments, bottlenecks, reading, and milestones."
+      content="What Shivashant Manohar is working on now: whether music models keep the scale they hear, Kannada speech recognition, and a podcast transcription pipeline that runs on a laptop."
     />
     <title>Now — Shivashant Manohar</title>
     <script>
@@ -19,7 +19,7 @@
       })();
     </script>
     <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="stylesheet" href="assets/site.css?v=3" />
+    <link rel="stylesheet" href="assets/site.css?v=4" />
     <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
   </head>
@@ -44,10 +44,10 @@
 
       <main>
         <section class="hero">
-          <p class="eyebrow">Now / Updated October 2026</p>
+          <p class="eyebrow">Now / Updated December 2026</p>
           <h1>What I&rsquo;m working on right now.</h1>
           <p class="statement">
-            What I&rsquo;m building, where it is still fragile, and what I want to measure next.
+            Speech and music, mostly. What I&rsquo;m building, where it is still fragile, and what a fair test would need.
           </p>
         </section>
 
@@ -57,124 +57,113 @@
             <li>
               <span class="st-num">01</span>
               <div>
-                <h3>Cover song identification on Da-TACOS</h3>
-                <p>Complete. Four full-benchmark evaluations: the first lost to classical alignment by 4.5&times;, and the error analysis behind runs 2 to 4 closed the gap to 1.11&times;. Accuracy is still well below published systems.</p>
-                <span class="status-state" data-state="done">Complete</span>
+                <h3><a href="projects/pitch-fidelity-study/">Does a music model keep the scale it hears?</a></h3>
+                <p>MusicGen-small doesn&rsquo;t. It squeezes microtonal scales toward piano tuning (0.37 to 0.65, where 1 is lost), and the loss comes from the language model, not the audio codec. A draft paper is aimed at ISMIR 2027.</p>
+                <span class="status-state" data-state="active">In progress</span>
               </div>
             </li>
             <li>
               <span class="st-num">02</span>
               <div>
-                <h3>Sequence encoders and metric learning</h3>
-                <p>Why a small learned encoder caps the shortlist, and whether a stronger baseline (MOVE, Re-MOVE) changes the picture. The current encoder has flattened out; more epochs alone are unlikely to help.</p>
-                <span class="status-state">Next</span>
+                <h3>Teaching it quarter tones</h3>
+                <p>Not there yet. LoRA training moved the tuning, but the steps between the notes barely changed. The number that looked great didn&rsquo;t survive a check that ignores the tuning.</p>
+                <span class="status-state">Open</span>
               </div>
             </li>
             <li>
               <span class="st-num">03</span>
               <div>
-                <h3>Retrieval evaluation I can trust</h3>
-                <p>Split hygiene, score normalisation, and work-level bootstrap intervals, so a difference between two methods means something before I report it.</p>
-                <span class="status-state" data-state="active">Ongoing</span>
+                <h3><a href="projects/kannada-speech-recognition/">Kannada speech recognition</a></h3>
+                <p>Whisper-small, fine-tuned on 3.64 hours of Kannada: 11.3% of the characters wrong, 47.9% of the words, on 200 clips it had never heard. Still missing is a fair &ldquo;before&rdquo; to compare it with.</p>
+                <span class="status-state" data-state="done">First run done</span>
               </div>
             </li>
             <li>
               <span class="st-num">04</span>
               <div>
-                <h3>Vector search at a useful scale</h3>
-                <p>Exact cosine search over 15,000 candidates was enough here. The open question is the shortlist size: a 500-item shortlist lifts MAP from 0.122 to 0.212 at 362&nbsp;ms per query.</p>
-                <span class="status-state">Studied</span>
+                <h3><a href="projects/podcast-speech-pipeline/">Podcasts, written down on my laptop</a></h3>
+                <p>A 68-minute episode at 6.3 times real time, with a time on every word and a name tag on every voice. 41 segments are marked for a second look.</p>
+                <span class="status-state" data-state="done">Works</span>
               </div>
             </li>
             <li>
               <span class="st-num">05</span>
               <div>
-                <h3>Audio AI foundations</h3>
-                <p>Preprocessing and DSP: the waveform, STFT, Mel and MFCC chain that everything above sits on. Documented in Audio Explorer.</p>
-                <span class="status-state" data-state="done">Shipped</span>
+                <h3><a href="https://github.com/hey-shiv/AgentAlign-Lab">AgentAlign, corrected</a></h3>
+                <p>On 25 December I took back my first numbers. Three test tasks passed even when the agent did nothing. Without them, the pass rate goes from 0.6% to 4.5%, a small and borderline gain. The models haven&rsquo;t been retrained on the fixed tasks.</p>
+                <span class="status-state">Corrected</span>
+              </div>
+            </li>
+            <li>
+              <span class="st-num">06</span>
+              <div>
+                <h3><a href="projects/cover-song-retrieval/">Cover song identification on Da-TACOS</a></h3>
+                <p>Four runs on the full benchmark. The first lost to classical alignment by 4.5&times;, and the error analysis closed that to 1.11&times;. Published systems still score higher.</p>
+                <span class="status-state" data-state="done">Complete</span>
               </div>
             </li>
           </ol>
         </section>
 
-        <section aria-labelledby="active-projects">
-          <p class="section-label" role="heading" aria-level="2" id="active-projects">Active projects</p>
-          <div class="now-grid">
-            <div class="now-block">
-              <h3><a href="https://nodus-livid-seven.vercel.app/">NODUS</a></h3>
-              <p>
-                Live. A company memory: lessons from past failures stored as patterns in a
-                FalkorDB graph, checked against every new plan. It names the one step that would
-                repeat a failure. Built for Graph Hacks, October 2026.
-              </p>
-            </div>
-            <div class="now-block">
-              <h3><a href="projects/cover-song-retrieval/">Cover Song Retrieval</a></h3>
-              <p>
-                Complete. A two-stage system (learned encoder, then subsequence DTW reranking with
-                hubness correction) evaluated four times on the full Da-TACOS benchmark, with a
-                shortlist-size study and a draft write-up. Best locked system: 0.136 MAP; published
-                systems score higher.
-              </p>
-            </div>
-            <div class="now-block">
-              <h3><a href="projects/vcp-screener/">Coil</a></h3>
-              <p>
-                Live and in daily use for my own swing-trade analysis. Recently added NSE Screens
-                (a typed query screener over every listed stock), a four-level sector picker, and
-                My Scan, my EMA breakout-and-retest strategy run rule for rule each night.
-              </p>
-            </div>
-            <div class="now-block">
-              <h3><a href="blogs/Audio%20Explorer/">Audio Explorer</a></h3>
-              <p>
-                A completed interactive toolkit for inspecting the transformations that prepare
-                audio for AI systems: waveform, STFT, Mel, MFCC and beat tracking.
-              </p>
-            </div>
-          </div>
-        </section>
-
         <section aria-labelledby="bottlenecks">
           <p class="section-label" role="heading" aria-level="2" id="bottlenecks">Where it is stuck</p>
           <ul class="now-list">
-            <li>Shortlist recall: only 13.6% of true covers reach the top 30, and that caps the whole hybrid.</li>
-            <li>Rerankers at large K: from a shortlist of about 200, most failures are covers outranked inside the list.</li>
-            <li>Structure changes: whole-query subsequence DTW penalises covers that drop or reorder sections.</li>
-            <li>Cost: the strongest untested configuration, 384-frame alignment over all pairs, is about 42 hours of CPU.</li>
-            <li>Statistical honesty: no retrieval delta means anything until it clears a work-level bootstrap interval.</li>
+            <li>Quarter tones: training on 300 clips made the tuning drift. The model didn&rsquo;t learn the steps between the notes.</li>
+            <li>Kannada: with greedy decoding the untuned model repeats one syllable until it runs out of room, so there is no fair starting point yet.</li>
+            <li>Podcasts: no error rate yet. That takes a transcript checked by hand.</li>
+            <li>Cover songs: only 13.6% of true covers reach the top 30, and that caps the whole system.</li>
+            <li>Cover songs: aligning whole songs punishes covers that drop or reorder sections.</li>
+            <li>AgentAlign: one training seed and 39 test tasks. After correcting for three comparisons, p is 0.057.</li>
           </ul>
         </section>
 
         <section aria-labelledby="experiments">
-          <p class="section-label" role="heading" aria-level="2" id="experiments">Next experiments</p>
+          <p class="section-label" role="heading" aria-level="2" id="experiments">Still open</p>
           <ul class="pipeline-grid">
             <li>
               <span>01</span>
-              <strong>A stronger baseline</strong>
-              <small>Run MOVE or Re-MOVE on the CREMA-PCP features Da-TACOS ships, through the same error analysis.</small>
+              <strong>A fair Kannada baseline</strong>
+              <small>The untuned model with a repetition penalty or beam search, scored by the same rules.</small>
             </li>
             <li>
               <span>02</span>
-              <strong>Fused Stage 1</strong>
-              <small>Tune window count, length and fusion weight on calibration works; only one setting has been tried.</small>
+              <strong>Quarter tones that count</strong>
+              <small>Judged by the steps between the notes, not by the tuning.</small>
             </li>
             <li>
               <span>03</span>
-              <strong>Local alignment</strong>
-              <small>Try Qmax-style local alignment against subsequence DTW for covers with changed structure.</small>
+              <strong>A stronger cover song baseline</strong>
+              <small>MOVE or Re-MOVE on the CREMA-PCP features Da-TACOS ships, through the same error analysis.</small>
             </li>
           </ul>
         </section>
 
+        <section aria-labelledby="active-projects">
+          <p class="section-label" role="heading" aria-level="2" id="active-projects">Everything else</p>
+          <div class="now-grid">
+            <div class="now-block">
+              <h3><a href="projects/nodus/">NODUS</a></h3>
+              <p>Live. A company memory: lessons from past failures stored as patterns in a FalkorDB graph, checked against every new plan. It names the one step that would repeat a failure.</p>
+            </div>
+            <div class="now-block">
+              <h3><a href="projects/vcp-screener/">Coil</a></h3>
+              <p>Live and in daily use for my own swing trades. Every night it scans every listed NSE stock and lays out a trade plan for the few that are left.</p>
+            </div>
+          </div>
+        </section>
+
         <section aria-labelledby="reading">
-          <p class="section-label" role="heading" aria-level="2" id="reading">Reading</p>
+          <p class="section-label" role="heading" aria-level="2" id="reading">Papers behind this work</p>
           <ul class="now-list">
-            <li>Serr&agrave; et al. 2008 on chroma binary similarity and local alignment for cover detection.</li>
-            <li>Da-TACOS (Yesiler et al. 2019) for dataset structure, cliques, distractors, and benchmark discipline.</li>
-            <li>Doras &amp; Peeters 2020 on prototypical triplet loss and cover detection as retrieval.</li>
-            <li>M&uuml;ller, <em>Fundamentals of Music Processing</em>, Ch. 3 on audio features and DTW.</li>
-            <li>Smucker et al. 2007 on significance testing, so I stop mistaking noise for progress.</li>
+            <li>Radford et al. 2022, Whisper: the speech model I fine-tune and build on.</li>
+            <li>Hu et al. 2021, LoRA: how to train a small part of a big model.</li>
+            <li>Conneau et al. 2022, FLEURS: where the Kannada clips come from.</li>
+            <li>Copet et al. 2023, MusicGen: the music model I&rsquo;m testing.</li>
+            <li>D&eacute;fossez et al. 2022, EnCodec: the audio codec inside it.</li>
+            <li>de Cheveign&eacute; &amp; Kawahara 2002, YIN: how I find the pitch of a note.</li>
+            <li>Yesiler et al. 2019, Da-TACOS: the cover song benchmark.</li>
+            <li>Serr&agrave; et al. 2008, on chroma and local alignment for cover songs.</li>
+            <li>Smucker et al. 2007, on significance testing, so I stop mistaking noise for progress.</li>
           </ul>
         </section>
 
@@ -182,19 +171,19 @@
           <p class="section-label" role="heading" aria-level="2" id="milestones">Milestones</p>
           <ul class="roadmap-list">
             <li>
-              <span>Cover Song Retrieval</span>
-              <strong>Four benchmark runs and error analysis</strong>
-              <small>Done: classical baseline, learned encoder, hybrid reranking, hubness correction, and bootstrap intervals on the full benchmark.</small>
+              <span>Pitch Fidelity Study</span>
+              <strong>Confirmation run</strong>
+              <small>Done: 80 clips and 2,000 notes, with the rules set before the run.</small>
             </li>
             <li>
-              <span>Cover Song Retrieval</span>
-              <strong>Stronger baseline comparison</strong>
-              <small>Next: MOVE or Re-MOVE on CREMA-PCP features, compared on the same protocol.</small>
+              <span>Pitch Fidelity Study</span>
+              <strong>Draft paper</strong>
+              <small>Next: aimed at ISMIR 2027.</small>
             </li>
             <li>
-              <span>Audio Explorer</span>
-              <strong>Pipeline write-up</strong>
-              <small>Done: a public guide to waveform, spectrogram, Mel, MFCC, and beat tracking.</small>
+              <span>Kannada Speech Recognition</span>
+              <strong>First fine-tune</strong>
+              <small>Done: 200 held-out clips, scored by rules that keep the vowels.</small>
             </li>
           </ul>
         </section>

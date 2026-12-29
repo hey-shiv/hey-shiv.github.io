@@ -3303,3 +3303,69 @@ body.home .hero p.entry-identity { font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.8
   .hero:not(.detail-hero) { padding-bottom: 1.9rem; }
   .back-links { margin-bottom: 0; }
 }
+
+/* ==========================================================================
+   Speech and music projects: a score on its whole scale, a before and after,
+   words and what is left of them, and the scale you can hear.
+   ========================================================================== */
+.score-chart { display: grid; gap: var(--s5); margin: var(--s7) 0; padding: 0; list-style: none; }
+.score-chart li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 7.4rem; align-items: center; gap: var(--s5); margin: 0; padding: 0; }
+.score-chart li::before { content: none; }
+.score-chart strong { color: var(--heading-soft); font-size: 0.93rem; font-weight: 600; line-height: 1.3; }
+.score-chart strong small { display: block; color: var(--text-muted); font-size: 0.8rem; font-weight: 400; }
+.score-chart .track { position: relative; height: 12px; border-radius: 6px; background: var(--border); }
+.score-chart .track i { position: absolute; top: 0; bottom: 0; left: calc(var(--from) * 1%); width: calc((var(--to) - var(--from)) * 1%); border-radius: 6px; background: var(--text-muted); }
+.score-chart .is-main .track i { background: var(--signal); }
+/* before and after: a ring where it was, a dot where it went */
+.score-chart .move { height: 2px; border-radius: 0; }
+.score-chart .move i { opacity: 0.55; border-radius: 0; }
+.score-chart .move::before, .score-chart .move::after { content: ""; position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; transform: translate(-50%, -50%); }
+.score-chart .move::before { left: calc(var(--was) * 1%); border: 2px solid var(--text-muted); background: var(--bg); }
+.score-chart .move::after { left: calc(var(--is) * 1%); width: 13px; height: 13px; background: var(--text-muted); }
+.score-chart .is-main .move::after { background: var(--signal); }
+.score-chart b { color: var(--heading); font-family: var(--font-mono); font-size: 0.86rem; font-weight: 500; letter-spacing: -0.02em; text-align: right; white-space: nowrap; }
+.score-ends { display: flex; justify-content: space-between; margin: calc(-1 * var(--s5)) calc(7.4rem + var(--s5)) var(--s7) calc(11rem + var(--s5)); color: var(--text-muted); font-family: var(--font-mono); font-size: 0.75rem; }
+
+.glyph-table { width: 100%; max-width: 37rem; margin: var(--s7) 0; border-collapse: collapse; }
+.glyph-table th { padding: 0 var(--s5) var(--s3) 0; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; text-align: left; }
+.glyph-table td { padding: var(--s4) var(--s5) var(--s4) 0; border-top: 1px solid var(--border); vertical-align: middle; }
+.glyph-table [lang="kn"] { color: var(--heading); font-size: 1.7rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.glyph-table .is-same { color: var(--signal); }
+
+.squeeze { margin: var(--s7) 0; padding: var(--s6); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.squeeze svg { display: block; width: 100%; height: auto; overflow: visible; }
+.squeeze .key { stroke: var(--border-strong); stroke-width: 1.5; }
+.squeeze .was { fill: none; stroke: var(--text-muted); stroke-width: 2; }
+.squeeze .is { fill: var(--signal); }
+.squeeze .is.on { fill: var(--heading); }
+.squeeze label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--s5); margin: var(--s6) 0 0; color: var(--heading-soft); font-weight: 600; }
+.squeeze output { font-family: var(--font-mono); font-weight: 500; }
+.squeeze input { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--signal); cursor: pointer; }
+.squeeze-marks { position: relative; height: 2.4rem; margin: 0 8px; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.75rem; }
+.squeeze-marks span { position: absolute; top: 0; left: calc(var(--from) * 1%); width: calc((var(--to) - var(--from)) * 1%); border-top: 3px solid var(--text-muted); }
+.squeeze-marks span.is-main { border-color: var(--signal); }
+.squeeze-marks em { position: absolute; top: 0.35rem; left: 0; font-style: normal; white-space: nowrap; }
+.squeeze-acts { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s4); }
+.squeeze button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: none; color: var(--heading-soft); font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.squeeze button.is-play { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+.squeeze button:hover { border-color: var(--accent); }
+.squeeze figcaption { margin-top: var(--s5); color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; }
+
+.more-sound { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.more-sound li { margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.more-sound li::before { content: none; }
+.more-sound a { display: flex; justify-content: space-between; gap: var(--s5); padding: var(--s5) 0; color: var(--heading-soft); font-weight: 600; text-decoration: none; }
+.more-sound a:hover { color: var(--accent); }
+.more-sound a span { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; }
+
+@media (max-width: 760px) {
+  .score-chart li { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s3) var(--s5); }
+  .score-chart .track { grid-column: 1 / -1; grid-row: 2; }
+  .score-chart .move { margin: 6px 7px; }
+  .score-ends { margin: calc(-1 * var(--s5)) 0 var(--s7); font-size: 0.8rem; }
+  .squeeze { padding: var(--s5); }
+  .squeeze-marks, .more-sound a span, .glyph-table th { font-size: 0.8rem; }
+  .glyph-table { font-size: 0.92rem; line-height: 1.35; }
+  .glyph-table [lang="kn"] { font-size: 1.2rem; }
+  .glyph-table :is(th, td) { padding-right: var(--s4); }
+}

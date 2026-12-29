@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Does a music model keep a scale that isn&rsquo;t on the piano? MusicGen-small squeezes microtonal scales onto piano tuning, and the loss comes from the language model, not the codec. In progress, aimed at ISMIR 2027."
+    />
+    <meta property="og:title" content="Pitch Fidelity Study — Shivashant Manohar" />
+    <meta property="og:description" content="Does a music model keep a scale that isn&rsquo;t on the piano? MusicGen-small squeezes microtonal scales onto piano tuning, and the loss comes from the language model, not the codec. In progress, aimed at ISMIR 2027." />
+    <meta property="og:image" content="https://hey-shiv.github.io/assets/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Pitch Fidelity Study — Shivashant Manohar</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("site-theme-v2");
+          var theme = saved || "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {}
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="../../assets/favicon.png" />
+    <link rel="stylesheet" href="../../assets/site.css?v=4" />
+    <link rel="preload" href="../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div class="container">
+      <header class="site-header">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../../index.html" class="nav-logo" aria-label="Shivashant, home">Shivashant</a>
+          <a href="../../index.html#work" class="nav-work" aria-current="true">Work</a>
+          <a href="../../resume/">Professional<span class="nav-word"> r&eacute;sum&eacute;</span></a>
+          <a href="../../writings/" class="nav-writings">Writings</a>
+          <a href="../../creative-resume/" class="nav-creative">&#10022; Creative<span class="nav-word"> r&eacute;sum&eacute;</span></a>
+        </nav>
+        <ul class="nav-social" aria-label="Social links">
+          <li><a href="https://github.com/hey-shiv" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
+          <li><a href="https://linkedin.com/in/shivashant" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S.02 4.88.02 3.5 1.13 1 2.5 1s2.48 1.12 2.48 2.5zM.4 8h4.2v14H.4V8zm7.2 0h4v1.9h.06c.56-1.06 1.93-2.18 3.97-2.18 4.25 0 5.03 2.8 5.03 6.43V22h-4.2v-6.93c0-1.65-.03-3.78-2.3-3.78-2.3 0-2.66 1.8-2.66 3.66V22H7.6V8z"/></svg></a></li>
+          <li><a href="https://x.com/hey_shivv" target="_blank" rel="noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
+          <li><a href="https://medium.com/@shivashant.personal" target="_blank" rel="noreferrer" aria-label="Medium" title="Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="currentColor" cx="6.8" cy="12" r="6.6"/><ellipse fill="currentColor" cx="17.4" cy="12" rx="3.3" ry="6.2"/><ellipse fill="currentColor" cx="22.6" cy="12" rx="1.2" ry="5.6"/></svg></a></li>
+          <li><a href="mailto:shivashant.work@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.6 6.4 8.4 6.4 8.4-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a></li>
+        </ul>
+      </header>
+
+      <main>
+        <div class="back-links">
+          <a href="../../index.html">Work</a> / <a href="../../index.html#pitch">Pitch Fidelity Study</a>
+        </div>
+
+        <section class="hero detail-hero">
+          <p class="eyebrow">Project / Pitch Fidelity Study</p>
+          <h1>Play a music model a scale that isn&rsquo;t on the piano. Does it keep it?</h1>
+          <p class="statement">
+            A piano has twelve notes to an octave, and a lot of music lives between them. I give MusicGen-small melodies whose every pitch I know exactly, let it carry on, and measure each new note. So far the answer is no. It squeezes the scale toward the piano.
+          </p>
+          <ul class="detail-meta" aria-label="Project metadata">
+            <li>Music generation</li>
+            <li>Evaluation</li>
+            <li>Microtonal scales</li>
+            <li>In progress</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://huggingface.co/facebook/musicgen-small" target="_blank" rel="noreferrer">The model: MusicGen-small <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </section>
+
+        <section aria-labelledby="result">
+          <p class="section-label" role="heading" aria-level="2" id="result">Result so far</p>
+          <div class="metric-strip metric-strip-large" role="group" aria-label="Pitch fidelity results">
+            <span><strong>0.37&ndash;0.65</strong> of the scale lost by the whole model</span>
+            <span><strong>0.04&ndash;0.07</strong> lost by its codec alone</span>
+            <span><strong>87%</strong> of a whole-melody shift kept</span>
+            <span><strong>2,000</strong> notes in the confirmation run</span>
+          </div>
+          <ul class="score-chart">
+            <li><strong>Codec alone<small>EnCodec, in and out</small></strong><span class="track" style="--from: 4; --to: 7"><i></i></span><b>0.04&ndash;0.07</b></li>
+            <li class="is-main"><strong>Whole model<small>MusicGen-small</small></strong><span class="track" style="--from: 37; --to: 65"><i></i></span><b>0.37&ndash;0.65</b></li>
+          </ul>
+          <p class="score-ends" aria-hidden="true"><span>0 = kept</span><span>1 = lost</span></p>
+          <p>
+            The score runs from 0, the scale is kept, to 1, it&rsquo;s lost to piano tuning. The bars show the range over the three scales I tested. The same melodies through the audio codec alone come out almost untouched, so the scale gets lost in the language model.
+          </p>
+          <p>
+            It isn&rsquo;t deaf. When I shift a whole melody up or down, it keeps 87% of the shift. It hears where a melody sits. It just doesn&rsquo;t keep the spacing inside it.
+          </p>
+        </section>
+
+        <section aria-labelledby="hear">
+          <p class="section-label" role="heading" aria-level="2" id="hear">Hear it</p>
+          <figure class="squeeze" data-squeeze hidden>
+            <svg viewBox="0 0 640 232" role="img" aria-label="Eight notes of a scale drawn between the lines of a piano&rsquo;s keys. The slider moves each note toward its nearest line."></svg>
+            <label for="lost"><span>How much of the scale is lost</span><output for="lost">0.00</output></label>
+            <input id="lost" type="range" min="0" max="1" step="0.01" value="0" />
+            <div class="squeeze-marks" aria-hidden="true"><span style="--from: 4; --to: 7"><em>codec alone</em></span><span class="is-main" style="--from: 37; --to: 65"><em>MusicGen-small</em></span></div>
+            <div class="squeeze-acts">
+              <button type="button" class="is-play">Play it</button>
+              <button type="button" data-to="0">The scale</button>
+              <button type="button" data-to="0.5">Like MusicGen</button>
+              <button type="button" data-to="1">The piano</button>
+            </div>
+            <figcaption>Made in your browser to show the idea, not the model&rsquo;s own output. Each note moves that share of the way to the nearest piano key. Drag while it plays.</figcaption>
+          </figure>
+          <noscript><p>With scripts on, there is a slider here that plays a scale and squeezes it onto the piano.</p></noscript>
+        </section>
+
+        <section aria-labelledby="how">
+          <p class="section-label" role="heading" aria-level="2" id="how">How I measure it</p>
+          <ul class="lab-note-list">
+            <li><strong>Known melodies</strong><span>The model continues melodies whose every pitch I set myself, so I know what it should have kept.</span></li>
+            <li><strong>Every new note</strong><span>A YIN pitch tracker finds it and its harmonic peaks refine it. On clean test tones the error is under 0.01 cents, and a cent is a hundredth of a piano key.</span></li>
+            <li><strong>The codec, alone</strong><span>The same melodies go through EnCodec without the language model, to see which half loses the scale.</span></li>
+            <li><strong>Rules first</strong><span>I set the metric, the exclusion rules and the pass mark before the confirmation run: 80 clips, 2,000 notes. The 95% intervals of all three scales cleared the mark.</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="teach">
+          <p class="section-label" role="heading" aria-level="2" id="teach">Can it be taught?</p>
+          <p>
+            I fine-tuned it separately on 300 quarter-tone clips with LoRA (10.6 million parameters, 1.8% of the model). One number looked great. The other two told the truth.
+          </p>
+          <ul class="score-chart">
+            <li class="is-main"><strong>Quarter tones, from a text prompt<small>looks like it worked</small></strong><span class="track move" style="--from: 18; --to: 79.1; --was: 18; --is: 79.1"><i></i></span><b>6.3 &rarr; 27.7%</b></li>
+            <li><strong>Steps between notes<small>a check that ignores the tuning</small></strong><span class="track move" style="--from: 42.9; --to: 49.1; --was: 42.9; --is: 49.1"><i></i></span><b>15.0 &rarr; 17.2%</b></li>
+            <li><strong>Quarter tones, carrying on a melody<small>got worse</small></strong><span class="track move" style="--from: 37.4; --to: 47.1; --was: 47.1; --is: 37.4"><i></i></span><b>16.5 &rarr; 13.1%</b></li>
+          </ul>
+          <p class="score-ends" aria-hidden="true"><span>0%</span><span>35%</span></p>
+          <p>
+            So the tuning drifted. The model didn&rsquo;t learn to play quarter tones.
+          </p>
+        </section>
+
+        <section aria-labelledby="bug">
+          <p class="section-label" role="heading" aria-level="2" id="bug">My ruler was off</p>
+          <p>
+            My first grid assumed that A is always 440 Hz. It misread a plain twelve-tone control by a median of 34.6 cents, a third of a piano key. Working out the tuning clip by clip fixed it.
+          </p>
+        </section>
+
+        <section aria-labelledby="next">
+          <p class="section-label" role="heading" aria-level="2" id="next">Where it stands</p>
+          <p>
+            In progress. A draft paper is aimed at ISMIR 2027 and hasn&rsquo;t been submitted yet. The quarter-tone training was a single run on synthetic clips with one timbre, and there has been no listening test.
+          </p>
+          <p>
+            Tools: Python, PyTorch, Hugging Face Transformers, MusicGen, EnCodec, pitch tracking and bootstrap confidence intervals.
+          </p>
+        </section>
+
+        <section aria-labelledby="more">
+          <p class="section-label" role="heading" aria-level="2" id="more">Also about sound</p>
+          <ul class="more-sound">
+            <li><a href="../kannada-speech-recognition/">Kannada Speech Recognition<span>Whisper, LoRA</span></a></li>
+            <li><a href="../cover-song-retrieval/">Cover Song Retrieval<span>chroma, alignment</span></a></li>
+            <li><a href="../podcast-speech-pipeline/">Podcast Speech Pipeline<span>speech-to-text, speaker labels</span></a></li>
+          </ul>
+        </section>
+
+      </main>
+
+      <footer>
+        <p>Bengaluru, India / shivashant.work@gmail.com</p>
+      </footer>
+    </div>
+    <script src="../../assets/site.js?v=7" defer></script>
+    <script>
+      // The slider you can hear: a scale, and every note's share of the way to the nearest piano key.
+      (function () {
+        var box = document.querySelector("[data-squeeze]");
+        var Audio = window.AudioContext || window.webkitAudioContext;
+        if (!box || !Audio) return;
+        box.hidden = false;
+        var scale = [0, 165, 345, 498, 702, 865, 1045, 1200];              // cents above the first note; a piano key is 100
+        var tune = [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 0];
+        var svg = box.querySelector("svg"), slider = box.querySelector("input"), out = box.querySelector("output"), play = box.querySelector(".is-play");
+        var dots = [], ctx = null, drone = null, timer = 0, step = 0;
+        function draw(name, at) {
+          var e = document.createElementNS("http://www.w3.org/2000/svg", name);
+          for (var k in at) e.setAttribute(k, at[k]);
+          return svg.appendChild(e);
+        }
+        function y(cents) { return 218 - cents * 0.17; }
+        function x(i) { return 44 + i * 79; }
+        function now(i) { return scale[i] + (Math.round(scale[i] / 100) * 100 - scale[i]) * slider.value; }
+        for (var c = 0; c <= 1200; c += 100) draw("path", { "class": "key", d: "M0 " + y(c) + "H640" });
+        scale.forEach(function (cents, i) {
+          dots.push(draw("circle", { "class": "is", cx: x(i), r: 8 }));
+          draw("circle", { "class": "was", cx: x(i), cy: y(cents), r: 8 });
+        });
+        function show() {
+          out.textContent = Number(slider.value).toFixed(2);
+          dots.forEach(function (d, i) { d.setAttribute("cy", y(now(i))); });
+        }
+        function tone(cents, base, loud, long, soft) {
+          var gain = ctx.createGain(), at = ctx.currentTime + 0.02;
+          gain.gain.setValueAtTime(0.0001, at);
+          gain.gain.exponentialRampToValueAtTime(loud, at + soft);
+          gain.gain.exponentialRampToValueAtTime(0.0001, at + long);
+          gain.connect(ctx.destination);
+          [1, 0.45, 0.22, 0.1].forEach(function (v, k) {
+            var o = ctx.createOscillator(), g = ctx.createGain();
+            o.frequency.value = base * Math.pow(2, cents / 1200) * (k + 1);
+            g.gain.value = v;
+            o.connect(g); g.connect(gain); o.start(at); o.stop(at + long + 0.05);
+          });
+          return gain;
+        }
+        function stop() {
+          clearTimeout(timer); timer = 0;
+          dots.forEach(function (d) { d.classList.remove("on"); });
+          if (drone) { drone.gain.cancelScheduledValues(ctx.currentTime); drone.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.12); drone = null; }
+          play.textContent = "Play it";
+        }
+        function next() {
+          if (step >= tune.length) { stop(); return; }
+          var i = tune[step++];
+          dots.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+          tone(now(i), 220, 0.16, step === tune.length ? 1.6 : 0.7, 0.012);
+          timer = setTimeout(next, step === tune.length ? 1200 : 330);
+        }
+        play.addEventListener("click", function () {
+          if (timer) { stop(); return; }
+          ctx = ctx || new Audio();
+          if (ctx.resume) ctx.resume();
+          step = 0;
+          drone = tone(0, 110, 0.05, 7.5, 0.4);                            // one low note to hold the others against
+          play.textContent = "Stop";
+          next();
+        });
+        slider.addEventListener("input", show);
+        box.querySelectorAll("[data-to]").forEach(function (b) {
+          b.addEventListener("click", function () { slider.value = b.getAttribute("data-to"); show(); if (!timer) play.click(); });
+        });
+        show();
+      })();
+    </script>
+  </body>
+</html>

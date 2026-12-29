@@ -1,5 +1,5 @@
 /* ==========================================================================
-   swipe.js — on phones the four flagship cards are one deck.
+   swipe.js — on phones the project cards are one deck.
    --------------------------------------------------------------------------
    One card at a time, moved sideways with a thumb, the arrows or the dots.
    The next card pours in over the one you hold, like a liquid with a coral

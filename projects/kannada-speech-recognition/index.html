@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A LoRA fine-tune of Whisper-small for Kannada: 11.3% character error rate on 200 held-out clips, and why the usual scorer was throwing the vowels away."
+    />
+    <meta property="og:title" content="Kannada Speech Recognition — Shivashant Manohar" />
+    <meta property="og:description" content="A LoRA fine-tune of Whisper-small for Kannada: 11.3% character error rate on 200 held-out clips, and why the usual scorer was throwing the vowels away." />
+    <meta property="og:image" content="https://hey-shiv.github.io/assets/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Kannada Speech Recognition — Shivashant Manohar</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("site-theme-v2");
+          var theme = saved || "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {}
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="../../assets/favicon.png" />
+    <link rel="stylesheet" href="../../assets/site.css?v=4" />
+    <link rel="preload" href="../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div class="container">
+      <header class="site-header">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../../index.html" class="nav-logo" aria-label="Shivashant, home">Shivashant</a>
+          <a href="../../index.html#work" class="nav-work" aria-current="true">Work</a>
+          <a href="../../resume/">Professional<span class="nav-word"> r&eacute;sum&eacute;</span></a>
+          <a href="../../writings/" class="nav-writings">Writings</a>
+          <a href="../../creative-resume/" class="nav-creative">&#10022; Creative<span class="nav-word"> r&eacute;sum&eacute;</span></a>
+        </nav>
+        <ul class="nav-social" aria-label="Social links">
+          <li><a href="https://github.com/hey-shiv" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
+          <li><a href="https://linkedin.com/in/shivashant" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S.02 4.88.02 3.5 1.13 1 2.5 1s2.48 1.12 2.48 2.5zM.4 8h4.2v14H.4V8zm7.2 0h4v1.9h.06c.56-1.06 1.93-2.18 3.97-2.18 4.25 0 5.03 2.8 5.03 6.43V22h-4.2v-6.93c0-1.65-.03-3.78-2.3-3.78-2.3 0-2.66 1.8-2.66 3.66V22H7.6V8z"/></svg></a></li>
+          <li><a href="https://x.com/hey_shivv" target="_blank" rel="noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></li>
+          <li><a href="https://medium.com/@shivashant.personal" target="_blank" rel="noreferrer" aria-label="Medium" title="Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="currentColor" cx="6.8" cy="12" r="6.6"/><ellipse fill="currentColor" cx="17.4" cy="12" rx="3.3" ry="6.2"/><ellipse fill="currentColor" cx="22.6" cy="12" rx="1.2" ry="5.6"/></svg></a></li>
+          <li><a href="mailto:shivashant.work@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.6 6.4 8.4 6.4 8.4-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a></li>
+        </ul>
+      </header>
+
+      <main>
+        <div class="back-links">
+          <a href="../../index.html">Work</a> / <a href="../../index.html#kannada">Kannada Speech Recognition</a>
+        </div>
+
+        <section class="hero detail-hero">
+          <p class="eyebrow">Project / Kannada Speech Recognition</p>
+          <h1>How much Kannada can a small speech model write down?</h1>
+          <p class="statement">
+            I fine-tuned Whisper-small on 997 clips of Kannada, 3.64 hours in all, in 19.4 minutes on one free Colab GPU. On 200 clips it had never heard, it gets 11.3% of the characters wrong and 47.9% of the words. On the way I found out that the usual scorer was throwing the vowels away.
+          </p>
+          <ul class="detail-meta" aria-label="Project metadata">
+            <li>Speech recognition</li>
+            <li>LoRA</li>
+            <li>Kannada</li>
+            <li>December 2026</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://huggingface.co/datasets/google/fleurs" target="_blank" rel="noreferrer">Dataset: FLEURS <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://huggingface.co/openai/whisper-small" target="_blank" rel="noreferrer">Base model: Whisper-small <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </section>
+
+        <section aria-labelledby="result">
+          <p class="section-label" role="heading" aria-level="2" id="result">Result</p>
+          <div class="metric-strip metric-strip-large" role="group" aria-label="Kannada results">
+            <span><strong>11.3%</strong> of characters wrong</span>
+            <span><strong>47.9%</strong> of words wrong</span>
+            <span><strong>200</strong> held-out test clips</span>
+            <span><strong>19.4 min</strong> of training, one free T4</span>
+          </div>
+          <ul class="score-chart">
+            <li class="is-main"><strong>Characters<small>character error rate</small></strong><span class="track" style="--from: 0; --to: 11.3"><i></i></span><b>11.3%</b></li>
+            <li><strong>Words<small>word error rate</small></strong><span class="track" style="--from: 0; --to: 47.9"><i></i></span><b>47.9%</b></li>
+          </ul>
+          <p class="score-ends" aria-hidden="true"><span>0% wrong</span><span>100% wrong</span></p>
+          <p>
+            I lead with characters, not words. Kannada builds long words by gluing pieces onto the end, and one wrong character fails the whole word. That&rsquo;s how 11.3% of the characters turns into 47.9% of the words.
+          </p>
+        </section>
+
+        <section aria-labelledby="mistakes">
+          <p class="section-label" role="heading" aria-level="2" id="mistakes">Three of its real mistakes</p>
+          <table class="glyph-table">
+            <thead><tr><th scope="col">said</th><th scope="col">written down</th><th scope="col">what went wrong</th></tr></thead>
+            <tbody>
+              <tr><td lang="kn">ಫಲಿತಾಂಶವಾಗಿ</td><td lang="kn"><span class="is-same">ಪ</span>ಲಿತಾಂಶವಾಗಿ</td><td>lost the breath in &ldquo;ph&rdquo;</td></tr>
+              <tr><td lang="kn">ಸಂಘಟನೆಯು</td><td lang="kn">ಸಂ<span class="is-same">ಗ</span>ಟನೆಯು</td><td>lost the breath in &ldquo;gh&rdquo;</td></tr>
+              <tr><td lang="kn">ಎಂದು</td><td lang="kn">ಎಂ<span class="is-same">ತು</span></td><td>heard &ldquo;d&rdquo; as &ldquo;t&rdquo;</td></tr>
+            </tbody>
+          </table>
+          <p>
+            One letter each, and each time the whole word counts as wrong.
+          </p>
+        </section>
+
+        <section aria-labelledby="vowels">
+          <p class="section-label" role="heading" aria-level="2" id="vowels">The scorer that ate the vowels</p>
+          <p>
+            Before errors are counted, both texts get cleaned up: capitals and punctuation go. Whisper&rsquo;s default cleanup also throws out everything Unicode files under &ldquo;marks&rdquo;. In English you&rsquo;d never notice. In Kannada, the marks are the vowel signs, and the virama that joins two consonants.
+          </p>
+          <table class="glyph-table">
+            <thead><tr><th scope="col">written</th><th scope="col">meaning</th><th scope="col">what the scorer saw</th></tr></thead>
+            <tbody>
+              <tr><td lang="kn">ಕನ್ನಡ</td><td>Kannada</td><td lang="kn" class="is-same">ಕನ ನಡ</td></tr>
+              <tr><td lang="kn">ಕನ್ನಡಿ</td><td>mirror</td><td lang="kn" class="is-same">ಕನ ನಡ</td></tr>
+              <tr><td lang="kn">ಮಾತು</td><td>speech</td><td lang="kn">ಮ ತ</td></tr>
+            </tbody>
+          </table>
+          <p>
+            To that scorer, &ldquo;Kannada&rdquo; and &ldquo;mirror&rdquo; are the same word. A model could mix them up and still get full marks. So I wrote my own cleanup. It puts every character into one standard form (Unicode NFC) and leaves the vowels alone.
+          </p>
+        </section>
+
+        <section aria-labelledby="setup">
+          <p class="section-label" role="heading" aria-level="2" id="setup">The setup</p>
+          <ul class="lab-note-list">
+            <li><strong>Model</strong><span>openai/whisper-small</span></li>
+            <li><strong>Method</strong><span>LoRA with rank 32 and alpha 64, on the q, k, v and out_proj layers</span></li>
+            <li><strong>Trained</strong><span>7.08 million parameters, 2.8% of the model</span></li>
+            <li><strong>Data</strong><span>997 Kannada clips from FLEURS, 3.64 hours</span></li>
+            <li><strong>Run</strong><span>400 steps, effective batch size 16, learning rate 0.001</span></li>
+            <li><strong>Tools</strong><span>Python, PyTorch, Hugging Face Transformers, PEFT, jiwer</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="limits">
+          <p class="section-label" role="heading" aria-level="2" id="limits">What I don&rsquo;t claim</p>
+          <p>
+            There&rsquo;s no before-and-after number on this page. With greedy decoding, the untuned model got stuck on one syllable and repeated it until it ran out of room. Beating that would look like a huge win and prove nothing. A fair &ldquo;before&rdquo; needs a repetition penalty or beam search.
+          </p>
+          <p>
+            It&rsquo;s also one run with one seed, on people reading sentences aloud. I haven&rsquo;t tried it on noisy recordings or everyday conversation.
+          </p>
+        </section>
+
+        <section aria-labelledby="more">
+          <p class="section-label" role="heading" aria-level="2" id="more">Also about sound</p>
+          <ul class="more-sound">
+            <li><a href="../pitch-fidelity-study/">Pitch Fidelity Study<span>MusicGen, microtonal scales</span></a></li>
+            <li><a href="../cover-song-retrieval/">Cover Song Retrieval<span>chroma, alignment</span></a></li>
+            <li><a href="../podcast-speech-pipeline/">Podcast Speech Pipeline<span>speech-to-text, speaker labels</span></a></li>
+          </ul>
+        </section>
+
+      </main>
+
+      <footer>
+        <p>Bengaluru, India / shivashant.work@gmail.com</p>
+      </footer>
+    </div>
+    <script src="../../assets/site.js?v=7" defer></script>
+  </body>
+</html>
