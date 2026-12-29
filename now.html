@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="What Shivashant Manohar is working on now: whether music models keep the scale they hear, Kannada speech recognition, and a podcast transcription pipeline that runs on a laptop."
+      content="What Shivashant Manohar is working on now: a voice that lands one word on the right moment, whether music models keep the scale they hear, Kannada speech recognition, and a podcast transcription pipeline that runs on a laptop."
     />
     <title>Now — Shivashant Manohar</title>
     <script>
@@ -57,13 +57,21 @@
             <li>
               <span class="st-num">01</span>
               <div>
-                <h3><a href="projects/pitch-fidelity-study/">Does a music model keep the scale it hears?</a></h3>
-                <p>MusicGen-small doesn&rsquo;t. It squeezes microtonal scales toward piano tuning (0.37 to 0.65, where 1 is lost), and the loss comes from the language model, not the audio codec. A draft paper is aimed at ISMIR 2027.</p>
+                <h3><a href="index.html#zor">Zor, a voice that knows when</a></h3>
+                <p>One word of a spoken line lands exactly on the big moment: the drop of a song, a six in a cricket clip, a punchline. First comes a small web page where six voices, in six languages, follow a ball along a song.</p>
                 <span class="status-state" data-state="active">In progress</span>
               </div>
             </li>
             <li>
               <span class="st-num">02</span>
+              <div>
+                <h3><a href="projects/twelve-by-default/">Twelve by Default: does a music model keep the scale it hears?</a></h3>
+                <p>So far, MusicGen-small doesn&rsquo;t. It squeezes microtonal scales toward piano tuning (0.37 to 0.65, where 1 is lost), and the loss comes from the language model, not the audio codec. The main experiment comes in January, and the paper is aimed at ISMIR 2027.</p>
+                <span class="status-state" data-state="active">In progress</span>
+              </div>
+            </li>
+            <li>
+              <span class="st-num">03</span>
               <div>
                 <h3>Teaching it quarter tones</h3>
                 <p>Not there yet. LoRA training moved the tuning, but the steps between the notes barely changed. The number that looked great didn&rsquo;t survive a check that ignores the tuning.</p>
@@ -71,7 +79,7 @@
               </div>
             </li>
             <li>
-              <span class="st-num">03</span>
+              <span class="st-num">04</span>
               <div>
                 <h3><a href="projects/kannada-speech-recognition/">Kannada speech recognition</a></h3>
                 <p>Whisper-small, fine-tuned on 3.64 hours of Kannada: 11.3% of the characters wrong, 47.9% of the words, on 200 clips it had never heard. Still missing is a fair &ldquo;before&rdquo; to compare it with.</p>
@@ -79,7 +87,7 @@
               </div>
             </li>
             <li>
-              <span class="st-num">04</span>
+              <span class="st-num">05</span>
               <div>
                 <h3><a href="projects/podcast-speech-pipeline/">Podcasts, written down on my laptop</a></h3>
                 <p>A 68-minute episode at 6.3 times real time, with a time on every word and a name tag on every voice. 41 segments are marked for a second look.</p>
@@ -87,7 +95,7 @@
               </div>
             </li>
             <li>
-              <span class="st-num">05</span>
+              <span class="st-num">06</span>
               <div>
                 <h3><a href="https://github.com/hey-shiv/AgentAlign-Lab">AgentAlign, corrected</a></h3>
                 <p>On 25 December I took back my first numbers. Three test tasks passed even when the agent did nothing. Without them, the pass rate goes from 0.6% to 4.5%, a small and borderline gain. The models haven&rsquo;t been retrained on the fixed tasks.</p>
@@ -95,7 +103,7 @@
               </div>
             </li>
             <li>
-              <span class="st-num">06</span>
+              <span class="st-num">07</span>
               <div>
                 <h3><a href="projects/cover-song-retrieval/">Cover song identification on Da-TACOS</a></h3>
                 <p>Four runs on the full benchmark. The first lost to classical alignment by 4.5&times;, and the error analysis closed that to 1.11&times;. Published systems still score higher.</p>
@@ -171,14 +179,14 @@
           <p class="section-label" role="heading" aria-level="2" id="milestones">Milestones</p>
           <ul class="roadmap-list">
             <li>
-              <span>Pitch Fidelity Study</span>
+              <span>Twelve by Default</span>
               <strong>Confirmation run</strong>
               <small>Done: 80 clips and 2,000 notes, with the rules set before the run.</small>
             </li>
             <li>
-              <span>Pitch Fidelity Study</span>
-              <strong>Draft paper</strong>
-              <small>Next: aimed at ISMIR 2027.</small>
+              <span>Twelve by Default</span>
+              <strong>Main experiment</strong>
+              <small>Next: in January. The paper is aimed at ISMIR 2027.</small>
             </li>
             <li>
               <span>Kannada Speech Recognition</span>

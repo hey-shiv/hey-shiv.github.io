@@ -7,11 +7,11 @@
       name="description"
       content="Does a music model keep a scale that isn&rsquo;t on the piano? MusicGen-small squeezes microtonal scales onto piano tuning, and the loss comes from the language model, not the codec. In progress, aimed at ISMIR 2027."
     />
-    <meta property="og:title" content="Pitch Fidelity Study — Shivashant Manohar" />
+    <meta property="og:title" content="Twelve by Default — Shivashant Manohar" />
     <meta property="og:description" content="Does a music model keep a scale that isn&rsquo;t on the piano? MusicGen-small squeezes microtonal scales onto piano tuning, and the loss comes from the language model, not the codec. In progress, aimed at ISMIR 2027." />
     <meta property="og:image" content="https://hey-shiv.github.io/assets/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>Pitch Fidelity Study — Shivashant Manohar</title>
+    <title>Twelve by Default — Shivashant Manohar</title>
     <script>
       (function () {
         try {
@@ -48,20 +48,20 @@
 
       <main>
         <div class="back-links">
-          <a href="../../index.html">Work</a> / <a href="../../index.html#pitch">Pitch Fidelity Study</a>
+          <a href="../../index.html">Work</a> / <a href="../../index.html#twelve">Twelve by Default</a>
         </div>
 
         <section class="hero detail-hero">
-          <p class="eyebrow">Project / Pitch Fidelity Study</p>
+          <p class="eyebrow">Project / Twelve by Default</p>
           <h1>Play a music model a scale that isn&rsquo;t on the piano. Does it keep it?</h1>
           <p class="statement">
-            A piano has twelve notes to an octave, and a lot of music lives between them. I give MusicGen-small melodies whose every pitch I know exactly, let it carry on, and measure each new note. So far the answer is no. It squeezes the scale toward the piano.
+            A piano has twelve notes to an octave, and a lot of music lives between them. I give MusicGen-small melodies whose every pitch I know exactly, let it carry on, and measure each new note. So far the answer is no. It falls back on the piano: twelve by default.
           </p>
           <ul class="detail-meta" aria-label="Project metadata">
             <li>Music generation</li>
             <li>Evaluation</li>
             <li>Microtonal scales</li>
-            <li>In progress</li>
+            <li>Working on it now</li>
           </ul>
           <div class="project-links">
             <a href="https://huggingface.co/facebook/musicgen-small" target="_blank" rel="noreferrer">The model: MusicGen-small <span aria-hidden="true">&#8599;</span></a>
@@ -70,7 +70,7 @@
 
         <section aria-labelledby="result">
           <p class="section-label" role="heading" aria-level="2" id="result">Result so far</p>
-          <div class="metric-strip metric-strip-large" role="group" aria-label="Pitch fidelity results">
+          <div class="metric-strip metric-strip-large" role="group" aria-label="Results so far">
             <span><strong>0.37&ndash;0.65</strong> of the scale lost by the whole model</span>
             <span><strong>0.04&ndash;0.07</strong> lost by its codec alone</span>
             <span><strong>87%</strong> of a whole-melody shift kept</span>
@@ -143,7 +143,7 @@
         <section aria-labelledby="next">
           <p class="section-label" role="heading" aria-level="2" id="next">Where it stands</p>
           <p>
-            In progress. A draft paper is aimed at ISMIR 2027 and hasn&rsquo;t been submitted yet. The quarter-tone training was a single run on synthetic clips with one timbre, and there has been no listening test.
+            I&rsquo;m working on it now. The confirmation run is done, and the main experiment comes in January. A draft paper is aimed at ISMIR 2027 and hasn&rsquo;t been submitted yet. The quarter-tone training was a single run on synthetic clips with one timbre, and there has been no listening test.
           </p>
           <p>
             Tools: Python, PyTorch, Hugging Face Transformers, MusicGen, EnCodec, pitch tracking and bootstrap confidence intervals.
