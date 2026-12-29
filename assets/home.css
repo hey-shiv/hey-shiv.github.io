@@ -1057,6 +1057,7 @@ html:not(.js) .piano-sound { display: none; }
 .addr b { font-size: clamp(0.98rem, 4.55vw, 1.12rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.04em; }
 .stamps { position: absolute; top: 0.8rem; right: 0.8rem; display: flex; align-items: flex-start; }
 .stamp { width: auto; height: 4.9rem; filter: drop-shadow(0 1px 1px rgb(60 30 10 / 0.5)); }
+.stamp-low { height: 4.15rem; }                         /* printed wider than high */
 .stamp + .stamp { margin-left: 0.15rem; transform: rotate(3deg); }
 .postmark { position: absolute; top: -0.7rem; right: calc(100% - 2.65rem); width: 10.4rem; height: 6.6rem; color: #2a1a17; opacity: 0.8; mix-blend-mode: multiply; }
 .postmark text { fill: currentColor; font: 600 8.4px var(--mono); }
@@ -1099,7 +1100,7 @@ html:not(.js) .piano-sound { display: none; }
   line-height: 1.45;
 }
 .credit-line { grid-column: 1 / -1; display: grid; color: var(--ink-soft); font-size: 0.75rem; letter-spacing: -0.03em; }
-.credit-line a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.credit-line a { white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .to-top { grid-area: 1 / 2; display: inline-flex; align-items: center; min-height: 2.75rem; }
 .site-footer a:hover { color: var(--accent-text, var(--ink)); }
 
@@ -1114,6 +1115,7 @@ html:not(.js) .piano-sound { display: none; }
   .addr b { font-size: clamp(1.3rem, 2.05vw, 1.75rem); }
   .stamps { top: 1.4rem; right: 1.4rem; }
   .stamp { height: 8rem; }
+  .stamp-low { height: 6.8rem; }
   .postmark { top: -1rem; right: calc(100% - 4.4rem); width: 16rem; height: 10rem; }
   .copy { right: 3rem; bottom: 3.1rem; font-size: 0.9rem; }
   .site-footer { grid-template-columns: 1fr auto 1fr; }

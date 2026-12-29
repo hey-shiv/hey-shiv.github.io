@@ -314,17 +314,22 @@
     });
   });
   // The postmark on the envelope and the footer both show the time in Bengaluru.
+  // They change right with the minute, and catch up when a visitor comes back.
   var clocks = document.querySelectorAll("[data-clock]"), today = document.querySelector("[data-today]");
   if (clocks.length) {
     var fmt = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
     var day = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
-    var tickClock = function () {
+    var showTime = function () {
       var now = new Date();
       clocks.forEach(function (c) { c.textContent = fmt.format(now).toLowerCase(); });
       if (today) today.textContent = day.format(now).toUpperCase();
     };
-    tickClock();
-    setInterval(tickClock, 15000);
+    (function everyMinute() {
+      showTime();
+      setTimeout(everyMinute, 60020 - Date.now() % 60000);
+    })();
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) showTime(); });
+    window.addEventListener("pageshow", showTime);
   }
 
   /* ---- optional sound for the keyboard ------------------------------------ */
