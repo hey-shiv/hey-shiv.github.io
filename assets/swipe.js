@@ -1,16 +1,19 @@
 /* ==========================================================================
-   swipe.js — on phones the project cards are one deck.
+   swipe.js — the project cards are one deck, on every screen.
    --------------------------------------------------------------------------
-   One card at a time, moved sideways with a thumb or with the keys (keys.js).
+   One card at a time. Press a key (keys.js) or slide: with a thumb, with the
+   mouse on the picture side, with two fingers on a trackpad, or with the
+   orange marker under the deck.
+
    The next card pours in over the one you hold, like a liquid with a coral
    rim. Its edge bulges out to the thumb and stays with it, up and down too.
    Let go and it lands in a quarter of a second; pull it back and it flows out.
 
    The liquid is one fixed shape. It is drawn once and from then on only moved,
-   so a phone has nothing to redraw while a card is on its way.
+   so there is nothing to redraw while a card is on its way.
 
-   Only up to 760px. Wider than that, or without this script, the cards follow
-   each other down the page. Reduced motion gets a plain, quick cross-fade.
+   Without this script keys.js shows one card at a time. Reduced motion gets a
+   plain, quick cross-fade.
    ========================================================================== */
 
 (function () {
@@ -18,7 +21,7 @@
   var cards = stack ? Array.prototype.slice.call(stack.querySelectorAll(".case")) : [];
   if (cards.length < 2 || !window.PointerEvent) return;
 
-  var phone = window.matchMedia("(max-width: 760px)");
+  var wide = false;   // more than a phone: a slower, bigger wave
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
     !(window.CSS && CSS.supports && CSS.supports("clip-path", 'path("M0 0V1H1Z")'));    // too old for the liquid
 
@@ -46,6 +49,7 @@
   var NS = "http://www.w3.org/2000/svg";
   function icon(d) {
     var s = document.createElementNS(NS, "svg"), t = document.createElementNS(NS, "path");
+    s.setAttribute("viewBox", "0 0 24 24");
     s.setAttribute("aria-hidden", "true");
     t.setAttribute("d", d);
     s.appendChild(t);
@@ -56,7 +60,47 @@
     b.className = cls;
     return b;
   }
+  function button(label, d, run) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "swipe-go";
+    b.setAttribute("aria-label", label);
+    b.appendChild(icon(d));
+    b.addEventListener("click", run);
+    return b;
+  }
   var names = cards.map(function (c) { return c.querySelector(".case-title").textContent.trim(); });
+
+  /* ---- the slider under the deck -------------------------------------------- */
+  // An arrow on each side, a square for every card, and the orange marker that
+  // glides to the open one. Drag it, and the cards pour by.
+  var bar = box("swipe-bar"), rail = box("swipe-rail"), marker = document.createElement("b");
+  var prev = button("Previous project", "M19.5 12h-15M11 5.5 4.5 12l6.5 6.5", function () { turn(-1); });
+  var next = button("Next project", "M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5", function () { turn(1); });
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Slide through the projects");
+  rail.setAttribute("aria-hidden", "true");             // the keys and the arrows say the same out loud
+  rail.style.setProperty("--n", cards.length);
+  cards.forEach(function () { rail.appendChild(document.createElement("i")); });
+  rail.appendChild(marker);
+  [prev, rail, next].forEach(function (n) { bar.appendChild(n); });
+  function pick(e) {
+    var r = rail.getBoundingClientRect(), p = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
+    rail.style.setProperty("--at", (p * cards.length - 0.5).toFixed(3));       // under the finger, between two squares
+    show(Math.floor(p * cards.length));
+  }
+  var sliding = false;
+  rail.addEventListener("pointerdown", function (e) {
+    if (e.button || !e.isPrimary) return;
+    sliding = true;
+    rail.classList.add("is-held");
+    try { rail.setPointerCapture(e.pointerId); } catch (err) { /* already gone */ }
+    pick(e);
+  });
+  rail.addEventListener("pointermove", function (e) { if (sliding && e.isPrimary) pick(e); });
+  ["pointerup", "pointercancel"].forEach(function (n) {
+    rail.addEventListener(n, function () { sliding = false; rail.classList.remove("is-held"); mark(heading()); });
+  });
   var says = document.createElement("p");
   says.className = "sr-only";
   says.setAttribute("aria-live", "polite");
@@ -67,6 +111,7 @@
   var view = box("swipe-view"), tab = box("swipe-tab"), looks = [];
   var rims = cards.map(function () {
     var r = icon("");
+    r.removeAttribute("viewBox");
     r.setAttribute("class", "swipe-rim");
     return r;
   });
@@ -95,6 +140,7 @@
     looks = cards.map(function (c) { var s = getComputedStyle(c); return [s.backgroundColor, s.borderLeftColor]; });
     H = Math.max.apply(null, high);
     W = stack.offsetWidth;
+    wide = W > 720;
     step = W + GAP;
     edge = stack.offsetLeft;
     cards.forEach(function (c, i) {
@@ -113,6 +159,7 @@
     cards.forEach(function (c, i) {
       var here = i === at;
       panes[i].classList.toggle("is-here", here);
+      panes[i].classList.toggle("is-near", Math.abs(i - at) < 2);
       panes[i].style.opacity = "";
       if (here) {
         panes[i].style.transform = c.style.transform = "";
@@ -131,7 +178,12 @@
     if (look) { tab.style.backgroundColor = look[0]; tab.style.borderColor = look[1]; }
     mark(at);
   }
-  function mark(i) { stack.dispatchEvent(new CustomEvent("turn", { detail: i })); }      // the key goes down
+  function mark(i) {
+    if (!sliding) rail.style.setProperty("--at", i);
+    prev.setAttribute("aria-disabled", i === 0 ? "true" : "false");
+    next.setAttribute("aria-disabled", i === cards.length - 1 ? "true" : "false");
+    stack.dispatchEvent(new CustomEvent("turn", { detail: i }));      // the key goes down
+  }
   var said = 0;
   function say(i) { said = i; says.textContent = names[i]; }
   // A card that is put away shows its short text again next time.
@@ -155,7 +207,7 @@
   var slack = { x: 0, y: 0 };   // px the tip is off the thumb that caught it in flight
 
   function shape(tall) {
-    var size = Math.min(W, 460), r = 0.26 * size;
+    var size = wide ? 600 : Math.min(W, 460), r = 0.26 * size;
     deep = Math.round(0.3 * size);
     half = Math.ceil(tall) + 12;
     var x = deep + RIM * 1.5 + 2, end = "V" + 2 * half;
@@ -196,11 +248,12 @@
   function begin(i, px) {
     if (to >= 0 && to !== i) wait(to);
     to = i;
+    panes[i].classList.add("is-near");
     side = i > at ? 1 : -1;
     d = px || 0;
     v = slack.x = slack.y = 0;
     grip = held ? seen(thumb.x) + d : W - 70;
-    level = held ? thumb.y : stack.offsetHeight / 2;
+    level = held ? thumb.y : aim || stack.offsetHeight / 2;
     var tall = cards[at].offsetHeight;                         // longer, when its text is open
     if (half !== Math.ceil(tall) + 12) shape(tall);
     stack.classList.add("is-moving");
@@ -288,7 +341,9 @@
   var thumb = { x: 0, y: 0, left: 0, top: 0 };      // where it is on the deck
 
   stack.addEventListener("pointerdown", function (e) {
-    if (!on || !e.isPrimary || e.pointerType === "mouse") return;
+    if (!on || !e.isPrimary) return;
+    // The mouse holds a card by its pictures. Over the words it selects text.
+    if (e.pointerType === "mouse" && (e.button || !e.target.closest(".wall") || e.target.closest("a, button"))) return;
     down = { id: e.pointerId, x: e.clientX, y: e.clientY };
     trail = [];
   });
@@ -344,6 +399,26 @@
     release(speed > step * 0.75 || (d > step * 0.3 && speed > step * -0.4), speed);
     if (caught >= 0 && speed > step * 0.75) show(caught + side);          // one more flick before the last had landed
   }
+  stack.addEventListener("dragstart", function (e) { if (e.target.closest(".wall")) e.preventDefault(); });
+
+  // Two fingers sideways on a trackpad: one swipe, one card. What still rolls in
+  // after that is the trackpad's own momentum, until a new push comes.
+  var aim = 0, roll = { sum: 0, last: 0, size: 0, spent: false };
+  stack.addEventListener("wheel", function (e) {
+    var x = e.deltaX * (e.deltaMode ? 16 : 1), big = Math.abs(x);
+    if (!on || e.ctrlKey || big <= Math.abs(e.deltaY)) return;
+    e.preventDefault();                                          // not the browser's own way back
+    if (e.timeStamp - roll.last > 160 || (roll.spent && big > 14 && big > roll.size * 1.7)) { roll.sum = 0; roll.spent = false; }
+    roll.last = e.timeStamp;
+    roll.size = big;
+    if (roll.spent) return;
+    roll.sum += x;
+    if (Math.abs(roll.sum) < 36) return;
+    roll.spent = true;
+    aim = Math.max(60, Math.min(stack.offsetHeight - 60, e.clientY - stack.getBoundingClientRect().top));
+    turn(roll.sum > 0 ? 1 : -1);
+    aim = 0;
+  }, { passive: false });
   stack.addEventListener("pointerup", up);
   stack.addEventListener("pointercancel", up);
   // Without this Safari may start to scroll during a swipe, and Chrome takes the
@@ -372,7 +447,7 @@
       if (hint > 1.1) { hint = goal = 0; land(); }
     } else if (to >= 0 && !held) {
       // A critically damped spring: no wobble. It ends out of sight, still moving.
-      var pace = later < 0 ? PACE : PACE * 2, off = d - goal, c = (v + pace * off) * dt, e = Math.exp(-pace * dt);
+      var pace = (wide ? 0.72 : 1) * (later < 0 ? PACE : PACE * 2), off = d - goal, c = (v + pace * off) * dt, e = Math.exp(-pace * dt);
       d = goal + (off + c) * e;
       v = (v - pace * c) * e;
       if (goal > 0 ? tip() < gone() : d <= 0) land();
@@ -418,7 +493,8 @@
   function goTo(smooth) {
     // Its place in the layout: whatever is still moving on the screen does not count.
     for (var y = -(stack.room ? stack.room(cards[heading()]) : 74), el = stack; el; el = el.offsetParent) y += el.offsetTop;
-    window.scrollTo({ top: y, left: 0, behavior: smooth && !calm ? "smooth" : "instant" });
+    if (stack.go) stack.go(y, smooth);
+    else window.scrollTo({ top: y, left: 0, behavior: smooth && !calm ? "smooth" : "instant" });
   }
   function jump(i) {
     settle();
@@ -451,27 +527,10 @@
     cards.forEach(function (c, i) { panes[i].insertBefore(c, rims[i]); });
     stack.appendChild(view);
     stack.appendChild(tab);
-    stack.parentNode.insertBefore(says, stack.nextSibling);
+    stack.parentNode.insertBefore(bar, stack.nextSibling);
+    stack.parentNode.insertBefore(says, bar.nextSibling);
     measure();
     rest();
-  }
-  function stop() {
-    on = held = false;
-    down = null;
-    to = later = -1;
-    d = pull = tug = tuck = hint = 0;
-    clearTimeout(fitting);
-    view.style.transition = view.style.height = view.style.transform = "";
-    cards.forEach(function (c) {
-      c.classList.remove("is-lit");
-      c.style.transform = "";
-      c.inert = false;
-      c.removeAttribute("aria-hidden");
-      close(c);
-      stack.appendChild(c);
-    });
-    stack.classList.remove("is-swipe", "is-calm", "is-moving");
-    [view, tab, says].forEach(function (n) { n.remove(); });
   }
   function again() {
     if (!on || (W === stack.offsetWidth && !again.fonts)) return;
@@ -480,10 +539,7 @@
     rest();
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
-  function flip() { if (phone.matches && !on) start(); else if (!phone.matches && on) stop(); }
-
-  flip();
-  if (phone.addEventListener) phone.addEventListener("change", flip); else phone.addListener(flip);
+  start();
   window.addEventListener("resize", again);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { again.fonts = true; again(); again.fonts = false; });
   if (!calm && "IntersectionObserver" in window) {

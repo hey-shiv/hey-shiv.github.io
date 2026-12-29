@@ -3,8 +3,8 @@
    --------------------------------------------------------------------------
    Seven white keys are the seven projects, three black ones the small builds.
    Two black keys are still free. Press a key and its card is there, one at a
-   time. On phones the cards are a deck (swipe.js): a key turns the deck, and
-   a swipe presses the key.
+   time. The cards are a deck (swipe.js): a key turns the deck, and a slide
+   presses the key.
 
    Sound is off until the visitor switches it on.
 
@@ -133,9 +133,11 @@
   });
 
   /* ---- links to a card: the fan in the hero, other pages, the address -------- */
-  // It lands whole, with the pressed key still in sight above it.
+  // It lands whole, with the pressed key still in sight above it and the slider
+  // below.
   stack.room = function (card) {
-    var least = parseFloat(getComputedStyle(root).scrollPaddingTop) || 74, whole = window.innerHeight - card.offsetHeight - 16;
+    var bar = stack.parentNode.querySelector(".swipe-bar"), below = bar ? bar.getBoundingClientRect().bottom - stack.getBoundingClientRect().bottom : 0;
+    var least = parseFloat(getComputedStyle(root).scrollPaddingTop) || 74, whole = window.innerHeight - card.offsetHeight - below - 14;
     var most = stack.getBoundingClientRect().top - stack.closest("section").getBoundingClientRect().top + least;
     return Math.max(least, Math.min(whole, most));
   };

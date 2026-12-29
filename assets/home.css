@@ -651,6 +651,44 @@ html:not(.js) .piano-sound { display: none; }
 .stack.is-one > .case:not(.is-on) { display: none; }
 .case.is-new { animation: card-in 0.5s var(--ease); }
 @keyframes card-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* ------------------------------------------------------- the deck --- */
+/* With swipe.js the cards share one place and move sideways. The next one shows
+   its edge. The shadow belongs to the place, so it stays while a card goes out. */
+.work { overflow-x: hidden; overflow-x: clip; }
+.is-swipe { position: relative; display: block; isolation: isolate; touch-action: pan-y; touch-action: pan-y pinch-zoom; overscroll-behavior-x: contain; }
+.is-swipe::before { content: ""; position: absolute; inset: 0; border-radius: var(--radius); box-shadow: 0 30px 60px -40px rgba(42, 26, 23, 0.3); }
+.is-swipe::after { content: ""; position: absolute; inset: 0 calc(-1 * var(--pad)); z-index: -1; }
+.is-swipe .case { min-height: var(--tall); box-shadow: none; }
+.is-swipe .case, .swipe-pane, .swipe-tab { transform-origin: 0 0; }
+.is-swipe .is-near, .is-swipe .is-near > .case { will-change: transform; }
+/* It is cut 1px outside the card, so it never shaves the card's own corners. */
+.swipe-view { position: relative; border-radius: var(--radius); overflow: hidden; overflow: clip; overflow-clip-margin: 1px; }
+.swipe-pane { position: absolute; top: 0; left: 0; z-index: 2; width: 100%; clip-path: var(--cut); pointer-events: none; }
+.swipe-pane::before { content: ""; position: absolute; top: 0; left: 0; width: calc(100% + 24rem); height: calc(200vh + 200%); background: var(--paper); }
+.swipe-pane > .case { position: relative; }
+.swipe-rim { position: absolute; top: 0; left: 0; fill: var(--accent); }
+.swipe-pane.is-here { position: relative; z-index: 1; clip-path: none; pointer-events: auto; }
+.is-here::before, .is-here > .swipe-rim, .is-calm :is(.swipe-pane::before, .swipe-rim) { display: none; }
+.is-calm .swipe-pane { clip-path: none; }
+.swipe-tab { position: absolute; top: 0; left: calc(100% + 10px); width: calc(var(--pad) + var(--radius)); height: var(--tall); border: 1px solid; border-right: 0; border-radius: var(--radius) 0 0 var(--radius); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .is-swipe .wall { cursor: grab; -webkit-user-select: none; user-select: none; }
+  .is-swipe.is-moving .wall { cursor: grabbing; }
+}
+
+/* The slider: a square for every card, and the orange marker that glides. */
+.swipe-bar { display: flex; align-items: center; justify-content: center; gap: 0.8rem; margin-top: 1.1rem; }
+.swipe-go { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--paper-2); color: inherit; cursor: pointer; transition: opacity 0.25s, transform 0.25s var(--ease); }
+.swipe-go:active { transform: scale(0.92); }
+.swipe-go[aria-disabled="true"] { opacity: 0.35; }
+.swipe-go svg { width: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.swipe-rail { position: relative; display: grid; flex: 1; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); place-items: center; max-width: 34rem; height: 2.75rem; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.swipe-rail i { width: 0.42rem; height: 0.42rem; background: var(--ink); opacity: 0.28; }
+.swipe-rail b { position: absolute; top: 50%; left: calc((var(--at, 0) + 0.5) / var(--n) * 100%); width: 1.05rem; height: 1.05rem; margin: -0.525rem 0 0 -0.525rem; background: var(--accent); transition: left 0.42s var(--ease), transform 0.25s var(--ease); }
+.swipe-rail:hover b { transform: scale(1.15); }
+.swipe-rail.is-held { cursor: grabbing; }
+.swipe-rail.is-held b { transform: scale(1.35); transition: left 0.08s linear, transform 0.25s var(--ease); }
 .case {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
@@ -1090,6 +1128,8 @@ html:not(.js) .piano-sound { display: none; }
   .wall:not(.wall-solo) .plate-art, .case-mini .plate-art, #explorer .plate-art { width: min(100%, 19rem); }
   .wall:not(.wall-solo) .plate-data { width: min(100%, 19rem); margin: 0; }
   .wall-arrow, .scale-axis .ax { display: none; }
+  .is-swipe .case-mini .case-side { align-content: center; }
+  .is-swipe .case-mini .wall { justify-content: center; }
 }
 @media (min-width: 860.02px) and (max-width: 1100px) {
   .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-bottom: 9rem; }   /* room for the walker */
@@ -1381,25 +1421,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
   .js .is-whole > .more { display: none; }
 
-  /* The deck: with swipe.js running, the cards share one place and move
-     sideways. The next one shows its edge. The shadow belongs to the place, so
-     it stays while a card goes out. */
-  .work { overflow-x: hidden; overflow-x: clip; }
-  .is-swipe { position: relative; display: block; isolation: isolate; touch-action: pan-y; touch-action: pan-y pinch-zoom; }
-  .is-swipe::before { content: ""; position: absolute; inset: 0; border-radius: var(--radius); box-shadow: 0 30px 60px -40px rgba(42, 26, 23, 0.3); }
-  .is-swipe::after { content: ""; position: absolute; inset: 0 calc(-1 * var(--pad)); z-index: -1; }
-  .is-swipe .case { min-height: var(--tall); box-shadow: none; }
-  .is-swipe .case, .swipe-pane, .swipe-tab { transform-origin: 0 0; will-change: transform; }
-  /* It is cut 1px outside the card, so it never shaves the card's own corners. */
-  .swipe-view { position: relative; border-radius: var(--radius); overflow: hidden; overflow: clip; overflow-clip-margin: 1px; }
-  .swipe-pane { position: absolute; top: 0; left: 0; z-index: 2; width: 100%; clip-path: var(--cut); pointer-events: none; }
-  .swipe-pane::before { content: ""; position: absolute; top: 0; left: 0; width: calc(100% + 24rem); height: calc(200vh + 200%); background: var(--paper); }
-  .swipe-pane > .case { position: relative; }
-  .swipe-rim { position: absolute; top: 0; left: 0; fill: var(--accent); }
-  .swipe-pane.is-here { position: relative; z-index: 1; clip-path: none; pointer-events: auto; }
-  .is-here::before, .is-here > .swipe-rim, .is-calm :is(.swipe-pane::before, .swipe-rim) { display: none; }
-  .is-calm .swipe-pane { clip-path: none; }
-  .swipe-tab { position: absolute; top: 0; left: calc(100% + 10px); width: calc(var(--pad) + var(--radius)); height: var(--tall); border: 1px solid; border-right: 0; border-radius: var(--radius) 0 0 var(--radius); pointer-events: none; }
+  /* The deck on phones: every layer is ready, and the bars grow sideways. */
+  .is-swipe .case, .swipe-pane, .swipe-tab { will-change: transform; }
   .is-swipe .case :is(.bar, .hbar) i { transition: transform 0.5s var(--ease); }
   .is-swipe .case :is(.bar, .hbar):nth-child(2) i { transition-delay: 0.04s; }
   .is-swipe .case :is(.bar, .hbar):nth-child(3) i { transition-delay: 0.08s; }

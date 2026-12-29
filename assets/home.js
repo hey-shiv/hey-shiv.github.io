@@ -413,7 +413,7 @@
       toGoal = place < 2 || Math.abs(goal.getBoundingClientRect().top - edge) < 100;
     };
     var after = function () {
-      if (goal.closest(".is-swipe")) return;
+      if (goal.closest(".is-swipe") && window.innerWidth <= 760) return;
       if (toGoal) {
         window.scrollTo({ top: 0, behavior: "instant" });
         // Its place in the layout: on the screen it may still be rising into view.
