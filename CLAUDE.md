@@ -6,4 +6,5 @@
 - Paintings are public domain, sharp, and named on their label.
 - The opening line is plain text, with no design around it: "Music lessons for machines." and "No ears needed."
 - **The projects are a keyboard,** picked by the owner to keep the page short. White keys are projects, black keys are small builds, and two black keys are still free: they open an empty frame. A new project takes a free key. Zor and Twelve by Default are marked as current work: no result, link or claim for Zor until there is one. Sound stays off until the visitor switches it on. Pressing a key and sliding a card both work on every screen, and the orange liquid edge and the orange marker under the card stay: the owner loves them.
+- **Dark mode is the same room in the evening,** not inverted colours. The walls go dark (warm brown, never black, no glow), and the things in the room stay what they are: paintings, frames, books, paper labels, white and black keys, the same coral. The keyboard and the dark cards turn out to be wood. Light stays the default and must not change.
 - Nothing goes on `main` before its owner has seen a preview and said yes.

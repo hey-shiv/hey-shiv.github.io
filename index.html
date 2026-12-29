@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme-lock="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -40,6 +40,7 @@
         }
         root.dataset.theme = theme === "dark" ? "dark" : "light";
         root.style.colorScheme = root.dataset.theme;
+        if (theme === "dark") document.querySelector('meta[name="theme-color"]').content = "#1f1411";
         root.classList.add("js");
 
         // The drawn opening plays once per visit: not on the way back from a
@@ -66,7 +67,7 @@
       })();
     </script>
     <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="stylesheet" href="assets/home.css?v=26" />
+    <link rel="stylesheet" href="assets/home.css?v=27" />
     <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin />
@@ -756,9 +757,9 @@
     <script src="assets/vendor/gsap.min.js" defer></script>
     <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
     <script src="assets/vendor/lenis.min.js" defer></script>
-    <script src="assets/site.js?v=7" defer></script>
+    <script src="assets/site.js?v=8" defer></script>
     <script src="assets/keys.js?v=2" defer></script>
-    <script src="assets/swipe.js?v=6" defer></script>
+    <script src="assets/swipe.js?v=7" defer></script>
     <script src="assets/home.js?v=17" defer></script>
   </body>
 </html>
